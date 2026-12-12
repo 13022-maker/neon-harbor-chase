@@ -6,6 +6,8 @@
 
 線上試玩：https://neon-harbor-chase.vercel.app
 
+推到 `main` 分支後，Vercel 會自動重新部署。
+
 ## 操作
 
 **電腦**
