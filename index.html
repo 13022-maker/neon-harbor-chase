@@ -106,24 +106,54 @@ body.tilt.incar #bAlt{right:calc(env(safe-area-inset-right) + 124px);bottom:calc
 .upBtn b{font-size:18px;color:var(--amber)}
 .upBtn small{display:block;color:#c9d3e6;margin-top:2px}
 #tutHint{font-size:14px;color:#ffd15a;margin:10px 2px 0;line-height:1.45}
-#tutCard{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);z-index:30;width:min(520px,94vw);background:rgba(11,19,38,.94);border:1px solid rgba(255,194,61,.55);border-radius:18px;padding:14px 16px 12px;box-shadow:0 16px 44px rgba(0,0,0,.55);display:none}
+#tutCard{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);z-index:30;width:min(460px,94vw);background:rgba(11,19,38,.82);backdrop-filter:blur(3px);border:1px solid rgba(255,194,61,.55);border-radius:14px;padding:10px 12px 9px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none}
 body.tutorial #tutCard{display:block}
 body.tutorial #hint{display:none}
-#tutTop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-#tutTitle{font-size:19px;font-weight:900;color:var(--amber)}
-#tutProg{font-size:13px;color:#9fb0cc;white-space:nowrap}
-#tutDots{color:var(--amber);letter-spacing:3px;font-size:11px;margin-top:2px}
-#tutText{margin:6px 0 10px;color:#e6ecf8;font-size:15px;line-height:1.55}
-#tutBtns{display:flex;gap:10px}
-#tutBtns button{flex:1;min-height:46px;border:0;border-radius:12px;font:800 16px/1 inherit;cursor:pointer}
+body.tutorial #bTilt,body.tutorial #bCal{display:none!important}
+body.tutorial #runHud{display:none}
+body.tutorial[data-tut-step="1"] #runHud{display:block}
+#tutTop{display:flex;align-items:center;gap:8px}
+#tutTitle{font-size:16px;font-weight:900;color:var(--amber);white-space:nowrap}
+#tutProg{font-size:12px;color:#9fb0cc;white-space:nowrap;margin-left:auto}
+#tutDots{color:var(--amber);letter-spacing:2px;font-size:9px;white-space:nowrap}
+#tutText{margin:4px 0 7px;color:#e6ecf8;font-size:13.5px;line-height:1.42}
+#tutBtns{display:flex;gap:8px}
+#tutBtns button{min-height:40px;border:0;border-radius:10px;font:800 14px/1 inherit;cursor:pointer;padding:0 12px}
+#tutNext{flex:1}
+#tutSkip{flex:0 0 104px}
 #tutNext{background:var(--amber);color:#141821}
 #tutSkip{background:rgba(238,242,250,.14);color:var(--ink)}
 #tutSkip.arm{background:#a01622;color:#fff}
-#tutHi{position:fixed;z-index:25;border:3px solid var(--amber);border-radius:16px;pointer-events:none;display:none;box-shadow:0 0 0 4px rgba(255,194,61,.25),0 0 22px rgba(255,194,61,.75);animation:tutPulse .8s ease-in-out infinite alternate}
+#tutHi{position:fixed;z-index:40;border:3px solid var(--amber);border-radius:16px;pointer-events:none;display:none;box-shadow:0 0 0 4px rgba(255,194,61,.25),0 0 22px rgba(255,194,61,.75);animation:tutPulse .8s ease-in-out infinite alternate}
 @keyframes tutPulse{from{transform:scale(1);opacity:.75}to{transform:scale(1.035);opacity:1}}
 #tutKeys{position:fixed;right:calc(env(safe-area-inset-right) + 18px);bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:24;background:var(--panel);border-radius:14px;padding:10px 14px;font-size:14px;color:#c9d3e6;display:none;text-align:center;line-height:1.7}
 body.tutorial.tut-keys #tutKeys{display:block}
-@media(max-width:640px){#panel{min-width:126px;padding:8px 10px}#runHud{top:auto;bottom:calc(env(safe-area-inset-bottom) + 158px);min-width:172px}#combo{top:auto;bottom:calc(env(safe-area-inset-bottom) + 232px)}#tutCard{bottom:calc(env(safe-area-inset-bottom) + 150px);padding:11px 13px 10px}#tutTitle{font-size:17px}#tutText{font-size:14px;margin:4px 0 8px}body.tutorial #runHud{top:calc(env(safe-area-inset-top) + 10px);bottom:auto;min-width:150px;padding:6px 10px 7px}body.tutorial #runHud b{font-size:19px}body.tutorial #combo{top:calc(env(safe-area-inset-top) + 88px);bottom:auto}}
+@media(max-width:640px){
+#panel{min-width:0;width:118px;padding:7px 9px}
+#stars{font-size:17px;letter-spacing:1px}
+#cash{font-size:17px;margin-top:2px}
+#spd{font-size:12px}
+#hp{font-size:11px;gap:5px;margin-top:3px}
+#hp i{width:52px}
+#wstat{font-size:10.5px;min-height:0}
+#obj{font-size:12px;max-width:110px}
+#pauseBtn,#muteBtn{width:38px;height:38px}
+#muteBtn{left:calc(env(safe-area-inset-left) + 56px)}
+#runHud{top:auto;bottom:calc(env(safe-area-inset-bottom) + 158px);min-width:172px}
+#combo{top:auto;bottom:calc(env(safe-area-inset-bottom) + 232px)}
+#tutCard{left:10px;right:10px;width:auto;transform:none;bottom:calc(env(safe-area-inset-bottom) + 124px);max-height:22dvh;overflow:hidden;padding:8px 11px 8px;border-radius:13px}
+#tutTitle{font-size:15px}
+#tutProg{font-size:11px}
+#tutText{font-size:13px;line-height:1.38;margin:3px 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#tutBtns button{min-height:38px;font-size:13.5px}
+#tutSkip{flex-basis:92px}
+body.tutorial #runHud{top:calc(env(safe-area-inset-top) + 10px);bottom:auto;min-width:0;width:112px;padding:5px 7px 6px;border-radius:11px}
+body.tutorial #runHud b{font-size:15px}
+body.tutorial #runHud small{font-size:10px;line-height:1.25}
+body.tutorial #combo{top:calc(env(safe-area-inset-top) + 122px);bottom:auto}
+body.tutorial #joyTip{width:84px;height:84px;left:calc(env(safe-area-inset-left) + 14px);bottom:calc(env(safe-area-inset-bottom) + 22px);font-size:11px;padding:8px}
+body.tutorial #toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 262px);font-size:14px}
+}
 @media(prefers-reduced-motion:reduce){#stars.flash b.on{animation:none}#toast{transition:none}}
 </style>
 </head>
@@ -164,8 +194,7 @@ body.tutorial.tut-keys #tutKeys{display:block}
 <div id="tutHi"></div>
 <div id="tutKeys"><kbd>W A S D</kbd> 移動／開車<br><kbd>E</kbd> 上下車　<kbd>空白鍵</kbd> 手煞車</div>
 <div id="tutCard" role="dialog" aria-label="新手教學課程">
-  <div id="tutTop"><span id="tutTitle"></span><span id="tutProg"></span></div>
-  <div id="tutDots"></div>
+  <div id="tutTop"><span id="tutTitle"></span><span id="tutDots"></span><span id="tutProg"></span></div>
   <p id="tutText"></p>
   <div id="tutBtns"><button id="tutSkip">跳過教學</button><button id="tutNext">下一步</button></div>
 </div>
@@ -943,6 +972,7 @@ function tutText(){
   return'';
 }
 function tutRender(){
+  document.body.dataset.tutStep=TUT.step;document.body.dataset.tutSub=TUT.sub;
   $('tutTitle').textContent='🎓 '+TUT_TITLES[TUT.step];
   $('tutProg').textContent='第 '+TUT.step+' / 8 步'+(TUT.step===1?'（介面 '+(TUT.sub+1)+'/4）':'');
   $('tutDots').textContent='●'.repeat(TUT.step)+'○'.repeat(8-TUT.step);
@@ -1366,7 +1396,7 @@ function hud(){
   setT(H.cash,'cash','$'+P.cash.toLocaleString());
   if(TUT.active){
     setT(H.runTime,'runTime','🎓 教學中');setP('runLow',false,v=>H.runTime.classList.toggle('low',v));
-    setT(H.runGoal,'runGoal','第 '+TUT.step+' / 8 步・'+TUT_TITLES[TUT.step]+'・不計時');
+    setT(H.runGoal,'runGoal','第 '+TUT.step+' / 8 步・不計時');
     setP('runBar',Math.round(TUT.step/8*100),v=>H.runBarF.style.width=v+'%');
   }else{
     setT(H.runTime,'runTime',fmtT(Math.max(0,Math.ceil(RUN.left))));
@@ -1502,7 +1532,7 @@ function resize(){
   DPR=Math.min(2,window.devicePixelRatio||1);VW=window.innerWidth;VH=window.innerHeight;
   cv.width=Math.max(1,Math.round(VW*DPR));cv.height=Math.max(1,Math.round(VH*DPR));
   const r=$('safe').getBoundingClientRect();SAFE={l:r.left,t:r.top};
-  miniSize=Math.round(Math.max(104,Math.min(170,Math.min(VW,VH)*.3)));
+  miniSize=Math.round(VW<640?Math.max(82,Math.min(104,VW*.26)):Math.max(104,Math.min(170,Math.min(VW,VH)*.3)));
   $('pauseBtn').style.top=$('muteBtn').style.top=(SAFE.t+12+miniSize+10)+'px';
   $('bTilt').style.top=$('bCal').style.top=(SAFE.t+12+miniSize+62)+'px';
 }
