@@ -130,6 +130,42 @@ body.tutorial[data-tut-step="1"][data-tut-sub="2"] #runHud{display:block}
 @keyframes tutPulse{from{transform:scale(1);opacity:.75}to{transform:scale(1.035);opacity:1}}
 #tutKeys{position:fixed;right:calc(env(safe-area-inset-right) + 18px);bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:24;background:var(--panel);border-radius:14px;padding:10px 14px;font-size:14px;color:#c9d3e6;display:none;text-align:center;line-height:1.7}
 body.tutorial.tut-keys #tutKeys{display:block}
+/* ---------- multiplayer ---------- */
+#mpRank{position:absolute;right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 190px);width:150px;background:var(--panel);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:7px 10px 8px;font-size:12.5px;line-height:1.45;display:none;pointer-events:auto;cursor:pointer}
+body.mp #mpRank{display:block}
+#mpRank h3{margin:0 0 3px;font-size:12px;color:var(--amber);letter-spacing:.08em}
+#mpRank .r{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+#mpRank .r i{flex:0 0 9px;width:9px;height:9px;border-radius:3px}
+#mpRank .r b{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+#mpRank .r span{font-variant-numeric:tabular-nums;color:#9cf28c;font-weight:800}
+#mpRank .r em{font-style:normal;color:var(--amber);font-size:11px}
+#mpRank.mini .r{display:none}#mpRank.mini .r:first-of-type{display:flex}
+.mpForm{display:grid;gap:10px;margin-top:14px;text-align:left}
+.mpForm label{font-size:13px;color:#9fb0cc;display:grid;gap:5px}
+.mpForm input{width:100%;min-height:48px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(238,242,250,.08);color:var(--ink);font:700 17px/1 inherit;padding:0 14px;outline:none;-webkit-user-select:text;user-select:text}
+.mpForm input:focus{border-color:var(--amber)}
+#mpCodeIn{text-transform:uppercase;letter-spacing:.28em;text-align:center;font-size:22px}
+.mpJoin{display:flex;gap:10px}.mpJoin input{flex:1}.mpJoin .go{flex:0 0 118px}
+.go:disabled{opacity:.45;cursor:not-allowed}
+#mpStatus{min-height:24px;margin:12px 2px 0;color:#ffd15a;font-size:14px;line-height:1.45}
+#mpStatus.err{color:#ff8f8f}
+#mpLobby{display:none;margin-top:12px;border:1px solid rgba(255,194,61,.4);background:rgba(255,194,61,.07);border-radius:14px;padding:12px 14px;text-align:left}
+#mpLobby.on{display:block}
+#mpRoomCode{font-size:30px;font-weight:900;letter-spacing:.3em;color:var(--amber);text-align:center;line-height:1.2}
+#mpPlayers{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+#mpPlayers li{display:flex;align-items:center;gap:9px;background:rgba(238,242,250,.07);border-radius:10px;padding:8px 11px;font-weight:700}
+#mpPlayers i{width:14px;height:14px;border-radius:4px;flex:0 0 14px}
+#mpPlayers small{margin-left:auto;color:#9fb0cc;font-weight:400}
+@media(max-height:720px){#mpOv .card{padding:16px 18px}#mpOv h1{font-size:26px!important}#mpOv .sub{font-size:13px}.mpForm{gap:7px;margin-top:9px}.mpForm input{min-height:40px}#mpLobby{margin-top:8px;padding:9px 12px}#mpRoomCode{font-size:24px}#mpPlayers{margin:7px 0;gap:5px}#mpPlayers li{padding:6px 10px}#mpStatus{min-height:18px;margin-top:7px;font-size:13px}}
+#mpResults{display:none;text-align:left;margin:0 0 16px}
+#mpResults.on{display:block}
+#mpResults h2{font-size:17px;color:var(--amber);margin:0 0 8px;text-align:center}
+#mpResults ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#mpResults li{display:flex;align-items:center;gap:9px;background:rgba(238,242,250,.07);border-radius:10px;padding:8px 12px;font-weight:700}
+#mpResults i{width:13px;height:13px;border-radius:4px;flex:0 0 13px}
+#mpResults b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mpResults span{color:#9cf28c;font-variant-numeric:tabular-nums}
+#mpResults small{color:#9fb0cc;font-weight:400}
 @media(max-width:640px){
 #panel{min-width:0;width:clamp(96px,28vw,112px);padding:7px 9px}
 #stars{font-size:clamp(13px,4.2vw,16px);letter-spacing:.5px;white-space:nowrap}
@@ -154,6 +190,9 @@ body.tutorial.tut-keys #tutKeys{display:block}
 #runBar{flex:1 1 100%;margin-top:3px}
 #combo{top:calc(env(safe-area-inset-top) + 160px);bottom:auto;padding:3px 12px 5px;font-size:14px}
 #toast{top:calc(env(safe-area-inset-top) + 200px);font-size:15px}
+/* Live ranking sits under the left tilt/cal column, clear of the centred
+   mission pill, the right panel and the bottom touch buttons. */
+#mpRank{left:calc(env(safe-area-inset-left) + 12px);right:auto;top:calc(env(safe-area-inset-top) + 262px);width:154px;padding:6px 8px 7px;font-size:11.5px}
 #bUse{width:72px;height:72px;right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 20px);font-size:16px}
 #bAlt{width:58px;height:58px;right:calc(env(safe-area-inset-right) + 98px);bottom:calc(env(safe-area-inset-bottom) + 28px);font-size:13px}
 #bGas,#bBrake{width:84px;height:84px}
@@ -196,6 +235,8 @@ body.tutorial #toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 262px);f
 #runBar{width:44px;margin:0}
 body.tutorial[data-tut-step="1"][data-tut-sub="2"] #runHud{display:flex}
 #combo{top:calc(env(safe-area-inset-top) + 128px);padding:3px 12px 5px;font-size:14px}
+/* Ranking under the right stars panel; buttons stay in the bottom corner. */
+#mpRank{right:calc(env(safe-area-inset-right) + 10px);top:calc(env(safe-area-inset-top) + 130px);width:174px;padding:5px 9px 6px;font-size:11.5px;line-height:1.4}
 #pauseBtn,#muteBtn{width:36px;height:36px}
 #muteBtn{left:calc(env(safe-area-inset-left) + 54px)}
 #bTilt,#bCal{height:32px;padding:0 11px;font-size:12.5px}
@@ -244,6 +285,7 @@ h1{font-size:34px}
   <div id="bust">警察包圍中，快逃！<i><s id="bustf"></s></i></div>
   <button id="pauseBtn" aria-label="暫停">❚❚</button>
   <button id="muteBtn" aria-label="音效開關">🔊</button>
+  <div id="mpRank" title="點一下收合／展開排名"><h3>🏁 即時排名</h3><div id="mpRankRows"></div></div>
 </div>
 <div id="touch">
   <div id="joyTip">在左半邊<br>按住拖曳</div>
@@ -270,6 +312,7 @@ h1{font-size:34px}
     <button class="go" id="tutBtn">🎓 新手教學課程</button>
     <p id="tutHint"></p>
     <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button></div>
+    <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button></div>
     <div class="row"><button class="go alt" id="audioBtn">🔊 啟用聲音</button></div>
     <p id="audioState" role="status">點「啟用聲音」測試；iPhone 若仍無聲，請關閉側邊靜音開關並調高音量。</p>
     <div class="keys">
@@ -328,7 +371,39 @@ h1{font-size:34px}
     <h1 id="ovT" style="font-size:40px">被逮捕了</h1>
     <p class="sub" id="ovP"></p>
     <div class="stats" id="ovStats"></div>
+    <div id="mpResults"></div>
     <button class="go" id="againBtn">再玩一局</button>
+    <div class="row" id="mpOverBtns" style="display:none">
+      <button class="go" id="mpAgainBtn">回等待室再戰</button>
+      <button class="go alt" id="mpLeaveBtn">離開房間</button>
+    </div>
+  </div>
+</div>
+<div class="ov hide" id="mpOv">
+  <div class="card" style="max-width:460px">
+    <h1 style="font-size:34px">多人<em>對戰</em></h1>
+    <p class="sub" style="margin-bottom:0">2–4 人同一局 90 秒通緝令：同場賺錢、互撞搶現金，結算看誰帶走最多。路人與警車各自生成，同步的是玩家與分數。</p>
+    <div class="mpForm">
+      <label>你的名字（只會顯示給同房玩家）
+        <input id="mpNameIn" maxlength="12" autocomplete="off" placeholder="例如：阿港">
+      </label>
+      <button class="go" id="mpCreateBtn">建立房間</button>
+      <label>或輸入朋友給你的 6 碼房號加入
+        <span class="mpJoin"><input id="mpCodeIn" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123"><button class="go alt" id="mpJoinBtn">加入</button></span>
+      </label>
+    </div>
+    <div id="mpLobby">
+      <div style="text-align:center;color:#9fb0cc;font-size:13px">房號（只分享給朋友，拿到房號就能進房）</div>
+      <div id="mpRoomCode">------</div>
+      <ul id="mpPlayers"></ul>
+      <div class="row" style="margin-top:0">
+        <button class="go" id="mpStartBtn">開始對戰</button>
+        <button class="go alt" id="mpCopyBtn">複製邀請連結</button>
+      </div>
+    </div>
+    <p id="mpStatus" role="status"></p>
+    <div class="row"><button class="go alt" id="mpCloseBtn">返回主選單</button></div>
+    <p class="note">連線走 WebRTC 點對點（PeerJS 公開配對），不用帳號、不傳個資。房主離開房間就會結束；網路太嚴格時可能連不上，換個網路再試。</p>
   </div>
 </div>
 <div class="ov hide" id="upOv">
@@ -419,6 +494,9 @@ let RUN=null;const UP={magnet:false,turbo:false,scanner:false,plate:false,armor:
 function comboMult(c){return Math.min(5,1+Math.floor(Math.max(0,(c==null?RUN.combo:c)-1)/3))}
 function freshRun(){return{left:DAILY.dur,earned:0,combo:0,comboT:0,bestCombo:0,near:0,driftPts:0,driftT:0,driftSfxT:0,upIdx:0,pendingUp:false,pendingWin:false,lastTick:99,started:false}}
 RUN=freshRun();
+/* ---------- multiplayer state (WebRTC room codes, no backend) ---------- */
+const MP_COLORS=['#1f6fd6','#ff4d8d','#3ddc5a','#ffb020'];
+const MP={active:false,host:false,code:'',peer:null,conn:null,conns:new Map(),players:new Map(),roster:[],id:'',name:'',color:MP_COLORS[0],slot:0,phase:'off',sendT:0,rankT:0,hitCd:0,hitRecvCd:0,final:null,finalTimeout:false,results:new Map(),expected:new Set(),gone:new Set(),seed:0,startAt:0,countTimer:0,finalTimer:0,transport:'peer',bc:null,bcFrom:'',busy:false,joinTimer:0,pendingDaily:null};
 function dailyRecord(){try{return JSON.parse(localStorage.getItem('nh_daily_'+DAILY.key)||'{}')}catch(e){return{}}}
 function saveDaily(r){try{localStorage.setItem('nh_daily_'+DAILY.key,JSON.stringify(r))}catch(e){}}
 function updateDailyCard(){
@@ -912,9 +990,15 @@ function pedsUpdate(dt){
 function pickupsUpdate(dt){
   const F=focus(),r=P.car?34:24;
   for(let i=picks.length-1;i>=0;i--){
-    const p=picks[i],pd=Math.hypot(p.x-F.x,p.y-F.y);
+    const p=picks[i];if(p.grace>0){p.grace-=dt||.016;continue}
+    const pd=Math.hypot(p.x-F.x,p.y-F.y);
     if(UP.magnet&&pd<200&&pd>r){const pull=340*(1-pd/220);p.x+=(F.x-p.x)/pd*pull*(dt||.016);p.y+=(F.y-p.y)/pd*pull*(dt||.016)}
     if(Math.abs(p.x-F.x)>r||Math.abs(p.y-F.y)>r||Math.hypot(p.x-F.x,p.y-F.y)>r)continue;
+    if(p.drop){ // cash knocked out of a rival: face value, no combo/multiplier
+      P.cash+=p.v;RUN.earned+=p.v;pop('搶到 +$'+p.v,'#ffb0ff');sfx('cash',4);
+      if(!TUT.active&&P.cash>=DAILY.target&&stars===0)RUN.pendingWin=true;
+      picks.splice(i,1);continue;
+    }
     RUN.combo=RUN.comboT>0?RUN.combo+1:1;RUN.comboT=4;RUN.bestCombo=Math.max(RUN.bestCombo,RUN.combo);
     const got=addCash(p.v,true);
     pop('+$'+got+(comboMult()>1?'　Combo ×'+comboMult():''));
@@ -1109,6 +1193,7 @@ function tutUpdate(dt){
   }
 }
 function startTutorial(){
+  if(MP.active)mpLeave(true);
   if(sound)audioInit(true);
   TUT.active=true;TUT.step=0;TUT.sub=0;TUT.target=null;TUT.pick=null;TUT.skipArm=false;
   stars=0;heat=0;unseen=0;bust=0;seen=false;maxStars=0;crimes=0;jobs=0;runT=0;hurtT=0;lastHitT=-9;
@@ -1145,6 +1230,7 @@ function tutSkip(){
   clearTimeout(TUT.skipTimer);markTutDone();exitTutorial('menu');toast('已跳過教學，主選單可隨時重玩課程');
 }
 function startFormal(){
+  if(MP.active)mpLeave(true);
   if(sound)audioInit(true);
   if(!tutDone)markTutDone();
   TUT.active=false;document.body.classList.remove('tutorial','tut-keys');$('tutHi').style.display='none';
@@ -1207,6 +1293,7 @@ function runUpdate(dt){
   const sec=Math.ceil(RUN.left);
   if(sec<=5&&sec>=1&&sec!==RUN.lastTick){RUN.lastTick=sec;sfx('tick')}
   if(RUN.pendingWin){RUN.pendingWin=false;gameOver('escape');return}
+  if(MP.active){RUN.pendingUp=false;if(RUN.left<=0){RUN.left=0;gameOver('time')}return} // no upgrade pause in multiplayer: the shared clock never stops
   const marks=[.35,.7];
   if(RUN.upIdx<marks.length&&P.cash>=DAILY.target*marks[RUN.upIdx])RUN.pendingUp=true;
   if(RUN.pendingUp&&mode==='play'){showUpgrade();return}
@@ -1349,8 +1436,9 @@ function drawPlayer(){
   ctx.save();ctx.translate(P.x,P.y);
   ctx.strokeStyle='rgba(255,194,61,.9)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,0,17,0,TAU);ctx.stroke();
   ctx.rotate(P.a);
-  if(P.down>0)lying('#1f6fd6','#f5cd30','#f5cd30','#3a9e4d');
-  else{const sp=Math.hypot(P.vx,P.vy);body('#1f6fd6','#f5cd30','#f5cd30','#3a9e4d',1.45,sp>20?Math.sin(T*(sp>190?17:13)):0)}
+  const torso=MP.active?MP.color:'#1f6fd6';
+  if(P.down>0)lying(torso,'#f5cd30','#f5cd30','#3a9e4d');
+  else{const sp=Math.hypot(P.vx,P.vy);body(torso,'#f5cd30','#f5cd30','#3a9e4d',1.45,sp>20?Math.sin(T*(sp>190?17:13)):0)}
   ctx.restore();
 }
 function stud(x,y,r,col){ctx.fillStyle=shade(col,-.25);ctx.beginPath();ctx.arc(x+.7,y+.9,r,0,TAU);ctx.fill();
@@ -1377,7 +1465,7 @@ function drawCar(c){
   ctx.fillStyle='#101826';ctx.fillRect(-15,-8,24,16);
   ctx.fillStyle='rgba(140,200,240,.85)';ctx.fillRect(5.5,-7,3.5,14);       // windshield
   ctx.fillStyle='rgba(120,180,225,.55)';ctx.fillRect(-1,-7,6.5,14);       // driver compartment glass
-  const hasDriver=c===P.car||c.ai==='traffic'||(pol&&c.ai);
+  const hasDriver=c===P.car||c.ai==='traffic'||c.ai==='remote'||(pol&&c.ai);
   if(hasDriver){
     const dh=c===P.car?'#f5cd30':pol?'#e8b98a':HEAD_COL[c.id%HEAD_COL.length];
     blk(.2,-5.6,5.4,5.4,dh,1.2);face(2.9,-2.9,2.5);                        // square driver head
@@ -1480,6 +1568,7 @@ function drawMinimap(){
     if(UP.scanner&&stars>0){ctx.fillStyle='rgba(255,75,75,.13)';ctx.beginPath();ctx.arc(rx,ry,650*MS,0,TAU);ctx.fill()}
     const x=clamp(rx,7,S-7),y=clamp(ry,7,S-7);
     ctx.fillStyle=stars?(ph?'#ff4b4b':'#5d8bff'):'#7f9cff';ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,4.6,0,TAU);ctx.fill();ctx.stroke()}
+  if(MP.active)for(const r of MP.players.values()){if(performance.now()-r.last>3000)continue;const x=clamp(mx+r.x*MS,7,S-7),y=clamp(my+r.y*MS,7,S-7);ctx.fillStyle=r.color;ctx.strokeStyle='#fff';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,5,0,TAU);ctx.fill();ctx.stroke()}
   ctx.translate(S/2,S/2);ctx.rotate(P.car?P.car.a:P.a);ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(-5,-5);ctx.lineTo(-2,0);ctx.lineTo(-5,5);ctx.closePath();ctx.fill();
   ctx.restore();
   rr(0,0,S,S,14);ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=1.5;ctx.stroke();
@@ -1501,9 +1590,12 @@ function render(){
   drawMarkings();drawSkids();
   for(const p of picks)if(inV(p.x,p.y))drawPick(p);
   for(const p of peds)if(inV(p.x,p.y))drawPed(p);
+  if(MP.active)drawRemotePlayers(false);
   if(!P.car)drawPlayer();
   for(const c of cars)if(inV(c.x,c.y))drawCar(c);
+  if(MP.active)drawRemotePlayers(true);
   drawRoofs(list);
+  if(MP.active)drawRemoteLabels();
   for(const s of smoke){if(!inV(s.x,s.y))continue;ctx.fillStyle=s.dark?`rgba(40,40,46,${s.life*.4})`:`rgba(150,155,165,${s.life*.3})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,TAU);ctx.fill()}
   drawLights(list);
   if(mode==='play')drawObjective();
@@ -1575,6 +1667,575 @@ function hud(){
   setT(H.hint,'hint',hint);setP('hintOn',!!hint,v=>H.hint.classList.toggle('on',v));
 }
 
+/* ---------- multiplayer (PeerJS room codes, host-relayed star topology) ----------
+   No backend: the host's peer id is derived from the 6-char room code,
+   guests connect to the host, the host relays state/hit/final messages.
+   NPCs/police are generated per client (not synced); players + scores are.
+   ?mpbc=1 swaps in a same-origin BroadcastChannel transport so the sync
+   logic can be verified locally when the public broker is unreachable. */
+const MP_TEST_BC=(()=>{try{return new URLSearchParams(location.search).get('mpbc')==='1'}catch(e){return false}})();
+const MP_TYPES=new Set(['hello','welcome','reject','roster','start','state','hit','final','leave','lobby','drop']);
+const mpNum=(v,a,b)=>{v=Number(v);return Number.isFinite(v)?clamp(v,a,b):0};
+const mpName=v=>String(v||'').replace(/[<>&"']/g,'').trim().slice(0,12)||'玩家';
+const mpColor=v=>/^#[0-9a-fA-F]{6}$/.test(String(v||''))?String(v):'#ffffff';
+function mpStatus(m,err){const el=$('mpStatus');el.textContent=m||'';el.classList.toggle('err',!!err)}
+function mpMyName(){
+  let n=mpName($('mpNameIn').value);
+  if(n==='玩家'&&!$('mpNameIn').value.trim()){n=pick(['阿港','夜梟','飛車手','碼頭王','霓虹客','追風仔'])+ri(10,99);$('mpNameIn').value=n}
+  try{localStorage.setItem('nh_name',n)}catch(e){}
+  return n;
+}
+function mpGenCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
+const mpHostId=code=>'nhc-v1-'+code.toLowerCase();
+let peerLibPromise=null;
+function mpLoadPeer(){
+  if(window.Peer)return Promise.resolve(window.Peer);
+  if(peerLibPromise)return peerLibPromise;
+  peerLibPromise=new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js';
+    s.integrity='sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu';
+    s.crossOrigin='anonymous';
+    const to=setTimeout(()=>{peerLibPromise=null;reject(new Error('timeout'))},12000);
+    s.onload=()=>{clearTimeout(to);window.Peer?resolve(window.Peer):(peerLibPromise=null,reject(new Error('no Peer')))};
+    s.onerror=()=>{clearTimeout(to);peerLibPromise=null;reject(new Error('load failed'))};
+    document.head.append(s);
+  });
+  return peerLibPromise;
+}
+function mpOpen(){
+  if(sound)audioInit();
+  try{const n=localStorage.getItem('nh_name');if(n&&!$('mpNameIn').value)$('mpNameIn').value=n}catch(e){}
+  show('mpOv');mpRenderLobby();
+  if(!MP.active)mpStatus(MP_TEST_BC?'本機測試傳輸模式（同瀏覽器分頁互連）。':'建立房間把房號給朋友，或輸入房號加入。');
+}
+function mpSetBusy(b){
+  MP.busy=b;
+  for(const id of['mpCreateBtn','mpJoinBtn'])$(id).disabled=b;
+}
+function mpResetState(){
+  clearInterval(MP.countTimer);clearTimeout(MP.finalTimer);clearTimeout(MP.joinTimer);
+  MP.active=false;MP.host=false;MP.code='';MP.peer=null;MP.conn=null;MP.conns=new Map();
+  MP.players=new Map();MP.roster=[];MP.id='';MP.slot=0;MP.color=MP_COLORS[0];
+  MP.phase='off';MP.final=null;MP.finalTimeout=false;MP.results=new Map();MP.expected=new Set();MP.gone=new Set();MP.pendingDaily=null;MP.bc=null;MP.busy=false;
+  document.body.classList.remove('mp');
+  $('mpLobby').classList.remove('on');$('mpResults').classList.remove('on');
+  $('mpOverBtns').style.display='none';$('againBtn').style.display='block';
+  mpSetBusy(false);
+}
+function mpCleanupTransport(){
+  try{if(MP.conn)MP.conn.close()}catch(e){}
+  for(const c of MP.conns.values())try{c.close()}catch(e){}
+  try{if(MP.peer)MP.peer.destroy()}catch(e){}
+  try{if(MP.bc)MP.bc.close()}catch(e){}
+}
+function mpLeave(silent){
+  if(!MP.active&&!MP.peer&&!MP.bc){if(!silent){hide('mpOv');show('menu')}return}
+  try{mpSendRaw({type:'leave'})}catch(e){}
+  mpCleanupTransport();mpResetState();
+  hide('mpOv');hide('overOv');
+  if(!silent){mode='menu';document.body.classList.remove('playing');show('menu');syncMenuTut()}
+}
+function mpFail(m){
+  mpCleanupTransport();const code=MP.code;mpResetState();
+  show('mpOv');mpStatus(m,true);
+  if(code)$('mpCodeIn').value=code;
+}
+/* --- transport --- */
+function mpSendRaw(msg){ // guest -> host, or host -> everyone
+  if(MP.transport==='bc'&&MP.bc){MP.bc.postMessage({__mp:1,from:MP.bcFrom,to:MP.host?'all':'host',msg});return}
+  if(MP.host){for(const c of MP.conns.values())try{if(c.open)c.send(msg)}catch(e){}}
+  else if(MP.conn&&MP.conn.open)try{MP.conn.send(msg)}catch(e){}
+}
+function mpSendTo(id,msg){
+  if(id===MP.id){mpHandle(msg,'self');return}
+  if(MP.transport==='bc'&&MP.bc){MP.bc.postMessage({__mp:1,from:MP.bcFrom,to:id,msg});return}
+  if(MP.host){const c=MP.conns.get(id);if(c&&c.open)try{c.send(msg)}catch(e){}}
+  else mpSendRaw(Object.assign({},msg,{to:id})); // guest asks host to forward
+}
+function mpBroadcast(msg,exceptId){
+  if(!MP.host)return;
+  if(MP.transport==='bc'&&MP.bc){MP.bc.postMessage({__mp:1,from:MP.bcFrom,to:'all',except:exceptId||'',msg});return}
+  for(const[id,c]of MP.conns)if(id!==exceptId&&c.open)try{c.send(msg)}catch(e){}
+}
+/* --- lobby / roster --- */
+function mpRenderLobby(){
+  const lob=$('mpLobby');
+  if(!MP.active){lob.classList.remove('on');return}
+  lob.classList.add('on');
+  $('mpRoomCode').textContent=MP.code||'------';
+  const ul=$('mpPlayers');ul.textContent='';
+  for(const r of MP.roster){
+    const li=document.createElement('li');
+    const i=document.createElement('i');i.style.background=r.color;li.append(i);
+    const b=document.createElement('b');b.textContent=r.name+(r.id===MP.id?'（你）':'');li.append(b);
+    const s=document.createElement('small');s.textContent=r.host?'房主':'玩家';li.append(s);
+    ul.append(li);
+  }
+  const sb=$('mpStartBtn');
+  sb.disabled=!MP.host||MP.roster.length<2||MP.phase!=='lobby';
+  sb.textContent=MP.host?(MP.roster.length<2?'等朋友加入…':'開始對戰（'+MP.roster.length+' 人）'):'等房主開始…';
+  $('mpCreateBtn').disabled=MP.active;$('mpJoinBtn').disabled=MP.active;
+}
+function mpBroadcastRoster(){mpBroadcast({type:'roster',roster:MP.roster,phase:MP.phase});mpRenderLobby()}
+function mpFreeSlot(){const used=new Set(MP.roster.map(r=>r.slot));for(let s=0;s<4;s++)if(!used.has(s))return s;return -1}
+function mpHostAccept(id,name,reply){
+  if(MP.phase==='play'||MP.phase==='count'){reply({type:'reject',reason:'這場對戰已經開始了，等下一局再加入。'});return false}
+  if(MP.roster.some(r=>r.id===id))return true;
+  const slot=mpFreeSlot();
+  if(slot<0){reply({type:'reject',reason:'房間已滿（最多 4 人）。'});return false}
+  const entry={id,name:mpName(name),color:MP_COLORS[slot],slot,host:false};
+  MP.roster.push(entry);
+  reply({type:'welcome',id,color:entry.color,slot,code:MP.code,roster:MP.roster});
+  mpBroadcastRoster();
+  mpStatus(entry.name+' 加入了房間（'+MP.roster.length+'/4）。');
+  sfx('pick');
+  return true;
+}
+function mpHostDrop(id,why){
+  const i=MP.roster.findIndex(r=>r.id===id);
+  if(i<0)return;
+  const name=MP.roster[i].name;
+  MP.players.delete(id);MP.conns.delete(id);
+  if(MP.phase==='lobby'){
+    MP.roster.splice(i,1);mpBroadcastRoster();
+    mpStatus(name+' 離開了房間（'+MP.roster.length+'/4）。');
+  }else{
+    MP.gone.add(id);
+    if(!MP.results.has(id))MP.expected.delete(id); // departed before finishing: out of ranking/results
+    mpBroadcast({type:'drop',id});
+    toast(name+' 斷線了');mpRenderRank();mpRenderResults();
+  }
+}
+/* --- create / join --- */
+async function mpCreate(){
+  if(MP.active||MP.busy)return;
+  MP.name=mpMyName();mpSetBusy(true);mpStatus('建立房間中…');
+  if(MP_TEST_BC)return mpCreateBC();
+  let Peer;
+  try{Peer=await mpLoadPeer()}catch(e){mpSetBusy(false);mpStatus('連線元件載入失敗，請檢查網路後再試一次。單人模式不受影響。',true);return}
+  let tries=0;
+  const attempt=()=>{
+    const code=mpGenCode();
+    const peer=new Peer(mpHostId(code),{debug:0});
+    MP.peer=peer;MP.transport='peer';
+    peer.on('open',()=>{
+      MP.active=true;MP.host=true;MP.code=code;MP.id='host';MP.slot=0;MP.color=MP_COLORS[0];MP.phase='lobby';
+      MP.roster=[{id:'host',name:MP.name,color:MP.color,slot:0,host:true}];
+      document.body.classList.add('mp');mpSetBusy(false);mpRenderLobby();
+      mpStatus('房間建好了，把房號 '+code+' 給朋友（只給朋友）。');
+    });
+    peer.on('connection',conn=>mpHostConn(conn));
+    peer.on('error',err=>{
+      if(err&&err.type==='unavailable-id'&&tries<5){tries++;try{peer.destroy()}catch(e){}attempt();return}
+      if(!MP.active){mpSetBusy(false);mpStatus('建立房間失敗（'+(err&&err.type||'網路問題')+'），請再試一次。',true)}
+      else mpStatus('連線服務有點不穩（'+(err&&err.type||'')+'），已加入的玩家不受影響。',true);
+    });
+    peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+  };
+  attempt();
+}
+function mpHostConn(conn){
+  let helloed=false;
+  const helloTimer=setTimeout(()=>{if(!helloed)try{conn.close()}catch(e){}},6000);
+  conn.on('data',data=>{
+    const msg=mpClean(data);if(!msg)return;
+    if(msg.type==='hello'){
+      helloed=true;clearTimeout(helloTimer);
+      const ok=mpHostAccept(conn.peer,msg.name,m=>{try{conn.send(m)}catch(e){}});
+      if(ok)MP.conns.set(conn.peer,conn);else setTimeout(()=>{try{conn.close()}catch(e){}},300);
+      return;
+    }
+    if(MP.conns.get(conn.peer)===conn)mpHandle(msg,conn.peer);
+  });
+  conn.on('close',()=>{clearTimeout(helloTimer);mpHostDrop(conn.peer)});
+  conn.on('error',()=>mpHostDrop(conn.peer));
+}
+async function mpJoin(){
+  if(MP.active||MP.busy)return;
+  const code=String($('mpCodeIn').value||'').trim().toUpperCase();
+  if(!/^[A-Z0-9]{6}$/.test(code)){mpStatus('房號是 6 碼英數字，請確認後再加入。',true);return}
+  MP.name=mpMyName();mpSetBusy(true);mpStatus('連線到房間 '+code+'…');
+  if(MP_TEST_BC)return mpJoinBC(code);
+  let Peer;
+  try{Peer=await mpLoadPeer()}catch(e){mpSetBusy(false);mpStatus('連線元件載入失敗，請檢查網路後再試一次。',true);return}
+  const peer=new Peer('nhc-g-'+Math.random().toString(36).slice(2,14),{debug:0});
+  MP.peer=peer;MP.transport='peer';MP.code=code;
+  let settled=false;
+  const fail=m=>{if(settled)return;settled=true;mpFail(m)};
+  MP.joinTimer=setTimeout(()=>fail('連不上房間 '+code+'：房號可能打錯、房主不在，或網路太嚴格。確認後再試。'),14000);
+  peer.on('open',()=>{
+    const conn=peer.connect(mpHostId(code),{reliable:true,serialization:'json'});
+    MP.conn=conn;
+    conn.on('open',()=>{try{conn.send({type:'hello',name:MP.name})}catch(e){}});
+    conn.on('data',data=>{
+      const msg=mpClean(data);if(!msg)return;
+      if(msg.type==='welcome'){settled=true;clearTimeout(MP.joinTimer)}
+      mpHandle(msg,'host');
+    });
+    conn.on('close',()=>{if(!settled)fail('連不上房間 '+code+'，請確認房號與房主是否在線。');else mpHostLost()});
+    conn.on('error',()=>{if(!settled)fail('連線失敗，請再試一次。')});
+  });
+  peer.on('error',err=>{
+    if(err&&err.type==='peer-unavailable')fail('找不到房間 '+code+'，請確認房號，或請朋友重新建立房間。');
+    else if(!settled)fail('連線失敗（'+(err&&err.type||'網路問題')+'），請再試一次。');
+  });
+  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+}
+function mpHostLost(){
+  if(!MP.active)return;
+  mpCleanupTransport();mpResetState();
+  mode='menu';document.body.classList.remove('playing');
+  hide('overOv');show('menu');show('mpOv');syncMenuTut();
+  mpStatus('房主離開了，房間已結束。可以自己建立房間，或回主選單玩單人。',true);
+}
+/* --- BroadcastChannel local test transport (?mpbc=1) --- */
+function mpCreateBC(){
+  const code=mpGenCode();
+  MP.transport='bc';MP.bcFrom='host';MP.bc=new BroadcastChannel('nh-mp-'+code);
+  MP.active=true;MP.host=true;MP.code=code;MP.id='host';MP.slot=0;MP.color=MP_COLORS[0];MP.phase='lobby';
+  MP.roster=[{id:'host',name:MP.name,color:MP.color,slot:0,host:true}];
+  MP.bc.onmessage=e=>mpBCMessage(e.data);
+  document.body.classList.add('mp');mpSetBusy(false);mpRenderLobby();
+  mpStatus('本機測試房間 '+code+'（同瀏覽器其他分頁用 ?mpbc=1 加入）。');
+}
+function mpJoinBC(code){
+  MP.transport='bc';MP.code=code;MP.bcFrom='g'+Math.random().toString(36).slice(2,10);
+  MP.bc=new BroadcastChannel('nh-mp-'+code);
+  MP.bc.onmessage=e=>mpBCMessage(e.data);
+  MP.joinTimer=setTimeout(()=>{if(!MP.active)mpFail('找不到本機測試房間 '+code+'。')},5000);
+  MP.bc.postMessage({__mp:1,from:MP.bcFrom,to:'host',msg:{type:'hello',name:MP.name}});
+}
+function mpBCMessage(env){
+  if(!env||env.__mp!==1||env.from===MP.bcFrom)return;
+  const msg=mpClean(env.msg);if(!msg)return;
+  if(MP.host){
+    if(env.to!=='host')return;
+    if(msg.type==='hello'){mpHostAccept(env.from,msg.name,m=>MP.bc.postMessage({__mp:1,from:'host',to:env.from,msg:m}));return}
+    if(MP.roster.some(r=>r.id===env.from))mpHandle(msg,env.from);
+  }else{
+    if(env.to!=='all'&&env.to!==MP.bcFrom)return;
+    if(env.except&&env.except===MP.id)return;
+    if(msg.type==='welcome')clearTimeout(MP.joinTimer);
+    mpHandle(msg,'host');
+  }
+}
+/* --- message handling --- */
+function mpClean(data){
+  if(!data||typeof data!=='object'||typeof data.type!=='string'||!MP_TYPES.has(data.type))return null;
+  return data;
+}
+function mpHandle(msg,fromId){
+  if(msg.type==='welcome'&&!MP.host){
+    MP.active=true;MP.id=String(msg.id||MP.bcFrom||'guest').slice(0,40);
+    MP.slot=mpNum(msg.slot,0,3);MP.color=mpColor(msg.color);MP.code=String(msg.code||MP.code).slice(0,6);MP.phase='lobby';
+    MP.roster=mpCleanRoster(msg.roster);
+    document.body.classList.add('mp');mpSetBusy(false);mpRenderLobby();
+    mpStatus('加入成功！等房主開始（'+MP.roster.length+'/4）。');
+    sfx('pick');return;
+  }
+  if(msg.type==='reject'&&!MP.host){mpFail(String(msg.reason||'無法加入這個房間。').slice(0,80));return}
+  if(msg.type==='roster'&&!MP.host){
+    MP.roster=mpCleanRoster(msg.roster);
+    if(MP.phase==='lobby')mpRenderLobby();
+    return;
+  }
+  if(msg.type==='start'&&!MP.host){mpReceiveStart(msg);return}
+  if(msg.type==='lobby'){
+    if(MP.host){mpBroadcast({type:'lobby'},fromId)}
+    if(MP.phase!=='lobby')mpReturnLobby(false);
+    return;
+  }
+  if(msg.type==='leave'){
+    if(MP.host)mpHostDrop(fromId);
+    else if(fromId==='host')mpHostLost();
+    return;
+  }
+  if(msg.type==='drop'&&!MP.host){
+    const id=String(msg.id||'').slice(0,40);
+    if(!id||id===MP.id)return;
+    const entry=MP.roster.find(r=>r.id===id);
+    MP.players.delete(id);MP.gone.add(id);
+    if(!MP.results.has(id))MP.expected.delete(id);
+    if(entry)toast(entry.name+' 斷線了');
+    mpRenderRank();mpRenderResults();
+    return;
+  }
+  if(msg.type==='state'){
+    const id=String(msg.from||fromId||'').slice(0,40);
+    if(!id||id===MP.id)return;
+    if(MP.host&&fromId!==id)return; // guests may only speak for themselves
+    if(!MP.roster.some(r=>r.id===id))return;
+    mpApplyState(id,msg);
+    if(MP.host)mpBroadcast(msg,id);
+    return;
+  }
+  if(msg.type==='hit'){
+    const to=String(msg.to||'').slice(0,40);
+    if(MP.host&&to&&to!==MP.id){mpSendTo(to,msg);return}
+    if(to===MP.id||(!to&&!MP.host))mpReceiveHit(msg);
+    return;
+  }
+  if(msg.type==='final'){
+    const id=String(msg.from||fromId||'').slice(0,40);
+    if(!id||id===MP.id||!MP.expected.has(id))return;
+    if(MP.host&&fromId!==id)return;
+    MP.results.set(id,{kept:mpNum(msg.kept,0,999999),kind:String(msg.kind||'').slice(0,12)});
+    if(MP.host)mpBroadcast(msg,id);
+    mpRenderResults();mpRenderRank();
+  }
+}
+function mpCleanRoster(v){
+  if(!Array.isArray(v))return[];
+  return v.slice(0,4).filter(r=>r&&typeof r.id==='string').map(r=>({id:r.id.slice(0,40),name:mpName(r.name),color:mpColor(r.color),slot:mpNum(r.slot,0,3),host:!!r.host}));
+}
+/* --- start / run --- */
+function mpStartHost(){
+  if(!MP.host||MP.phase!=='lobby'||MP.roster.length<2)return;
+  const d=dailyFor();
+  const msg={type:'start',seed:Math.floor(Math.random()*1e9),key:d.key,name:d.name,target:d.target,mult:d.mult,dur:90,startAt:Date.now()+3000,roster:MP.roster};
+  mpBroadcast(msg);
+  mpReceiveStart(msg);
+}
+function mpReceiveStart(msg){
+  MP.roster=mpCleanRoster(msg.roster).length?mpCleanRoster(msg.roster):MP.roster;
+  MP.expected=new Set(MP.roster.map(r=>r.id));
+  MP.results=new Map();MP.final=null;MP.finalTimeout=false;MP.gone=new Set();MP.players=new Map();
+  MP.seed=mpNum(msg.seed,0,1e9);MP.startAt=mpNum(msg.startAt,0,Date.now()+10000)||Date.now()+3000;
+  MP.pendingDaily={key:String(msg.key||dateKey()).slice(0,10),name:String(msg.name||'多人通緝令').slice(0,20),target:mpNum(msg.target,100,100000)||900,mult:mpNum(msg.mult,.5,5)||2,dur:90};
+  MP.phase='count';
+  hide('overOv');show('mpOv');mpRenderLobby();
+  clearInterval(MP.countTimer);
+  const tick=()=>{
+    const left=MP.startAt-Date.now();
+    if(left>0){mpStatus('對戰即將開始… '+Math.ceil(left/1000)+' 秒（目標 $'+MP.pendingDaily.target.toLocaleString()+'，賞金 ×'+MP.pendingDaily.mult+'）');return}
+    clearInterval(MP.countTimer);mpStartRun();
+  };
+  tick();MP.countTimer=setInterval(tick,120);
+}
+function mpStartRun(){
+  if(!MP.active)return;
+  hide('mpOv');hide('menu');hide('overOv');hide('pauseOv');hide('upOv');
+  TUT.active=false;document.body.classList.remove('tutorial','tut-keys');$('tutHi').style.display='none';
+  document.body.classList.add('playing','mp');
+  respawn(); // resets world/player; multiplayer overrides target + spawn below
+  DAILY=Object.assign({},MP.pendingDaily||dailyFor());
+  RUN.left=Math.max(1,DAILY.dur-Math.max(0,(Date.now()-MP.startAt)/1000));RUN.started=true;
+  const b=startBlock();
+  if(P.car){P.car.hb=true;P.car=null}
+  P.x=b.x+70+MP.slot*58;P.y=b.y+9;P.a=0;P.vx=P.vy=0;P.cash=0;P.hp=100;P.down=0;
+  cam.x=P.x;cam.y=P.y;
+  MP.phase='play';MP.sendT=0;MP.hitCd=0;MP.hitRecvCd=0;
+  toast('👥 多人對戰開始！90 秒賺 $'+DAILY.target.toLocaleString()+'，撞對手可搶現金');
+  sfx('alarm');mpRenderRank();cv.focus();
+}
+function mpLocalState(){
+  const F=focus();
+  return{type:'state',from:MP.id,x:Math.round(F.x),y:Math.round(F.y),a:P.car?P.car.a:P.a,
+    vx:Math.round(F.vx),vy:Math.round(F.vy),car:P.car?1:0,cc:P.car?P.car.color:'',
+    cash:P.cash,stars,down:P.down>0?1:0};
+}
+function mpApplyState(id,msg){
+  const entry=MP.roster.find(r=>r.id===id);if(!entry)return;
+  let r=MP.players.get(id);
+  const x=mpNum(msg.x,0,WORLD),y=mpNum(msg.y,0,WORLD);
+  if(!r){r={id,x,y,a:0,vx:0,vy:0,car:false,cc:'#888888',cash:0,stars:0,down:false,last:0};MP.players.set(id,r)}
+  r.name=entry.name;r.color=entry.color;r.slot=entry.slot;
+  r.tx=x;r.ty=y;r.ta=mpNum(msg.a,-7,7);r.vx=mpNum(msg.vx,-700,700);r.vy=mpNum(msg.vy,-700,700);
+  r.car=msg.car===1||msg.car===true;r.cc=mpColor(msg.cc);r.cash=mpNum(msg.cash,0,999999);
+  r.stars=Math.round(mpNum(msg.stars,0,5));r.down=msg.down===1||msg.down===true;r.last=performance.now();
+  if(Math.hypot(r.x-x,r.y-y)>900){r.x=x;r.y=y;r.a=r.ta}
+}
+function mpUpdate(dt){
+  // interpolate remote players toward their latest reported state
+  const now=performance.now(),k=1-Math.exp(-dt*11);
+  for(const[id,r]of MP.players){
+    r.x+=(r.tx-r.x)*k;r.y+=(r.ty-r.y)*k;r.a+=angDiff(r.a,r.ta)*k;
+    if(now-r.last>6000)MP.players.delete(id);
+  }
+  if(MP.host&&(MP.phase==='play'||MP.phase==='done')){
+    // a guest who closed the tab never sends 'leave': drop stale guests
+    for(const r of MP.roster){
+      if(r.id===MP.id||MP.gone.has(r.id)||MP.results.has(r.id))continue;
+      const rem=MP.players.get(r.id);
+      if((!rem&&Date.now()-MP.startAt>9000)||(rem&&now-rem.last>6000))mpHostDrop(r.id);
+    }
+  }
+  MP.hitCd-=dt;MP.hitRecvCd-=dt;
+  if(MP.phase==='play'&&mode==='play'){
+    MP.sendT-=dt;
+    if(MP.sendT<=0){MP.sendT=1/12;mpSendRaw(mpLocalState())}
+    mpCollide(dt);
+  }
+  MP.rankT-=dt;
+  if(MP.rankT<=0){MP.rankT=.25;mpRenderRank()}
+}
+function mpCollide(dt){
+  const F=focus(),myR=P.car?25:12,mySp=Math.hypot(F.vx,F.vy);
+  for(const r of MP.players.values()){
+    if(performance.now()-r.last>3000)continue;
+    const rr=r.car?25:12,dx=F.x-r.x,dy=F.y-r.y,d=Math.hypot(dx,dy),min=myR+rr;
+    if(d<1||d>=min)continue;
+    const nx=dx/d,ny=dy/d,pen=min-d;
+    if(P.car){
+      P.car.x+=nx*pen*.7;P.car.y+=ny*pen*.7;P.x=P.car.x;P.y=P.car.y;
+      const rel=(F.vx-r.vx)*nx+(F.vy-r.vy)*ny; // closing speed along the push axis
+      const vn=F.vx*nx+F.vy*ny;
+      if(vn<0){F.vx-=nx*vn*1.25;F.vy-=ny*vn*1.25}
+      cam.shake=Math.min(12,cam.shake+3);
+      if(mySp>185&&rel<-120&&MP.hitCd<=0){
+        MP.hitCd=2.5;
+        mpSendTo(r.id,{type:'hit',from:MP.id,to:r.id,name:MP.name,speed:Math.round(mySp)});
+        toast('💥 撞到 '+r.name+'！他掉現金了');
+        sfx('crash',.8);sparkAt(r.x,r.y,12);
+      }
+    }else if(r.car){
+      // rival car shoves you aside (simplified knockdown)
+      P.x+=nx*pen;P.y+=ny*pen;
+      const rsp=Math.hypot(r.vx,r.vy);
+      if(rsp>150&&P.down<=0){P.down=.8;P.vx=nx*170;P.vy=ny*170;hurtT=.4;sfx('thud');toast('被 '+r.name+' 的車撞倒了！')}
+    }else{
+      P.x+=nx*pen*.5;P.y+=ny*pen*.5;
+    }
+  }
+}
+function mpReceiveHit(msg){
+  if(MP.phase!=='play'||mode!=='play'||MP.hitRecvCd>0)return;
+  MP.hitRecvCd=2;
+  const amt=Math.min(30,P.cash);
+  const from=mpName(msg.name);
+  if(amt>0){
+    P.cash-=amt;
+    const F=focus(),a=Math.random()*TAU;
+    picks.push({x:clamp(F.x+Math.cos(a)*46,20,WORLD-20),y:clamp(F.y+Math.sin(a)*46,20,WORLD-20),v:amt,drop:true,grace:1.1});
+    toast('💸 被 '+from+' 撞掉 $'+amt+'，快撿回來！');
+  }else toast('💥 被 '+from+' 撞了（沒錢可掉）');
+  cam.shake=Math.min(12,cam.shake+6);sfx('crash',.7);
+  if(P.car){P.car.vx*=.55;P.car.vy*=.55}
+}
+/* --- drawing remote players --- */
+function drawRemotePlayers(carsOnly){
+  const now=performance.now();
+  for(const r of MP.players.values()){
+    const age=now-r.last;if(age>3500)continue;
+    if(!!r.car!==carsOnly)continue;
+    if(!inV(r.x,r.y))continue;
+    ctx.save();
+    if(age>2500)ctx.globalAlpha=Math.max(0,1-(age-2500)/1000);
+    if(r.car){
+      drawCar({id:900+r.slot,x:r.x,y:r.y,a:r.a,vx:r.vx,vy:r.vy,throttle:0,hb:false,hp:100,liv:'civ',color:r.cc,ai:'remote',siren:false});
+      ctx.strokeStyle=r.color;ctx.lineWidth=2.5;ctx.setLineDash([6,5]);ctx.beginPath();ctx.arc(r.x,r.y,31,0,TAU);ctx.stroke();ctx.setLineDash([]);
+    }else{
+      ctx.translate(r.x,r.y);
+      ctx.strokeStyle=r.color;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,0,17,0,TAU);ctx.stroke();
+      ctx.rotate(r.a);
+      const sp=Math.hypot(r.vx,r.vy);
+      if(r.down)lying(r.color,'#f5cd30','#f5cd30','#3a9e4d');
+      else body(r.color,'#f5cd30','#f5cd30','#3a9e4d',1.45,sp>20?Math.sin(T*(sp>190?17:13)):0);
+    }
+    ctx.restore();
+  }
+}
+function drawRemoteLabels(){
+  const now=performance.now();
+  ctx.save();ctx.font='bold 12px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const r of MP.players.values()){
+    if(now-r.last>3500||!inV(r.x,r.y))continue;
+    const label=r.name+'  $'+Math.round(r.cash).toLocaleString()+(r.stars?'  '+'★'.repeat(r.stars):'');
+    const w=ctx.measureText(label).width+16,y=r.y-(r.car?42:34);
+    ctx.fillStyle='rgba(10,16,32,.78)';rr(r.x-w/2,y-10,w,20,10);ctx.fill();
+    ctx.fillStyle=r.color;ctx.fillRect(r.x-w/2+6,y-4,8,8);
+    ctx.fillStyle='#eef2fa';ctx.fillText(label,r.x+5,y+.5);
+  }
+  ctx.restore();
+}
+/* --- ranking & results --- */
+function mpEntries(){
+  const rows=MP.roster.filter(r=>!MP.gone.has(r.id)||MP.results.has(r.id)).map(r=>{
+    const res=MP.results.get(r.id),rem=MP.players.get(r.id);
+    const cash=r.id===MP.id?(MP.final!=null?MP.final:P.cash):res?res.kept:rem?rem.cash:0;
+    const st=r.id===MP.id?stars:rem?rem.stars:0;
+    return{id:r.id,name:r.name,color:r.color,cash:Math.round(cash),stars:st,done:!!res||(r.id===MP.id&&MP.final!=null),self:r.id===MP.id};
+  });
+  rows.sort((a,b)=>b.cash-a.cash);
+  return rows;
+}
+function mpRenderRank(){
+  if(!MP.active)return;
+  const box=$('mpRankRows');box.textContent='';
+  mpEntries().forEach((r,i)=>{
+    const d=document.createElement('div');d.className='r';
+    const dot=document.createElement('i');dot.style.background=r.color;d.append(dot);
+    const b=document.createElement('b');b.textContent=(i+1)+'. '+r.name+(r.self?'（你）':'');d.append(b);
+    if(r.stars){const em=document.createElement('em');em.textContent='★'.repeat(r.stars);d.append(em)}
+    const s=document.createElement('span');s.textContent='$'+r.cash.toLocaleString();d.append(s);
+    box.append(d);
+  });
+}
+function mpFinish(kind,kept){
+  MP.phase='done';MP.final=kept;
+  if(!MP.expected.size)MP.expected=new Set(MP.roster.map(r=>r.id));
+  MP.results.set(MP.id,{kept,kind});
+  mpSendRaw({type:'final',from:MP.id,kept,kind});
+  mpRenderResults();mpRenderRank();
+  clearTimeout(MP.finalTimer);
+  MP.finalTimer=setTimeout(()=>{MP.finalTimeout=true;mpRenderResults()},15000);
+}
+function mpRenderResults(){
+  const box=$('mpResults');
+  if(!MP.active||MP.phase!=='done'){box.classList.remove('on');return}
+  const rows=mpEntries();
+  const got=rows.filter(r=>MP.results.has(r.id)).length,total=Math.max(1,MP.expected.size);
+  const allIn=got>=total||MP.finalTimeout;
+  box.textContent='';box.classList.add('on');
+  const h=document.createElement('h2');
+  h.textContent=allIn?(rows[0]&&rows[0].self?'🏆 你是冠軍！':'🏆 冠軍：'+(rows[0]?rows[0].name:'')):'🏁 等其他玩家結算…（'+got+'/'+total+'）';
+  box.append(h);
+  const ol=document.createElement('ol');
+  rows.forEach((r,i)=>{
+    const li=document.createElement('li');
+    const dot=document.createElement('i');dot.style.background=r.color;li.append(dot);
+    const b=document.createElement('b');b.textContent=(i+1)+'. '+r.name+(r.self?'（你）':'');li.append(b);
+    const sm=document.createElement('small');
+    sm.textContent=MP.results.has(r.id)?'已結算':allIn?'未結算／斷線':'比賽中…';
+    li.append(sm);
+    const s=document.createElement('span');s.textContent='$'+r.cash.toLocaleString();li.append(s);
+    ol.append(li);
+  });
+  box.append(ol);
+}
+function mpReturnLobby(announce=true){
+  if(!MP.active)return;
+  clearTimeout(MP.finalTimer);MP.finalTimeout=false;
+  if(MP.gone.size){MP.roster=MP.roster.filter(r=>!MP.gone.has(r.id));MP.gone.clear()}
+  MP.phase='lobby';MP.final=null;MP.results=new Map();MP.expected=new Set();MP.players=new Map();
+  hide('overOv');mode='menu';document.body.classList.remove('playing');
+  show('mpOv');mpRenderLobby();
+  mpStatus(MP.host?'回到等待室，可以再開一局。':'回到等待室，等房主再開一局。');
+  if(announce)mpSendRaw({type:'lobby',from:MP.id});
+  if(MP.host)mpBroadcastRoster();
+}
+/* --- multiplayer UI wiring --- */
+$('mpBtn').addEventListener('click',mpOpen);
+$('mpCreateBtn').addEventListener('click',mpCreate);
+$('mpJoinBtn').addEventListener('click',mpJoin);
+$('mpStartBtn').addEventListener('click',mpStartHost);
+$('mpCloseBtn').addEventListener('click',()=>{if(MP.active)mpLeave();else{hide('mpOv');show('menu')}});
+$('mpAgainBtn').addEventListener('click',()=>mpReturnLobby(true));
+$('mpLeaveBtn').addEventListener('click',()=>mpLeave());
+$('mpRank').addEventListener('click',()=>$('mpRank').classList.toggle('mini'));
+$('mpCodeIn').addEventListener('keydown',e=>{if(e.key==='Enter')mpJoin()});
+$('mpCopyBtn').addEventListener('click',async()=>{
+  const url=location.origin+location.pathname+'?room='+MP.code;
+  try{await navigator.clipboard.writeText(url);mpStatus('邀請連結已複製，傳給朋友就能加入房間 '+MP.code+'。')}
+  catch(e){mpStatus('邀請連結：'+url)}
+});
+window.addEventListener('beforeunload',()=>{try{mpSendRaw({type:'leave'})}catch(e){}});
+try{
+  const q=new URLSearchParams(location.search),room=q.get('room');
+  if(room&&/^[A-Za-z0-9]{6}$/.test(room)){$('mpCodeIn').value=room.toUpperCase();mpOpen();mpStatus('已帶入房號 '+room.toUpperCase()+'，輸入名字後點「加入」。')}
+}catch(e){}
+
 /* ---------- flow ---------- */
 function show(id){$(id).classList.remove('hide')}
 function hide(id){$(id).classList.add('hide')}
@@ -1584,8 +2245,8 @@ function gameOver(kind){
   const bonus=kind==='escape'?Math.round(200*DAILY.mult):0;
   const kept=kind==='escape'?P.cash+bonus:kind==='busted'?Math.floor(P.cash*.5):kind==='wasted'?Math.floor(P.cash*.6):P.cash;
   let best=0;try{best=+localStorage.getItem('nh_best')||0}catch(e){}
-  const rec=kept>best&&kept>0;if(rec){best=kept;try{localStorage.setItem('nh_best',String(best))}catch(e){}}
-  const dr=dailyRecord();dr.best=Math.max(dr.best||0,kept);if(kind==='escape')dr.done=true;saveDaily(dr);updateDailyCard();
+  const rec=!MP.active&&kept>best&&kept>0;if(rec){best=kept;try{localStorage.setItem('nh_best',String(best))}catch(e){}}
+  const dr=dailyRecord();if(!MP.active){dr.best=Math.max(dr.best||0,kept);if(kind==='escape')dr.done=true;saveDaily(dr);updateDailyCard()}
   const short=Math.max(0,DAILY.target-P.cash),need=UP.plate?5:8;
   let hint='';
   if(kind==='busted')hint=stars>0&&!seen?`差 ${Math.max(1,Math.ceil(need-unseen))} 秒就能再降 1 星！`:short>0?`只差 $${short.toLocaleString()} 就達標！`:`已達標，只差甩掉 ${stars} 星通緝！`;
@@ -1597,7 +2258,10 @@ function gameOver(kind){
   const box=$('ovStats');box.textContent='';
   for(const[k,v]of st){const d=document.createElement('div');d.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(b);box.append(d)}
   sfx(kind==='escape'?'win':'lose');
+  $('againBtn').style.display=MP.active?'none':'block';
+  $('mpOverBtns').style.display=MP.active?'flex':'none';
   show('overOv');
+  if(MP.active)mpFinish(kind,kept);
 }
 function respawn(){
   TUT.active=false;TUT.target=null;document.body.classList.remove('tutorial','tut-keys');$('tutHi').style.display='none';
@@ -1617,6 +2281,7 @@ function respawn(){
   toast('每日通緝令：90 秒賺 $'+DAILY.target.toLocaleString()+'，賞金 ×'+DAILY.mult);
 }
 function togglePause(){
+  if(MP.active&&(mode==='play'||mode==='pause')){toast('多人對戰不能暫停，倒數不會等你');return}
   if(mode==='play'){mode='pause';show('pauseOv')}
   else if(mode==='pause'){mode='play';hide('pauseOv');cv.focus()}
 }
@@ -1626,17 +2291,18 @@ $('tutNext').addEventListener('click',tutNext);
 $('tutSkip').addEventListener('click',tutSkip);
 $('resumeBtn').addEventListener('click',togglePause);
 $('pauseBtn').addEventListener('click',togglePause);
-$('againBtn').addEventListener('click',()=>{if(sound)audioInit(true);respawn();cv.focus()});
-$('restartBtn').addEventListener('click',()=>{respawn();cv.focus()});
+$('againBtn').addEventListener('click',()=>{if(MP.active){mpReturnLobby(true);return}if(sound)audioInit(true);respawn();cv.focus()});
+$('restartBtn').addEventListener('click',()=>{if(MP.active){toast('多人對戰不能重新開始');return}respawn();cv.focus()});
 $('audioBtn').addEventListener('click',()=>{if(!sound)setSound(true);else audioInit(true)});
 $('soundBtn').addEventListener('click',()=>setSound(!sound));
 $('muteBtn').addEventListener('click',()=>{setSound(!sound);cv.focus()});
 setSound(sound,true);updateDailyCard();syncMenuTut();
 document.querySelectorAll('button').forEach(b=>{if(!['audioBtn','soundBtn','muteBtn','startBtn','againBtn','tutBtn','tutNext','tutSkip'].includes(b.id))b.addEventListener('click',()=>sfx('click'))});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')togglePause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play'&&!MP.active)togglePause()});
 
 /* ---------- input ---------- */
 window.addEventListener('keydown',e=>{
+  if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')){if(e.code==='Escape')e.target.blur();return}
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)&&mode==='play')e.preventDefault();
   if(e.repeat)return;keys[e.code]=true;
   if(mode==='play'&&(e.code==='KeyE'||e.code==='KeyF'))usePressed=true;
@@ -1679,6 +2345,7 @@ function update(dt){
   pedsUpdate(dt);
   if(mode==='play'){runT+=dt;wantedUpdate(dt);pickupsUpdate(dt);missionUpdate(dt);if(mode==='play')runUpdate(dt)}
   hurtT-=dt;
+  if(MP.active)mpUpdate(dt);
   managers(dt);particles(dt);audioUpdate(dt);
 }
 function resize(){
@@ -1703,7 +2370,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__game={tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
+window.__game={tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
 }
 </script>
 </body>
