@@ -111,7 +111,9 @@ body.tutorial #tutCard{display:block}
 body.tutorial #hint{display:none}
 body.tutorial #bTilt,body.tutorial #bCal{display:none!important}
 body.tutorial #runHud{display:none}
-body.tutorial[data-tut-step="1"] #runHud{display:block}
+/* Only show the countdown panel while step 1 explains it (sub 2); the
+   tutorial card already carries progress, so it never crowds the top HUD. */
+body.tutorial[data-tut-step="1"][data-tut-sub="2"] #runHud{display:block}
 #tutTop{display:flex;align-items:center;gap:8px}
 #tutTitle{font-size:16px;font-weight:900;color:var(--amber);white-space:nowrap}
 #tutProg{font-size:12px;color:#9fb0cc;white-space:nowrap;margin-left:auto}
@@ -147,8 +149,15 @@ body.tutorial.tut-keys #tutKeys{display:block}
 #tutText{font-size:13px;line-height:1.38;margin:3px 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #tutBtns button{min-height:38px;font-size:13.5px}
 #tutSkip{flex-basis:92px}
-body.tutorial #runHud{top:calc(env(safe-area-inset-top) + 10px);bottom:auto;min-width:0;width:112px;padding:5px 7px 6px;border-radius:11px}
-body.tutorial #runHud b{font-size:15px}
+/* Responsive top HUD in tutorial: minimap (<=26vw) + countdown panel
+   (30vw, centred) + stars/cash panel (28vw) always fit 320-430px wide
+   screens with gaps, instead of fixed px widths that overlapped <390px. */
+body.tutorial #panel{width:clamp(88px,28vw,118px);padding:7px 8px}
+body.tutorial #stars{font-size:clamp(12.5px,4vw,17px);letter-spacing:.5px;white-space:nowrap}
+body.tutorial #hp i{width:clamp(34px,11vw,52px)}
+body.tutorial #obj{max-width:100%}
+body.tutorial #runHud{top:calc(env(safe-area-inset-top) + 10px);bottom:auto;min-width:0;width:clamp(90px,30vw,112px);padding:5px 6px 6px;border-radius:11px}
+body.tutorial #runHud b{font-size:clamp(15px,4.6vw,18px)}
 body.tutorial #runHud small{font-size:10px;line-height:1.25}
 body.tutorial #combo{top:calc(env(safe-area-inset-top) + 122px);bottom:auto}
 body.tutorial #joyTip{width:84px;height:84px;left:calc(env(safe-area-inset-left) + 14px);bottom:calc(env(safe-area-inset-bottom) + 22px);font-size:11px;padding:8px}
@@ -1395,9 +1404,17 @@ function hud(){
   setP('hurt',hurtT>0,v=>H.hurt.classList.toggle('on',v));
   setT(H.cash,'cash','$'+P.cash.toLocaleString());
   if(TUT.active){
-    setT(H.runTime,'runTime','🎓 教學中');setP('runLow',false,v=>H.runTime.classList.toggle('low',v));
-    setT(H.runGoal,'runGoal','第 '+TUT.step+' / 8 步・不計時');
-    setP('runBar',Math.round(TUT.step/8*100),v=>H.runBarF.style.width=v+'%');
+    /* Step 1 sub 2 explains the countdown panel, so show it exactly as a
+       formal run would (1:30 + goal); progress lives on the tutorial card. */
+    if(TUT.step===1&&TUT.sub===2){
+      setT(H.runTime,'runTime','1:30');setP('runLow',false,v=>H.runTime.classList.toggle('low',v));
+      setT(H.runGoal,'runGoal','$0 / $'+DAILY.target.toLocaleString()+'・賞金 ×'+DAILY.mult);
+      setP('runBar',0,v=>H.runBarF.style.width=v+'%');
+    }else{
+      setT(H.runTime,'runTime','🎓 教學中');setP('runLow',false,v=>H.runTime.classList.toggle('low',v));
+      setT(H.runGoal,'runGoal','第 '+TUT.step+' / 8 步・不計時');
+      setP('runBar',Math.round(TUT.step/8*100),v=>H.runBarF.style.width=v+'%');
+    }
   }else{
     setT(H.runTime,'runTime',fmtT(Math.max(0,Math.ceil(RUN.left))));
     setP('runLow',RUN.left<=10,v=>H.runTime.classList.toggle('low',v));
