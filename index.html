@@ -25,7 +25,9 @@ body.playing #hud{display:block}
 #hp i{display:block;width:84px;height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}
 #hp s{display:block;height:100%;width:100%;background:#5ee08a}
 #hp s.low{background:#ff5d5d}
-#toast{position:absolute;left:50%;top:22%;transform:translate(-50%,-8px);background:rgba(10,16,32,.86);padding:9px 18px;border-radius:999px;font-weight:700;font-size:17px;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+/* Toast wraps to two centred lines instead of truncating with …;
+   drawArrow() keeps the distance badge clear of its rect while shown. */
+#toast{position:absolute;left:50%;top:22%;width:max-content;transform:translate(-50%,-8px);background:rgba(10,16,32,.86);padding:9px 18px;border-radius:18px;font-weight:700;font-size:17px;line-height:1.35;text-align:center;text-wrap:balance;opacity:0;transition:opacity .25s,transform .25s;max-width:min(92vw,520px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translateX(-50%);font-size:15px;background:rgba(10,16,32,.74);padding:8px 14px;border-radius:10px;opacity:0;transition:opacity .2s;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 #hint.on{opacity:1}
@@ -255,7 +257,9 @@ body.tilt.incar #bUse{width:56px;height:56px;bottom:calc(env(safe-area-inset-bot
 body.tilt.incar #bAlt{right:calc(env(safe-area-inset-right) + 108px);bottom:calc(env(safe-area-inset-bottom) + 18px)}
 #joyTip{width:84px;height:84px;left:calc(env(safe-area-inset-left) + 16px);bottom:calc(env(safe-area-inset-bottom) + 16px);font-size:11px;padding:8px}
 body.touch #hint{bottom:calc(env(safe-area-inset-bottom) + 96px);font-size:13px}
-#toast{top:calc(env(safe-area-inset-top) + 86px);font-size:15px}
+/* Cap width to the gap between minimap and stars panel so a wrapped
+   toast never slides under either panel on narrow landscape. */
+#toast{top:calc(env(safe-area-inset-top) + 86px);font-size:15px;max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 320px)}
 #tutCard{left:50%;right:auto;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(560px,62vw);max-height:36dvh;overflow:hidden;padding:8px 12px;border-radius:13px}
 #tutTitle{font-size:15px}
 #tutText{font-size:12.5px;line-height:1.35;margin:3px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -1549,10 +1553,11 @@ function drawObjective(){
   const F=focus();let pc=null,pd=1e9;for(const p of picks){const d=Math.hypot(p.x-F.x,p.y-F.y);if(d<pd){pd=d;pc=p}}
   if(pc&&pd>140&&pc!==t){const a=Math.atan2(pc.y-F.y,pc.x-F.x),r=P.car?44:30;ctx.save();ctx.translate(F.x+Math.cos(a)*r,F.y+Math.sin(a)*r);ctx.rotate(a);ctx.fillStyle='rgba(120,240,120,.9)';ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(-5,-6);ctx.lineTo(-5,6);ctx.closePath();ctx.fill();ctx.restore()}
 }
+let arrowPos=null; /* last distance-badge centre, for layout tests */
 function drawArrow(){
-  const t=objTarget();if(!t)return;
+  const t=objTarget();if(!t){arrowPos=null;return}
   const z=cam.z,sx=VW/2+(t.x-cam.x)*z,sy=VH/2+(t.y-cam.y)*z,m=56;
-  if(sx>m&&sx<VW-m&&sy>m&&sy<VH-m)return;
+  if(sx>m&&sx<VW-m&&sy>m&&sy<VH-m){arrowPos=null;return}
   const dx=sx-VW/2,dy=sy-VH/2,k=Math.min((VW/2-m)/Math.abs(dx||1e-6),(VH/2-m)/Math.abs(dy||1e-6));
   let ax=VW/2+dx*k,ay=VH/2+dy*k;const a=Math.atan2(dy,dx);
   // Landscape: keep the distance badge clear of the left button column,
@@ -1562,6 +1567,12 @@ function drawArrow(){
     if(ax>VW-178&&ay>VH-134)ay=VH-134; /* clear of run/enter buttons */
     if(ax<SAFE.l+178&&ay<SAFE.t+238)ax=SAFE.l+178; /* clear of tilt/cal column */
     if(MP.active&&ax<190&&ay>238&&ay<388)ax=190} /* clear of ranking */
+  /* While a toast/banner (e.g. the opening 每日通緝令) or the context
+     hint is up, drop the badge below it instead of letting it cover
+     the distance number. */
+  for(const el of[H.toast,H.hint])if(el.classList.contains('on')){const r=el.getBoundingClientRect();
+    if(ax>r.left-28&&ax<r.right+28&&ay>r.top-28&&ay<r.bottom+28)ay=Math.min(r.bottom+28,VH-56)}
+  arrowPos={x:ax,y:ay};
   const F=focus(),dist=Math.round(Math.hypot(t.x-F.x,t.y-F.y)/10);
   ctx.save();ctx.translate(ax,ay);
   ctx.fillStyle='rgba(10,16,32,.78)';ctx.beginPath();ctx.arc(0,0,24,0,TAU);ctx.fill();
@@ -2044,7 +2055,7 @@ function mpStartRun(){
   P.x=b.x+70+MP.slot*58;P.y=b.y+9;P.a=0;P.vx=P.vy=0;P.cash=0;P.hp=100;P.down=0;
   cam.x=P.x;cam.y=P.y;
   MP.phase='play';MP.sendT=0;MP.hitCd=0;MP.hitRecvCd=0;
-  toast('👥 多人對戰開始！90 秒賺 $'+DAILY.target.toLocaleString()+'，撞對手可搶現金');
+  toast('👥 多人對戰開始！90 秒賺 $'+DAILY.target.toLocaleString()+'，撞對手搶現金');
   sfx('alarm');mpRenderRank();cv.focus();
 }
 function mpLocalState(){
@@ -2296,7 +2307,7 @@ function respawn(){
   hide('overOv');hide('pauseOv');hide('upOv');mode='play';
   resetRun(true);
   nextJob();
-  toast('每日通緝令：90 秒賺 $'+DAILY.target.toLocaleString()+'，賞金 ×'+DAILY.mult);
+  toast('每日通緝令・90 秒賺 $'+DAILY.target.toLocaleString()+'・賞金 ×'+DAILY.mult);
 }
 function togglePause(){
   if(MP.active&&(mode==='play'||mode==='pause')){toast('多人對戰不能暫停，倒數不會等你');return}
@@ -2388,7 +2399,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__game={tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
+window.__game={tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
 }
 </script>
 </body>
