@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>霓港追逐</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="霓港追逐">
+<meta name="theme-color" content="#0a2238">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230a2238'/%3E%3Ccircle cx='90' cy='96' r='62' fill='none' stroke='%23ffc23d' stroke-width='7'/%3E%3Crect x='66' y='34' width='48' height='48' rx='6' fill='%23ffd23d'/%3E%3Crect x='78' y='54' width='8' height='10' fill='%23141821'/%3E%3Crect x='96' y='54' width='8' height='10' fill='%23141821'/%3E%3Crect x='80' y='70' width='22' height='5' rx='2' fill='%23141821'/%3E%3Crect x='62' y='86' width='56' height='40' rx='5' fill='%232f7fe0'/%3E%3Crect x='66' y='128' width='20' height='34' fill='%233fae5a'/%3E%3Crect x='94' y='128' width='20' height='34' fill='%233fae5a'/%3E%3C/svg%3E">
 <meta name="claude:search" content="一個原創的俯視角開放城市動作小遊戲原型，在夜晚的港口城市裡走路、上車開車、撿黃色現金。撞到行人、搶車或撞警車會提高通緝星等，警車會一路追過來，躲出視線才會降星。畫面是深藍夜色的俯視城市，有路燈、霓虹屋頂和警燈，手機上有虛擬搖桿和按鈕。屬於俯視角開放世界駕駛追逐遊戲類型。">
 <style>
 :root{color-scheme:dark;--amber:#ffc23d;--ink:#eef2fa;--panel:rgba(10,16,32,.74)}
@@ -132,6 +138,10 @@ body.tutorial[data-tut-step="1"][data-tut-sub="2"] #runHud{display:block}
 @keyframes tutPulse{from{transform:scale(1);opacity:.75}to{transform:scale(1.035);opacity:1}}
 #tutKeys{position:fixed;right:calc(env(safe-area-inset-right) + 18px);bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:24;background:var(--panel);border-radius:14px;padding:10px 14px;font-size:14px;color:#c9d3e6;display:none;text-align:center;line-height:1.7}
 body.tutorial.tut-keys #tutKeys{display:block}
+#fsGuide{z-index:60}
+#fsGuide .card{max-width:440px}
+#fsGuide ol{margin:10px 0 16px;padding-left:22px;line-height:1.75;color:#dbe4f5}
+#fsGuide h2{margin:0;font-size:24px}
 /* ---------- multiplayer ---------- */
 #mpRank{position:absolute;right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 248px);width:150px;background:var(--panel);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:7px 10px 8px;font-size:12.5px;line-height:1.45;display:none;pointer-events:auto;cursor:pointer}
 body.mp #mpRank{display:block}
@@ -203,10 +213,11 @@ body.tilt.incar #bAlt{right:calc(env(safe-area-inset-right) + 108px);bottom:calc
 #bTilt,#bCal{height:34px;padding:0 11px;font-size:12.5px}
 #bCal{left:calc(env(safe-area-inset-left) + 96px)}
 #joyTip{width:96px;height:96px;left:calc(env(safe-area-inset-left) + 16px);bottom:calc(env(safe-area-inset-bottom) + 24px);font-size:12px}
-#tutCard{left:10px;right:10px;width:auto;transform:none;bottom:calc(env(safe-area-inset-bottom) + 124px);max-height:22dvh;overflow:hidden;padding:8px 11px 8px;border-radius:13px}
+#tutCard{left:10px;right:10px;width:auto;transform:none;bottom:calc(env(safe-area-inset-bottom) + 118px);padding:8px 11px 9px;border-radius:13px}
 #tutTitle{font-size:15px}
 #tutProg{font-size:11px}
-#tutText{font-size:13px;line-height:1.38;margin:3px 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#tutText{font-size:13px;line-height:1.38;margin:3px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:380px){#tutDots{display:none}}
 #tutBtns button{min-height:38px;font-size:13.5px}
 #tutSkip{flex-basis:92px}
 /* Responsive top HUD in tutorial: minimap (<=26vw) + countdown panel
@@ -264,7 +275,7 @@ body.touch #hint{bottom:calc(env(safe-area-inset-bottom) + 96px);font-size:13px}
 /* Cap width to the gap between minimap and stars panel so a wrapped
    toast never slides under either panel on narrow landscape. */
 #toast{top:calc(env(safe-area-inset-top) + 86px);font-size:15px;max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 320px)}
-#tutCard{left:50%;right:auto;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(560px,62vw);max-height:36dvh;overflow:hidden;padding:8px 12px;border-radius:13px}
+#tutCard{left:50%;right:auto;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);width:min(560px,64vw);padding:7px 12px 8px;border-radius:13px}
 #tutTitle{font-size:15px}
 #tutText{font-size:12.5px;line-height:1.35;margin:3px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #tutBtns button{min-height:34px;font-size:13px}
@@ -334,7 +345,7 @@ h1{font-size:34px}
     <p id="tutHint"></p>
     <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button></div>
     <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button></div>
-    <div class="row"><button class="go alt" id="audioBtn">🔊 啟用聲音</button></div>
+    <div class="row"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button></div>
     <p id="audioState" role="status">點「啟用聲音」測試；iPhone 若仍無聲，請關閉側邊靜音開關並調高音量。</p>
     <div class="keys">
       <div><h2>電腦</h2>
@@ -358,6 +369,18 @@ h1{font-size:34px}
         <p>撞車、撞牆會扣車況，車況 0 就要下車換一台。</p></div>
     </div>
     <p class="note">城市、角色和畫面都是原創的佔位美術，這是試玩用的原型。</p>
+  </div>
+</div>
+<div class="ov hide" id="fsGuide" role="dialog" aria-label="iPhone 全螢幕玩法">
+  <div class="card">
+    <h2>⛶ iPhone 全螢幕玩法</h2>
+    <ol>
+      <li>用 <b>Safari</b> 開啟這個遊戲網址</li>
+      <li>點下方「分享」按鈕</li>
+      <li>選「<b>加入主畫面</b>」</li>
+      <li>從主畫面圖示開啟，就是全螢幕、沒有瀏覽器邊框</li>
+    </ol>
+    <button class="go" id="fsGuideClose">知道了</button>
   </div>
 </div>
 <div class="ov hide" id="pauseOv">
@@ -1126,18 +1149,18 @@ function syncMenuTut(){
 function tutText(){
   const touch=isTouch;
   if(TUT.step===1)return[
-    '左上角是小地圖：白色箭頭是你，黃點是現金，紅藍閃爍點是警車，黃色菱形是目前目標。',
-    '右上角是通緝星等與熱度條：星星越多警察追得越兇，紅色熱度條滿 100 就升 1 星。下面還有現金、速度與體力／車況。',
-    '上方中央是通緝令倒數與目標金額，綠條是賺錢進度。教學中不計時，正式局只有 90 秒。',
-    touch?'操作區：左半邊按住拖曳是搖桿，右下大按鈕是上車／下車，旁邊是跑／手煞車。左上還有暫停與靜音鈕。':'操作區：WASD／方向鍵移動與開車，E 上下車，空白鍵手煞車甩尾，Shift 奔跑，P 暫停，M 靜音。'
+    '左上小地圖：白箭頭是你，黃點現金，紅藍閃爍是警車，黃菱形是目標。',
+    '右上是通緝星等與熱度條：熱度滿 100 升 1 星。下面是現金、速度、體力／車況。',
+    '上方中央是倒數與目標金額，綠條是賺錢進度。教學不計時，正式局 90 秒。',
+    touch?'操作：左半邊拖曳是搖桿，右下大鈕上車／下車，旁邊跑／手煞車。':'操作：WASD 移動開車，E 上下車，空白鍵甩尾，Shift 奔跑。'
   ][TUT.sub];
-  if(TUT.step===2)return touch?'換你操作：左半邊按住拖曳，用搖桿走到黃色光圈裡。推得越遠走越快，推到底會奔跑。':'換你操作：用 WASD 或方向鍵走到黃色光圈裡，按住 Shift 可以奔跑。';
-  if(TUT.step===3)return'走到黃色現金上就會自動撿起。4 秒內連續撿，Combo 倍率會往上跳（最高 ×5），現金音調也會越來越高。先撿起箭頭指的那一枚。';
-  if(TUT.step===4)return touch?'走到紅色跑車旁邊，點右下「上車」按鈕。正式局搶有司機的車會升通緝星等，教學裡放心坐。':'走到紅色跑車旁邊，按 E 上車。正式局搶有司機的車會升通緝星等，教學裡放心坐。';
-  if(TUT.step===5)return(touch?'開車時往哪推就往哪開。跟著黃色箭頭開到光圈；路上可以按住「手煞車」轉彎試甩尾，甩尾有獎金（示範，不強制）。':'W／S 油門煞車、A／D 轉向。跟著黃色箭頭開到光圈；按住空白鍵轉彎可以甩尾，甩尾有獎金（示範，不強制）。')+(TUT.drifted?' ✓ 已成功甩尾！':'');
-  if(TUT.step===6)return'劇本示範：你現在有 1 星通緝。看小地圖的紅藍警車點，開離警車、躲出它的視線，星星閃爍後就會下降。教學裡警察抓不到你，慢慢來。';
-  if(TUT.step===7)return'正式局賺到目標的 35%／70% 時，會跳出三選一升級。這次選的升級只在教學裡有效，正式局會重新開始。';
-  if(TUT.step===8)return'正式目標：90 秒內賺到通緝令目標金額，再甩掉所有通緝星等就成功。被逮捕只保留一半現金，時間到也會結算。準備好了就開始每日通緝令！';
+  if(TUT.step===2)return touch?'換你：左半邊拖曳搖桿，走到黃色光圈裡。推到底會奔跑。':'換你：WASD 走到黃色光圈裡，Shift 奔跑。';
+  if(TUT.step===3)return'走上黃色現金自動撿起。4 秒內連撿 Combo 升倍率（最高 ×5）。先撿箭頭那枚。';
+  if(TUT.step===4)return touch?'走到紅色跑車旁，點右下「上車」。教學裡放心坐，不升星。':'走到紅色跑車旁，按 E 上車。教學裡放心坐，不升星。';
+  if(TUT.step===5)return(touch?'往哪推就往哪開，跟箭頭開到光圈。按住「手煞車」轉彎可甩尾拿獎金（不強制）。':'W／S 油門煞車、A／D 轉向，跟箭頭開到光圈。空白鍵轉彎可甩尾（不強制）。')+(TUT.drifted?' ✓ 已成功甩尾！':'');
+  if(TUT.step===6)return'示範：你有 1 星通緝。開離警車、躲出視線，星星閃爍後下降。警察抓不到你。';
+  if(TUT.step===7)return'正式局賺到目標 35%／70% 跳三選一升級。這次只在教學有效。';
+  if(TUT.step===8)return'正式目標：90 秒賺到目標金額，再甩掉所有星等。準備好就開始！';
   return'';
 }
 function tutRender(){
@@ -1229,7 +1252,7 @@ function startTutorial(){
   hide('menu');hide('overOv');hide('pauseOv');hide('upOv');
   document.body.classList.add('playing','tutorial');
   mode='play';cam.x=P.x;cam.y=P.y;cv.focus();
-  tutGo(1);
+  tutGo(1);cam.y=P.y+tutCamShiftPx()/Math.max(.4,cam.z);
 }
 function exitTutorial(to){
   TUT.active=false;TUT.target=null;TUT.pick=null;TUT.skipArm=false;
@@ -1351,9 +1374,21 @@ function particles(dt){
   for(let k=sparks.length-1;k>=0;k--){const s=sparks[k];s.life-=dt;if(s.life<=0){sparks.splice(k,1);continue}s.x+=s.vx*dt;s.y+=s.vy*dt;s.vx*=.9;s.vy*=.9}
   for(let k=smoke.length-1;k>=0;k--){const s=smoke[k];s.life-=dt;if(s.life<=0){smoke.splice(k,1);continue}s.x+=s.vx*dt;s.y+=s.vy*dt;s.r+=dt*14}
 }
+/* Tutorial: shift the camera down so the player sits in the visible band
+   above the tutorial card instead of behind it. Offset is in screen px,
+   derived from the card's live rect; formal runs are unaffected. */
+function tutCamShiftPx(){
+  if(!TUT.active)return 0;
+  const card=$('tutCard');if(!card||getComputedStyle(card).display==='none')return 0;
+  const top=card.getBoundingClientRect().top;
+  const bandTop=(VW>VH&&VH<500)?104:166; // below minimap/panel/pause row
+  const want=Math.max(bandTop+34,Math.min(VH/2,(bandTop+top)/2));
+  return Math.max(0,VH/2-want);
+}
 function cameraUpdate(dt){
   const F=focus(),vx=P.car?P.car.vx:P.vx,vy=P.car?P.car.vy:P.vy;
   let tx=F.x+vx*.45,ty=F.y+vy*.45;
+  if(TUT.active&&mode!=='menu')ty+=tutCamShiftPx()/Math.max(.4,cam.z);
   if(mode==='menu'){tx=P.x+Math.cos(T*.15)*260;ty=P.y+Math.sin(T*.11)*200}
   const k=1-Math.exp(-dt*4);cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k;
   const port=VH>VW*1.1,land=VW>VH&&VH<500,base=port?clamp(VW/500,.58,1.25):land?clamp(VH/520,.7,1.15):clamp(Math.min(VW,VH)/600,.6,1.4),sp=P.car?Math.hypot(P.car.vx,P.car.vy):0;
@@ -2350,6 +2385,35 @@ function togglePause(){
   if(mode==='play'){mode='pause';show('pauseOv')}
   else if(mode==='pause'){mode='play';hide('pauseOv');cv.focus()}
 }
+/* ---------- fullscreen / standalone ---------- */
+const isStandalone=()=>!!(window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+const fsSupported=()=>!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+function syncFsBtn(){
+  const b=$('fsBtn');if(!b)return;
+  if(isStandalone()){b.textContent='⛶ 已是全螢幕';b.disabled=true;b.style.opacity=.55}
+  else b.textContent=fsEl()?'⛶ 離開全螢幕':'⛶ 全螢幕';
+}
+async function toggleFullscreen(){
+  if(isStandalone())return;
+  try{
+    if(fsEl()){await (document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen());}
+    else if(fsSupported()){
+      const r=document.documentElement.requestFullscreen?document.documentElement.requestFullscreen():document.documentElement.webkitRequestFullscreen();
+      if(r&&r.catch)await r;
+      try{const o=screen.orientation;if(o&&o.lock)await o.lock('landscape')}catch(e){/* orientation lock is best-effort */}
+    }else{show('fsGuide');return} // iPhone Safari: no element fullscreen, guide to home-screen app
+  }catch(e){
+    if(/iPhone|iPad|iPod/.test(navigator.userAgent))show('fsGuide');
+    else toast('瀏覽器拒絕全螢幕，請再點一次');
+  }
+  syncFsBtn();
+}
+$('fsBtn').addEventListener('click',toggleFullscreen);
+$('fsGuideClose').addEventListener('click',()=>{hide('fsGuide');cv.focus()});
+document.addEventListener('fullscreenchange',syncFsBtn);
+document.addEventListener('webkitfullscreenchange',syncFsBtn);
+syncFsBtn();
 $('startBtn').addEventListener('click',startFormal);
 $('tutBtn').addEventListener('click',startTutorial);
 $('tutNext').addEventListener('click',tutNext);
@@ -2435,7 +2499,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__game={tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
+window.__game={tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
 }
 </script>
 </body>
