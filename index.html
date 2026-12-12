@@ -105,7 +105,25 @@ body.tilt.incar #bAlt{right:calc(env(safe-area-inset-right) + 124px);bottom:calc
 .upBtn:hover,.upBtn:focus-visible{border-color:var(--amber);outline:none}
 .upBtn b{font-size:18px;color:var(--amber)}
 .upBtn small{display:block;color:#c9d3e6;margin-top:2px}
-@media(max-width:640px){#panel{min-width:126px;padding:8px 10px}#runHud{top:auto;bottom:calc(env(safe-area-inset-bottom) + 158px);min-width:172px}#combo{top:auto;bottom:calc(env(safe-area-inset-bottom) + 232px)}}
+#tutHint{font-size:14px;color:#ffd15a;margin:10px 2px 0;line-height:1.45}
+#tutCard{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);z-index:30;width:min(520px,94vw);background:rgba(11,19,38,.94);border:1px solid rgba(255,194,61,.55);border-radius:18px;padding:14px 16px 12px;box-shadow:0 16px 44px rgba(0,0,0,.55);display:none}
+body.tutorial #tutCard{display:block}
+body.tutorial #hint{display:none}
+#tutTop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#tutTitle{font-size:19px;font-weight:900;color:var(--amber)}
+#tutProg{font-size:13px;color:#9fb0cc;white-space:nowrap}
+#tutDots{color:var(--amber);letter-spacing:3px;font-size:11px;margin-top:2px}
+#tutText{margin:6px 0 10px;color:#e6ecf8;font-size:15px;line-height:1.55}
+#tutBtns{display:flex;gap:10px}
+#tutBtns button{flex:1;min-height:46px;border:0;border-radius:12px;font:800 16px/1 inherit;cursor:pointer}
+#tutNext{background:var(--amber);color:#141821}
+#tutSkip{background:rgba(238,242,250,.14);color:var(--ink)}
+#tutSkip.arm{background:#a01622;color:#fff}
+#tutHi{position:fixed;z-index:25;border:3px solid var(--amber);border-radius:16px;pointer-events:none;display:none;box-shadow:0 0 0 4px rgba(255,194,61,.25),0 0 22px rgba(255,194,61,.75);animation:tutPulse .8s ease-in-out infinite alternate}
+@keyframes tutPulse{from{transform:scale(1);opacity:.75}to{transform:scale(1.035);opacity:1}}
+#tutKeys{position:fixed;right:calc(env(safe-area-inset-right) + 18px);bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:24;background:var(--panel);border-radius:14px;padding:10px 14px;font-size:14px;color:#c9d3e6;display:none;text-align:center;line-height:1.7}
+body.tutorial.tut-keys #tutKeys{display:block}
+@media(max-width:640px){#panel{min-width:126px;padding:8px 10px}#runHud{top:auto;bottom:calc(env(safe-area-inset-bottom) + 158px);min-width:172px}#combo{top:auto;bottom:calc(env(safe-area-inset-bottom) + 232px)}#tutCard{bottom:calc(env(safe-area-inset-bottom) + 150px);padding:11px 13px 10px}#tutTitle{font-size:17px}#tutText{font-size:14px;margin:4px 0 8px}body.tutorial #runHud{top:calc(env(safe-area-inset-top) + 10px);bottom:auto;min-width:150px;padding:6px 10px 7px}body.tutorial #runHud b{font-size:19px}body.tutorial #combo{top:calc(env(safe-area-inset-top) + 88px);bottom:auto}}
 @media(prefers-reduced-motion:reduce){#stars.flash b.on{animation:none}#toast{transition:none}}
 </style>
 </head>
@@ -143,12 +161,22 @@ body.tilt.incar #bAlt{right:calc(env(safe-area-inset-right) + 124px);bottom:calc
   <button id="bTilt">啟用體感方向盤</button>
   <button id="bCal">校正</button>
 </div>
+<div id="tutHi"></div>
+<div id="tutKeys"><kbd>W A S D</kbd> 移動／開車<br><kbd>E</kbd> 上下車　<kbd>空白鍵</kbd> 手煞車</div>
+<div id="tutCard" role="dialog" aria-label="新手教學課程">
+  <div id="tutTop"><span id="tutTitle"></span><span id="tutProg"></span></div>
+  <div id="tutDots"></div>
+  <p id="tutText"></p>
+  <div id="tutBtns"><button id="tutSkip">跳過教學</button><button id="tutNext">下一步</button></div>
+</div>
 <div class="ov" id="menu">
   <div class="card">
     <h1>霓港<em>追逐</em></h1>
     <p class="sub">夜裡的港口城市，一台車、一條街、一路警笛。原創俯視角開放城市｜可玩原型</p>
     <div id="daily"></div>
-    <button class="go" id="startBtn">接下通緝令（90 秒）</button>
+    <button class="go" id="tutBtn">🎓 新手教學課程</button>
+    <p id="tutHint"></p>
+    <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button></div>
     <div class="row"><button class="go alt" id="audioBtn">🔊 啟用聲音</button></div>
     <p id="audioState" role="status">點「啟用聲音」測試；iPhone 若仍無聲，請關閉側邊靜音開關並調高音量。</p>
     <div class="keys">
@@ -196,8 +224,8 @@ body.tilt.incar #bAlt{right:calc(env(safe-area-inset-right) + 124px);bottom:calc
         <p>被警察看到犯罪：再多 +1 星。</p>
         <p>躲出警察視線 8 秒降 1 星。警車貼著你、你又停下來 2 秒就會被逮捕。</p></div>
       <div><h2>目標</h2>
-        <p>先跟著右上角的任務和黃色箭頭走一遍，之後接跑腿任務、撿現金賺錢。</p>
-        <p>被逮捕或倒下就結算這一局，看看能不能刷新最佳紀錄。</p>
+        <p>90 秒內賺到通緝令目標金額，再甩掉所有通緝星等就能成功結算。</p>
+        <p>被逮捕只保留一半現金，時間到或倒下也會結算這一局。</p>
         <p>撞車、撞牆會扣車況，車況 0 就要下車換一台。</p></div>
     </div>
   </div>
@@ -213,7 +241,7 @@ body.tilt.incar #bAlt{right:calc(env(safe-area-inset-right) + 124px);bottom:calc
 <div class="ov hide" id="upOv">
   <div class="card" style="max-width:460px">
     <h1 style="font-size:32px">選一個<em>升級</em></h1>
-    <p class="sub" style="margin-bottom:0">里程碑達成！選好就繼續狂飆。</p>
+    <p class="sub" id="upSub" style="margin-bottom:0">里程碑達成！選好就繼續狂飆。</p>
     <div class="upGrid" id="upGrid"></div>
   </div>
 </div>
@@ -322,9 +350,9 @@ function pop(m,col){
 function addCash(base,useCombo){
   const amt=Math.max(5,Math.round(base*(useCombo?comboMult():1)*DAILY.mult/5)*5);
   P.cash+=amt;RUN.earned+=amt;
-  const marks=[.35,.7];
+  if(!TUT.active){const marks=[.35,.7];
   if(RUN.upIdx<marks.length&&P.cash>=DAILY.target*marks[RUN.upIdx])RUN.pendingUp=true;
-  if(P.cash>=DAILY.target&&stars===0)RUN.pendingWin=true;
+  if(P.cash>=DAILY.target&&stars===0)RUN.pendingWin=true}
   return amt;
 }
 const HL=21,HW=10;
@@ -667,7 +695,7 @@ function policeAI(c,dt){
   if(dist<330&&clearLine(c.x,c.y,F.x,F.y)){tx=px;ty=py;c.wp=null}
   else{c.wpT-=dt;if(!c.wp||c.wpT<=0||Math.hypot(c.wp.x-c.x,c.wp.y-c.y)<46){c.wp=nextNode(c.x,c.y,F.x,F.y);c.wpT=1.2}tx=c.wp.x;ty=c.wp.y}
   const d=angDiff(c.a,Math.atan2(ty-c.y,tx-c.x)),vf=vfOf(c);
-  let want=c.maxV;
+  let want=TUT.active?Math.min(c.maxV,315):c.maxV;
   if(Math.abs(d)>1&&vf>170)want=90;
   if(dist<70)want=Math.hypot(tvx,tvy)+40;
   drive(c,dt,want,d*2.6,vf);
@@ -807,7 +835,7 @@ const CRIME={jack:{n:'搶車',v:100},ped:{n:'撞到行人',v:100},cop:{n:'撞警
 let crimeTimer=0,lastCrime=null;
 function witnessAt(x,y){for(const c of cars){if(c.liv!=='police'||!c.ai)continue;const d=Math.hypot(c.x-x,c.y-y);if(d<260||(d<560&&clearLine(c.x,c.y,x,y)))return true}return false}
 function crime(kind,x,y){
-  if(mode!=='play')return;
+  if(mode!=='play'||TUT.active)return;
   const k=CRIME[kind],w=witnessAt(x,y),before=stars;
   crimes++;
   heat=Math.min(599,heat+k.v+(w?100:0));
@@ -830,6 +858,10 @@ function addHeat(v,msg){
 function policeSees(){const F=focus();for(const c of cars){if(c.liv!=='police'||!c.ai)continue;const d=Math.hypot(c.x-F.x,c.y-F.y);if(d<240||(d<650&&clearLine(c.x,c.y,F.x,F.y)))return true}return false}
 function wantedUpdate(dt){
   seenT-=dt;if(seenT<=0){seenT=.25;seen=policeSees()}
+  if(TUT.active){bust=0; // tutorial: stars decay faster, police can never arrest you
+    if(stars>0){if(seen)unseen=0;else{unseen+=dt;if(unseen>4){stars--;heat=stars*100;unseen=0;if(!stars){heat=0;toast('甩掉警察了！');sfx('escape')}else sfx('starDown')}}}
+    return;
+  }
   if(stars===0){heat=Math.max(0,heat-dt*4);bust=0;return}
   if(seen){unseen=0;heat=Math.min(599,heat+dt*4);const s=Math.min(5,Math.floor(heat/100));if(s>stars){stars=s;maxStars=Math.max(maxStars,stars);toast('警力增援！');sfx('alarm')}}
   else{const need=UP.plate?5:8;unseen+=dt;if(unseen>need){stars--;heat=stars*100;unseen=Math.max(0,need-5);
@@ -860,11 +892,13 @@ function nextJob(){
   M.label='跑腿：開到標記點';M.sub=`獎金 $${M.reward}，已完成 ${jobs} 趟`;
 }
 function objTarget(){
+  if(TUT.active)return TUT.target;
   if(M.step===1&&M.pick)return M.pick;
   if(M.step===2){const c=(startCar&&cars.includes(startCar)&&startCar.hp>0)?startCar:null;if(c)return c;let best=null,bd=1e9;for(const o of cars){if(o.ai||o.hp<=0)continue;const d=Math.hypot(o.x-P.x,o.y-P.y);if(d<bd){bd=d;best=o}}return best}
   if(M.step<0)return null;return{x:M.tx,y:M.ty};
 }
-function missionUpdate(){
+function missionUpdate(dt){
+  if(TUT.active){tutUpdate(dt||0);return}
   const F=focus();
   if(M.step===0){if(Math.hypot(P.x-M.tx,P.y-M.ty)<40&&!P.car){sfx('done');toast('很好！');setStep(1)}}
   else if(M.step===1){if(!picks.includes(M.pick)){sfx('done');setStep(2)}}
@@ -879,6 +913,151 @@ function missionUpdate(){
   }
 }
 
+/* ---------- interactive tutorial course ---------- */
+const TUT={active:false,step:0,sub:0,target:null,pick:null,awayT:0,drift0:0,drifted:false,skipArm:false,skipTimer:0};
+const TUT_TITLES=['','認識介面','移動','撿現金與 Combo','上車','開車與甩尾','通緝與警察','三選一升級','正式目標'];
+function markTutDone(){tutDone=true;try{localStorage.setItem('nh_tut','1')}catch(e){}syncMenuTut()}
+function syncMenuTut(){
+  const tb=$('tutBtn'),sb=$('startBtn'),hint=$('tutHint'),row=$('startRow');
+  if(!tb||!sb)return;
+  tb.className=tutDone?'go alt':'go';sb.className=tutDone?'go':'go alt';
+  if(hint)hint.textContent=tutDone?'教學已完成，可隨時重玩課程複習操作。':'第一次玩建議先上教學課程：熟悉介面與操作，不計時、警察不會抓人。也可以直接接通緝令跳過。';
+  const card=tb.parentNode;
+  if(card&&row&&hint){if(tutDone){card.insertBefore(row,tb);card.insertBefore(tb,hint)}else{card.insertBefore(tb,hint);card.insertBefore(hint,row)}}
+}
+function tutText(){
+  const touch=isTouch;
+  if(TUT.step===1)return[
+    '左上角是小地圖：白色箭頭是你，黃點是現金，紅藍閃爍點是警車，黃色菱形是目前目標。',
+    '右上角是通緝星等與熱度條：星星越多警察追得越兇，紅色熱度條滿 100 就升 1 星。下面還有現金、速度與體力／車況。',
+    '上方中央是通緝令倒數與目標金額，綠條是賺錢進度。教學中不計時，正式局只有 90 秒。',
+    touch?'操作區：左半邊按住拖曳是搖桿，右下大按鈕是上車／下車，旁邊是跑／手煞車。左上還有暫停與靜音鈕。':'操作區：WASD／方向鍵移動與開車，E 上下車，空白鍵手煞車甩尾，Shift 奔跑，P 暫停，M 靜音。'
+  ][TUT.sub];
+  if(TUT.step===2)return touch?'換你操作：左半邊按住拖曳，用搖桿走到黃色光圈裡。推得越遠走越快，推到底會奔跑。':'換你操作：用 WASD 或方向鍵走到黃色光圈裡，按住 Shift 可以奔跑。';
+  if(TUT.step===3)return'走到黃色現金上就會自動撿起。4 秒內連續撿，Combo 倍率會往上跳（最高 ×5），現金音調也會越來越高。先撿起箭頭指的那一枚。';
+  if(TUT.step===4)return touch?'走到紅色跑車旁邊，點右下「上車」按鈕。正式局搶有司機的車會升通緝星等，教學裡放心坐。':'走到紅色跑車旁邊，按 E 上車。正式局搶有司機的車會升通緝星等，教學裡放心坐。';
+  if(TUT.step===5)return(touch?'開車時往哪推就往哪開。跟著黃色箭頭開到光圈；路上可以按住「手煞車」轉彎試甩尾，甩尾有獎金（示範，不強制）。':'W／S 油門煞車、A／D 轉向。跟著黃色箭頭開到光圈；按住空白鍵轉彎可以甩尾，甩尾有獎金（示範，不強制）。')+(TUT.drifted?' ✓ 已成功甩尾！':'');
+  if(TUT.step===6)return'劇本示範：你現在有 1 星通緝。看小地圖的紅藍警車點，開離警車、躲出它的視線，星星閃爍後就會下降。教學裡警察抓不到你，慢慢來。';
+  if(TUT.step===7)return'正式局賺到目標的 35%／70% 時，會跳出三選一升級。這次選的升級只在教學裡有效，正式局會重新開始。';
+  if(TUT.step===8)return'正式目標：90 秒內賺到通緝令目標金額，再甩掉所有通緝星等就成功。被逮捕只保留一半現金，時間到也會結算。準備好了就開始每日通緝令！';
+  return'';
+}
+function tutRender(){
+  $('tutTitle').textContent='🎓 '+TUT_TITLES[TUT.step];
+  $('tutProg').textContent='第 '+TUT.step+' / 8 步'+(TUT.step===1?'（介面 '+(TUT.sub+1)+'/4）':'');
+  $('tutDots').textContent='●'.repeat(TUT.step)+'○'.repeat(8-TUT.step);
+  $('tutText').textContent=tutText();
+  const nx=$('tutNext'),sk=$('tutSkip');
+  nx.style.display=(TUT.step===1||TUT.step===8)?'block':'none';
+  nx.textContent=TUT.step===8?'開始每日通緝令':TUT.sub<3?'下一步':'開始練習';
+  sk.textContent=TUT.step===8?'回主選單':TUT.skipArm?'確定跳過？再點一次':'跳過教學';
+  sk.classList.toggle('arm',!!TUT.skipArm&&TUT.step!==8);
+  document.body.classList.toggle('tut-keys',TUT.step===1&&TUT.sub===3&&!isTouch);
+}
+function tutHiUpdate(){
+  const hi=$('tutHi');
+  if(!TUT.active||TUT.step!==1){hi.style.display='none';return}
+  let r=null;
+  if(TUT.sub===0)r={left:SAFE.l+12,top:SAFE.t+12,width:miniSize,height:miniSize};
+  else if(TUT.sub===1)r=$('panel').getBoundingClientRect();
+  else if(TUT.sub===2)r=$('runHud').getBoundingClientRect();
+  else if(isTouch){const a=$('bUse').getBoundingClientRect(),b=$('bAlt').getBoundingClientRect();r={left:Math.min(a.left,b.left),top:Math.min(a.top,b.top),width:Math.max(a.right,b.right)-Math.min(a.left,b.left),height:Math.max(a.bottom,b.bottom)-Math.min(a.top,b.top)}}
+  else r=$('tutKeys').getBoundingClientRect();
+  hi.style.display='block';
+  hi.style.left=(r.left-5)+'px';hi.style.top=(r.top-5)+'px';
+  hi.style.width=(r.width+10)+'px';hi.style.height=(r.height+10)+'px';
+}
+function tutGo(s){
+  TUT.step=s;TUT.skipArm=false;TUT.awayT=0;TUT.target=null;M.step=-1;M.ring=false;
+  const b=startBlock();
+  if(s===1){TUT.sub=0}
+  else if(s===2){TUT.target={x:b.x+290,y:b.y+9};M.ring=true}
+  else if(s===3){
+    for(let k=picks.length-1;k>=0;k--)if(picks[k].tut)picks.splice(k,1);
+    const pts=[[b.x+B-9,b.y+70],[b.x+B-9,b.y+140],[b.x+B-9,b.y+210]];
+    TUT.pick={x:pts[0][0],y:pts[0][1],v:100,tut:true};picks.push(TUT.pick);
+    picks.push({x:pts[1][0],y:pts[1][1],v:100,tut:true},{x:pts[2][0],y:pts[2][1],v:100,tut:true});
+    TUT.target=TUT.pick;
+  }
+  else if(s===4){if(P.car){tutGo(5);return}TUT.target=startCar}
+  else if(s===5){TUT.target={x:nodeX(5),y:nodeX(4)};M.ring=true;TUT.drift0=RUN.driftPts;TUT.drifted=false}
+  else if(s===6){
+    stars=1;heat=100;unseen=0;bust=0;seen=false;maxStars=Math.max(maxStars,1);sfx('alarm');
+    showCrime('教學示範：通緝 +1 星','開離警車、躲出視線就能降星');
+    let cop=null,bd=1e9;for(const c of cars)if(c.liv==='police'&&c.ai){const d=Math.hypot(c.x-P.x,c.y-P.y);if(d<bd){bd=d;cop=c}}
+    const F=focus();
+    if(!cop)cop=makeCar(F.x-380,F.y,0,{liv:'police',ai:'police',maxV:397,acc:370,color:'#e9edf5'});
+    for(let k=cars.length-1;k>=0;k--)if(cars[k]!==cop&&cars[k].liv==='police'&&cars[k].ai)cars.splice(k,1); // one scripted police car only
+    cop.x=clamp(F.x-380,60,WORLD-60);cop.y=clamp(F.y,60,WORLD-60);cop.a=0;cop.vx=120;cop.vy=0;cop.hp=100;cop.hb=false;cop.ai='police';cop.st=null;cop.chase=false;
+    const dx=F.x-cop.x,dy=F.y-cop.y,l=Math.hypot(dx,dy)||1;
+    TUT.target={x:clamp(F.x+dx/l*900,100,WORLD-100),y:clamp(F.y+dy/l*900,100,WORLD-100)};M.ring=true;
+  }
+  else if(s===7){tutRender();showUpgrade(true);return}
+  else if(s===8){stars=0;heat=0;unseen=0;bust=0;seen=false;markTutDone();sfx('win')}
+  tutRender();
+}
+function tutAdvance(to,msg){sfx('done');if(msg)toast(msg);tutGo(to)}
+function tutUpdate(dt){
+  if(P.hp<40)P.hp=40;
+  if(P.car&&P.car.hp<30)P.car.hp=30;
+  const F=focus();
+  if(TUT.step===2){if(!P.car&&Math.hypot(P.x-TUT.target.x,P.y-TUT.target.y)<42)tutAdvance(3,'很好！接著撿現金')}
+  else if(TUT.step===3){if(TUT.pick&&!picks.includes(TUT.pick))tutAdvance(4,'撿到了！連續撿就有 Combo')}
+  else if(TUT.step===4){if(P.car)tutAdvance(5,'上車了！')}
+  else if(TUT.step===5){
+    if(!TUT.drifted&&RUN.driftPts>TUT.drift0){TUT.drifted=true;toast('甩尾成功！');tutRender()}
+    if(P.car&&Math.hypot(F.x-TUT.target.x,F.y-TUT.target.y)<85)tutAdvance(6,'開得不錯！最後認識通緝');
+  }
+  else if(TUT.step===6){
+    if(stars===0){tutAdvance(7,'成功甩掉警察！');return}
+    let nd=1e9;for(const c of cars)if(c.liv==='police'&&c.ai)nd=Math.min(nd,Math.hypot(c.x-F.x,c.y-F.y));
+    if(nd>760){TUT.awayT+=dt;if(TUT.awayT>1){stars=0;heat=0;unseen=0;seen=false;tutAdvance(7,'已經拉開距離，甩掉警察！')}}else TUT.awayT=0;
+  }
+}
+function startTutorial(){
+  if(sound)audioInit(true);
+  TUT.active=true;TUT.step=0;TUT.sub=0;TUT.target=null;TUT.pick=null;TUT.skipArm=false;
+  stars=0;heat=0;unseen=0;bust=0;seen=false;maxStars=0;crimes=0;jobs=0;runT=0;hurtT=0;lastHitT=-9;
+  RUN=freshRun();for(const k in UP)UP[k]=false;
+  for(let k=picks.length-1;k>=0;k--)if(picks[k].tut)picks.splice(k,1);
+  const b=startBlock(),sx=b.x+140,sy=nodeX(4)+CURB;
+  if(P.car){P.car.hb=true;P.car=null}
+  if(!cars.includes(startCar))startCar=makeCar(sx,sy,0,{perm:true,color:'#e0483d',maxV:445,acc:360});
+  Object.assign(startCar,{x:sx,y:sy,a:0,vx:0,vy:0,vl:0,throttle:0,steer:0,hb:true,hp:100,ai:null,st:null,siren:false,chase:false,idle:false});
+  P.x=b.x+86;P.y=b.y+9;P.a=0;P.vx=P.vy=0;P.hp=100;P.down=0;P.cash=0;
+  M.step=-1;
+  hide('menu');hide('overOv');hide('pauseOv');hide('upOv');
+  document.body.classList.add('playing','tutorial');
+  mode='play';cam.x=P.x;cam.y=P.y;cv.focus();
+  tutGo(1);
+}
+function exitTutorial(to){
+  TUT.active=false;TUT.target=null;TUT.pick=null;TUT.skipArm=false;
+  stars=0;heat=0;unseen=0;bust=0;seen=false;
+  for(let k=picks.length-1;k>=0;k--)if(picks[k].tut)picks.splice(k,1);
+  document.body.classList.remove('tutorial','tut-keys');$('tutHi').style.display='none';
+  if(to==='start'){startFormal();return}
+  mode='menu';document.body.classList.remove('playing');show('menu');syncMenuTut();
+}
+function tutNext(){
+  if(!TUT.active)return;
+  if(TUT.step===1){sfx('click');if(TUT.sub<3){TUT.sub++;tutRender()}else tutGo(2)}
+  else if(TUT.step===8)exitTutorial('start');
+}
+function tutSkip(){
+  if(!TUT.active)return;
+  if(TUT.step===8){exitTutorial('menu');return}
+  if(!TUT.skipArm){TUT.skipArm=true;tutRender();clearTimeout(TUT.skipTimer);TUT.skipTimer=setTimeout(()=>{TUT.skipArm=false;if(TUT.active)tutRender()},3000);return}
+  clearTimeout(TUT.skipTimer);markTutDone();exitTutorial('menu');toast('已跳過教學，主選單可隨時重玩課程');
+}
+function startFormal(){
+  if(sound)audioInit(true);
+  if(!tutDone)markTutDone();
+  TUT.active=false;document.body.classList.remove('tutorial','tut-keys');$('tutHi').style.display='none';
+  hide('menu');document.body.classList.add('playing');
+  respawn();cv.focus();
+}
+
 /* ---------- upgrades & run loop ---------- */
 const UPG=[
  {id:'magnet',n:'🧲 現金磁鐵',d:'附近的現金自動飛向你，撿錢不用貼過去。'},
@@ -886,9 +1065,9 @@ const UPG=[
  {id:'scanner',n:'📡 警用掃描器',d:'小地圖顯示警車視線範圍，警車位置永遠標記。'},
  {id:'plate',n:'🪪 假車牌',d:'躲出視線 5 秒就降 1 星（原本 8 秒）。'},
  {id:'armor',n:'🛡️ 防撞車身',d:'你開的車碰撞傷害減半，並立刻修復目前車況。'}];
-function showUpgrade(){
+function showUpgrade(demo){
   const pool=UPG.filter(u=>!UP[u.id]);
-  RUN.pendingUp=false;RUN.upIdx++;
+  RUN.pendingUp=false;if(!demo)RUN.upIdx++;
   if(!pool.length)return;
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
   const grid=$('upGrid');grid.textContent='';
@@ -899,10 +1078,11 @@ function showUpgrade(){
     b.addEventListener('click',()=>{
       UP[u.id]=true;
       if(u.id==='armor'&&P.car)P.car.hp=Math.min(100,P.car.hp+35);
-      hide('upOv');mode='play';sfx('pick');toast('已裝備：'+u.n);cv.focus();
+      hide('upOv');mode='play';sfx('pick');toast('已裝備：'+u.n);cv.focus();if(demo&&TUT.active&&TUT.step===7)tutGo(8);
     });
     grid.append(b);
   }
+  $('upSub').textContent=demo?'教學示範：正式局賺到里程碑時會跳出三選一，選一個試試。':'里程碑達成！選好就繼續狂飆。';
   mode='upgrade';show('upOv');sfx('upgrade');
 }
 function stuntUpdate(dt){
@@ -925,6 +1105,7 @@ function stuntUpdate(dt){
   }else RUN.driftT=Math.max(0,RUN.driftT-dt*2);
 }
 function runUpdate(dt){
+  if(TUT.active){if(RUN.comboT>0){RUN.comboT-=dt;if(RUN.comboT<=0)RUN.combo=0}stuntUpdate(dt);return}
   if(!RUN.started)return;
   RUN.left-=dt;
   if(RUN.comboT>0){RUN.comboT-=dt;if(RUN.comboT<=0)RUN.combo=0}
@@ -949,7 +1130,7 @@ function managers(dt){
     else if(c.ai==='police'){if(d>2000&&d>vr){cars.splice(k,1);continue}pol.push({c,d})}
     else if(!c.perm&&d>1800&&d>vr)cars.splice(k,1);
   }
-  const want=WANT[stars];
+  const want=(TUT.active&&TUT.step===6)?1:WANT[stars];
   if(pol.length>want){pol.sort((a,b)=>b.d-a.d);for(const o of pol.slice(0,pol.length-want))if(o.d>vr+100){const i=cars.indexOf(o.c);if(i>=0)cars.splice(i,1)}}
   if(traffic<26){spawnTraffic(false);spawnTraffic(false)}
   if(pol.length<want){spawnPolice(false);if(stars>2)spawnPolice(false)}
@@ -1169,6 +1350,7 @@ let toastTimer=0;
 function toast(m){H.toast.textContent=m;H.toast.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>H.toast.classList.remove('on'),1900)}
 function hud(){
   if(mode==='menu')return;
+  tutHiUpdate();
   H.starB.forEach((b,k)=>setP('s'+k,k<stars,v=>b.className=v?'on':''));
   setP('flash',stars>0&&!seen&&unseen>.6,v=>H.stars.classList.toggle('flash',v));
   setP('heatW',stars>=5?100:Math.round(stars?heat-stars*100:heat),v=>H.heatf.style.width=clamp(v,0,100)+'%');
@@ -1182,10 +1364,16 @@ function hud(){
     H.obj.textContent='';if(!v)return;const[a,b,d]=v.split('|');H.obj.append(a+'　'+d+'m');const s=document.createElement('small');s.textContent=b;H.obj.append(s)});
   setP('hurt',hurtT>0,v=>H.hurt.classList.toggle('on',v));
   setT(H.cash,'cash','$'+P.cash.toLocaleString());
-  setT(H.runTime,'runTime',fmtT(Math.max(0,Math.ceil(RUN.left))));
-  setP('runLow',RUN.left<=10,v=>H.runTime.classList.toggle('low',v));
-  setT(H.runGoal,'runGoal','通緝令 $'+P.cash.toLocaleString()+' / $'+DAILY.target.toLocaleString()+(P.cash>=DAILY.target?(stars?'・甩掉通緝就成功':'・達標！'):'・賞金 ×'+DAILY.mult));
-  setP('runBar',Math.round(clamp(P.cash/DAILY.target,0,1)*100),v=>H.runBarF.style.width=v+'%');
+  if(TUT.active){
+    setT(H.runTime,'runTime','🎓 教學中');setP('runLow',false,v=>H.runTime.classList.toggle('low',v));
+    setT(H.runGoal,'runGoal','第 '+TUT.step+' / 8 步・'+TUT_TITLES[TUT.step]+'・不計時');
+    setP('runBar',Math.round(TUT.step/8*100),v=>H.runBarF.style.width=v+'%');
+  }else{
+    setT(H.runTime,'runTime',fmtT(Math.max(0,Math.ceil(RUN.left))));
+    setP('runLow',RUN.left<=10,v=>H.runTime.classList.toggle('low',v));
+    setT(H.runGoal,'runGoal','通緝令 $'+P.cash.toLocaleString()+' / $'+DAILY.target.toLocaleString()+(P.cash>=DAILY.target?(stars?'・甩掉通緝就成功':'・達標！'):'・賞金 ×'+DAILY.mult));
+    setP('runBar',Math.round(clamp(P.cash/DAILY.target,0,1)*100),v=>H.runBarF.style.width=v+'%');
+  }
   setP('comboOn',RUN.combo>1&&RUN.comboT>0,v=>H.combo.classList.toggle('on',v));
   if(RUN.combo>1)setT(H.comboT,'comboT','Combo '+RUN.combo+'　×'+comboMult());
   setP('comboBar',Math.round(clamp(RUN.comboT/4,0,1)*100),v=>H.comboF.style.width=v+'%');
@@ -1209,7 +1397,7 @@ function show(id){$(id).classList.remove('hide')}
 function hide(id){$(id).classList.add('hide')}
 function fmtT(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function gameOver(kind){
-  if(mode!=='play')return;mode='over';
+  if(mode!=='play'||TUT.active)return;mode='over';
   const bonus=kind==='escape'?Math.round(200*DAILY.mult):0;
   const kept=kind==='escape'?P.cash+bonus:kind==='busted'?Math.floor(P.cash*.5):kind==='wasted'?Math.floor(P.cash*.6):P.cash;
   let best=0;try{best=+localStorage.getItem('nh_best')||0}catch(e){}
@@ -1229,6 +1417,7 @@ function gameOver(kind){
   show('overOv');
 }
 function respawn(){
+  TUT.active=false;TUT.target=null;document.body.classList.remove('tutorial','tut-keys');$('tutHi').style.display='none';
   if(P.car){P.car.hb=true;P.car=null}
   for(let k=cars.length-1;k>=0;k--){const c=cars[k];if(c.ai||(!c.perm))cars.splice(k,1)}
   peds.length=0;sparks.length=0;
@@ -1248,7 +1437,10 @@ function togglePause(){
   if(mode==='play'){mode='pause';show('pauseOv')}
   else if(mode==='pause'){mode='play';hide('pauseOv');cv.focus()}
 }
-$('startBtn').addEventListener('click',()=>{if(sound)audioInit(true);resetRun(true);mode='play';hide('menu');document.body.classList.add('playing');cam.x=P.x;cam.y=P.y;cv.focus();if(tutDone){nextJob();toast('每日通緝令：90 秒賺 $'+DAILY.target.toLocaleString()+' 並甩掉通緝')}else{setStep(0);toast('90 秒通緝令開始，先跟著教學走')}});
+$('startBtn').addEventListener('click',startFormal);
+$('tutBtn').addEventListener('click',startTutorial);
+$('tutNext').addEventListener('click',tutNext);
+$('tutSkip').addEventListener('click',tutSkip);
 $('resumeBtn').addEventListener('click',togglePause);
 $('pauseBtn').addEventListener('click',togglePause);
 $('againBtn').addEventListener('click',()=>{if(sound)audioInit(true);respawn();cv.focus()});
@@ -1256,8 +1448,8 @@ $('restartBtn').addEventListener('click',()=>{respawn();cv.focus()});
 $('audioBtn').addEventListener('click',()=>{if(!sound)setSound(true);else audioInit(true)});
 $('soundBtn').addEventListener('click',()=>setSound(!sound));
 $('muteBtn').addEventListener('click',()=>{setSound(!sound);cv.focus()});
-setSound(sound,true);updateDailyCard();
-document.querySelectorAll('button').forEach(b=>{if(!['audioBtn','soundBtn','muteBtn','startBtn','againBtn'].includes(b.id))b.addEventListener('click',()=>sfx('click'))});
+setSound(sound,true);updateDailyCard();syncMenuTut();
+document.querySelectorAll('button').forEach(b=>{if(!['audioBtn','soundBtn','muteBtn','startBtn','againBtn','tutBtn','tutNext','tutSkip'].includes(b.id))b.addEventListener('click',()=>sfx('click'))});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')togglePause()});
 
 /* ---------- input ---------- */
@@ -1302,7 +1494,7 @@ function update(dt){
   for(const c of cars){if(c.ai==='traffic')laneFollow(c,dt,c.cruise);else if(c.ai==='police')policeAI(c,dt);carPhysics(c,dt)}
   collideCars();
   pedsUpdate(dt);
-  if(mode==='play'){runT+=dt;wantedUpdate(dt);pickupsUpdate(dt);missionUpdate();if(mode==='play')runUpdate(dt)}
+  if(mode==='play'){runT+=dt;wantedUpdate(dt);pickupsUpdate(dt);missionUpdate(dt);if(mode==='play')runUpdate(dt)}
   hurtT-=dt;
   managers(dt);particles(dt);audioUpdate(dt);
 }
@@ -1327,7 +1519,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__game={tilt,toggleTilt,P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
+window.__game={tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
 }
 </script>
 </body>
