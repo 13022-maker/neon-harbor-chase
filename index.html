@@ -133,7 +133,7 @@ body.tutorial[data-tut-step="1"][data-tut-sub="2"] #runHud{display:block}
 #tutKeys{position:fixed;right:calc(env(safe-area-inset-right) + 18px);bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:24;background:var(--panel);border-radius:14px;padding:10px 14px;font-size:14px;color:#c9d3e6;display:none;text-align:center;line-height:1.7}
 body.tutorial.tut-keys #tutKeys{display:block}
 /* ---------- multiplayer ---------- */
-#mpRank{position:absolute;right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 190px);width:150px;background:var(--panel);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:7px 10px 8px;font-size:12.5px;line-height:1.45;display:none;pointer-events:auto;cursor:pointer}
+#mpRank{position:absolute;right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 248px);width:150px;background:var(--panel);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:7px 10px 8px;font-size:12.5px;line-height:1.45;display:none;pointer-events:auto;cursor:pointer}
 body.mp #mpRank{display:block}
 #mpRank h3{margin:0 0 3px;font-size:12px;color:var(--amber);letter-spacing:.08em}
 #mpRank .r{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
@@ -234,10 +234,14 @@ body.tutorial #toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 262px);f
    including narrow landscape viewports shrunk by browser toolbars. */
 #obj{position:fixed;left:calc(50% - 24px + (env(safe-area-inset-left) - env(safe-area-inset-right)) / 2);transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 50px);margin:0;padding:4px 14px;border:0;border-radius:999px;background:var(--panel);font-size:12.5px;max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 280px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 #obj small{display:inline;margin-left:8px;font-size:11.5px}
-#runHud{top:calc(env(safe-area-inset-top) + 8px);left:calc(50% - 44px);display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-width:0;width:auto;max-width:calc(100vw - 410px);padding:5px 14px;border-radius:999px}
-#runHud b{font-size:20px}
-#runHud small{display:inline;margin:0;font-size:11.5px;white-space:nowrap}
-#runBar{width:44px;margin:0}
+/* Max-width is the minimap-to-stars-panel gap for a pill centred at
+   50%-44px; the old 100vw-410px cap squeezed the time into the amount
+   at ~600px wide. Time/amount never shrink (global min-width:0 would
+   let flex crush them into each other) — the progress bar gives way. */
+#runHud{top:calc(env(safe-area-inset-top) + 8px);left:calc(50% - 44px);display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-width:0;width:auto;max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 288px);padding:5px 14px;border-radius:999px}
+#runHud b{font-size:20px;flex:none}
+#runHud small{display:inline;margin:0;font-size:11.5px;white-space:nowrap;flex:none}
+#runBar{width:44px;margin:0;flex:0 1 44px}
 body.tutorial[data-tut-step="1"][data-tut-sub="2"] #runHud{display:flex}
 #combo{top:calc(env(safe-area-inset-top) + 128px);padding:3px 12px 5px;font-size:14px}
 /* Ranking under the right stars panel; buttons stay in the bottom corner.
@@ -1567,11 +1571,43 @@ function drawArrow(){
     if(ax>VW-178&&ay>VH-134)ay=VH-134; /* clear of run/enter buttons */
     if(ax<SAFE.l+178&&ay<SAFE.t+238)ax=SAFE.l+178; /* clear of tilt/cal column */
     if(MP.active&&ax<190&&ay>238&&ay<388)ax=190} /* clear of ranking */
-  /* While a toast/banner (e.g. the opening 每日通緝令) or the context
-     hint is up, drop the badge below it instead of letting it cover
-     the distance number. */
-  for(const el of[H.toast,H.hint])if(el.classList.contains('on')){const r=el.getBoundingClientRect();
-    if(ax>r.left-28&&ax<r.right+28&&ay>r.top-28&&ay<r.bottom+28)ay=Math.min(r.bottom+28,VH-56)}
+  /* Keep the badge clear of every HUD element that could cover it
+     (countdown panel, mission pill, stars panel, ranking, banner/toast,
+     combo, crime flash, hint, buttons, minimap). Desktop had no clamp
+     at all, so a due-north target put the badge under the countdown
+     panel. Search push-out candidates (4 directions per obstacle) for
+     the nearest spot whose badge box overlaps nothing. */
+  const obs=[{left:SAFE.l+12,top:SAFE.t+12,right:SAFE.l+12+miniSize,bottom:SAFE.t+12+miniSize}];
+  for(const id of['runHud','panel','obj','mpRank','combo','crime','toast','hint','bust','pauseBtn','muteBtn','bTilt','bCal','bUse','bAlt','bGas','bBrake','joyTip','tutCard']){
+    const el=$(id);if(!el)continue;
+    if(['combo','crime','toast','hint'].includes(id)&&!el.classList.contains('on'))continue;
+    const cs=getComputedStyle(el);
+    if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)continue;
+    const r=el.getBoundingClientRect();
+    if(r.width>0&&r.height>0)obs.push(r);
+  }
+  const PAD=26; /* badge radius 24 + 2px gap */
+  const hits=(x,y)=>obs.filter(r=>x>r.left-PAD&&x<r.right+PAD&&y>r.top-PAD&&y<r.bottom+PAD);
+  if(hits(ax,ay).length){
+    const score=(x,y)=>{let s=0;for(const r of hits(x,y))s+=Math.max(0,Math.min(x+24,r.right)-Math.max(x-24,r.left))+Math.max(0,Math.min(y+24,r.bottom)-Math.max(y-24,r.top));return s};
+    let frontier=[[ax,ay]],best=[ax,ay],bestScore=score(ax,ay);
+    const seen=new Set([Math.round(ax)+','+Math.round(ay)]);
+    for(let depth=0;depth<6&&frontier.length;depth++){
+      const next=[];
+      for(const[x,y]of frontier)for(const r of hits(x,y))
+        for(const[nx,ny]of[[r.left-PAD,y],[r.right+PAD,y],[x,r.top-PAD],[x,r.bottom+PAD]]){
+          const cx=clamp(nx,PAD,VW-PAD),cy=clamp(ny,PAD,VH-PAD),key=Math.round(cx)+','+Math.round(cy);
+          if(seen.has(key))continue;seen.add(key);next.push([cx,cy]);
+        }
+      if(!next.length)break;
+      next.sort((p,q)=>score(p[0],p[1])-score(q[0],q[1])||Math.hypot(p[0]-ax,p[1]-ay)-Math.hypot(q[0]-ax,q[1]-ay));
+      const free=next.filter(([x,y])=>!hits(x,y).length);
+      if(free.length){free.sort((p,q)=>Math.hypot(p[0]-ax,p[1]-ay)-Math.hypot(q[0]-ax,q[1]-ay));best=free[0];bestScore=0;break}
+      if(score(next[0][0],next[0][1])<bestScore){best=next[0];bestScore=score(next[0][0],next[0][1])}
+      frontier=next.slice(0,24);
+    }
+    ax=best[0];ay=best[1];
+  }
   arrowPos={x:ax,y:ay};
   const F=focus(),dist=Math.round(Math.hypot(t.x-F.x,t.y-F.y)/10);
   ctx.save();ctx.translate(ax,ay);
