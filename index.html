@@ -177,7 +177,7 @@ body.mp #mpRank{display:block}
 /* Mission info leaves the right panel (it wrapped badly there) and becomes
    a centred pill under the countdown, shifted right of the pause/mute
    column; single line, never拆字. */
-#obj{position:fixed;left:calc(50% + 30px);transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 122px);margin:0;padding:4px 12px;border:0;border-radius:999px;background:var(--panel);font-size:12px;max-width:calc(100vw - 116px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+#obj{position:fixed;left:calc(50% + 42px);transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 134px);margin:0;padding:4px 12px;border:0;border-radius:999px;background:var(--panel);font-size:12px;max-width:calc(100vw - 116px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 #obj small{display:inline;margin-left:7px;font-size:11px}
 #pauseBtn,#muteBtn{width:38px;height:38px}
 #muteBtn{left:calc(env(safe-area-inset-left) + 56px)}
@@ -222,21 +222,28 @@ body.tutorial #toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 262px);f
 #panel{top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 10px);min-width:0;width:138px;padding:6px 10px;border-radius:12px}
 #stars{font-size:17px;letter-spacing:1px;white-space:nowrap}
 #heat{margin-top:3px}
-#wstat{font-size:10.5px;min-height:0;margin-top:1px}
+#wstat{font-size:10.5px;min-height:0;margin-top:1px;white-space:nowrap}
 #cash{font-size:16px;margin-top:1px}
 #spd{font-size:11px}
 #hp{font-size:11px;gap:5px;margin-top:2px}
 #hp i{width:48px}
-#obj{position:fixed;left:calc(50% - 24px);transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 50px);margin:0;padding:4px 14px;border:0;border-radius:999px;background:var(--panel);font-size:12.5px;max-width:min(52vw,calc(100vw - 400px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+/* Pill centred in the gap between minimap (<=108px) and stars panel
+   (138px + margins): max-width keeps both edges clear at any width,
+   including narrow landscape viewports shrunk by browser toolbars. */
+#obj{position:fixed;left:calc(50% - 24px + (env(safe-area-inset-left) - env(safe-area-inset-right)) / 2);transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 50px);margin:0;padding:4px 14px;border:0;border-radius:999px;background:var(--panel);font-size:12.5px;max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 280px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 #obj small{display:inline;margin-left:8px;font-size:11.5px}
-#runHud{top:calc(env(safe-area-inset-top) + 8px);left:calc(50% - 44px);display:flex;align-items:center;gap:8px;min-width:0;max-width:calc(100vw - 410px);padding:5px 14px;border-radius:999px}
+#runHud{top:calc(env(safe-area-inset-top) + 8px);left:calc(50% - 44px);display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-width:0;width:auto;max-width:calc(100vw - 410px);padding:5px 14px;border-radius:999px}
 #runHud b{font-size:20px}
 #runHud small{display:inline;margin:0;font-size:11.5px;white-space:nowrap}
 #runBar{width:44px;margin:0}
 body.tutorial[data-tut-step="1"][data-tut-sub="2"] #runHud{display:flex}
 #combo{top:calc(env(safe-area-inset-top) + 128px);padding:3px 12px 5px;font-size:14px}
-/* Ranking under the right stars panel; buttons stay in the bottom corner. */
-#mpRank{right:calc(env(safe-area-inset-right) + 10px);top:calc(env(safe-area-inset-top) + 130px);width:174px;padding:5px 9px 6px;font-size:11.5px;line-height:1.4}
+/* Ranking under the right stars panel; buttons stay in the bottom corner.
+   left:auto is essential: narrow landscape viewports (in-app browser
+   toolbars shrink width to <=640px) also match the portrait query above,
+   whose left:12px would otherwise win over right+width and dump the
+   ranking on top of the tilt button. */
+#mpRank{left:auto;right:calc(env(safe-area-inset-right) + 10px);top:calc(env(safe-area-inset-top) + 130px);width:174px;padding:5px 9px 6px;font-size:11.5px;line-height:1.4}
 #pauseBtn,#muteBtn{width:36px;height:36px}
 #muteBtn{left:calc(env(safe-area-inset-left) + 54px)}
 #bTilt,#bCal{height:32px;padding:0 11px;font-size:12.5px}
@@ -249,7 +256,7 @@ body.tilt.incar #bAlt{right:calc(env(safe-area-inset-right) + 108px);bottom:calc
 #joyTip{width:84px;height:84px;left:calc(env(safe-area-inset-left) + 16px);bottom:calc(env(safe-area-inset-bottom) + 16px);font-size:11px;padding:8px}
 body.touch #hint{bottom:calc(env(safe-area-inset-bottom) + 96px);font-size:13px}
 #toast{top:calc(env(safe-area-inset-top) + 86px);font-size:15px}
-#tutCard{bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(560px,62vw);max-height:36dvh;overflow:hidden;padding:8px 12px;border-radius:13px}
+#tutCard{left:50%;right:auto;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(560px,62vw);max-height:36dvh;overflow:hidden;padding:8px 12px;border-radius:13px}
 #tutTitle{font-size:15px}
 #tutText{font-size:12.5px;line-height:1.35;margin:3px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #tutBtns button{min-height:34px;font-size:13px}
@@ -258,6 +265,12 @@ body.tutorial #panel{width:138px}
 h1{font-size:34px}
 .sub{margin-bottom:12px}
 .keys{margin-top:12px}
+}
+/* Very short landscape (browser toolbars eat height, ~300px left):
+   compact the 4-player ranking so its bottom clears the touch buttons. */
+@media(orientation:landscape) and (max-height:340px){
+#mpRank{top:calc(env(safe-area-inset-top) + 122px);padding:4px 8px 5px;font-size:11px;line-height:1.3}
+#mpRank h3{margin-bottom:1px}
 }
 @media(prefers-reduced-motion:reduce){#stars.flash b.on{animation:none}#toast{transition:none}}
 </style>
@@ -1544,10 +1557,11 @@ function drawArrow(){
   let ax=VW/2+dx*k,ay=VH/2+dy*k;const a=Math.atan2(dy,dx);
   // Landscape: keep the distance badge clear of the left button column,
   // the top info pills and the bottom-right touch buttons.
-  if(VW>VH&&VH<500){ax=clamp(ax,SAFE.l+222,VW-64);ay=clamp(ay,112,VH-110)}
+  if(VW>VH&&VH<500){ax=clamp(ax,SAFE.l+222,MP.active?VW-208:VW-64);ay=clamp(ay,112,VH-110)} /* mp: clear of ranking */
   else if(VW<640){ax=clamp(ax,60,VW-60);ay=clamp(ay,198,VH-56);
     if(ax>VW-178&&ay>VH-134)ay=VH-134; /* clear of run/enter buttons */
-    if(ax<SAFE.l+178&&ay<SAFE.t+238)ax=SAFE.l+178} /* clear of tilt/cal column */
+    if(ax<SAFE.l+178&&ay<SAFE.t+238)ax=SAFE.l+178; /* clear of tilt/cal column */
+    if(MP.active&&ax<190&&ay>238&&ay<388)ax=190} /* clear of ranking */
   const F=focus(),dist=Math.round(Math.hypot(t.x-F.x,t.y-F.y)/10);
   ctx.save();ctx.translate(ax,ay);
   ctx.fillStyle='rgba(10,16,32,.78)';ctx.beginPath();ctx.arc(0,0,24,0,TAU);ctx.fill();
@@ -1627,7 +1641,11 @@ function hud(){
   const t=objTarget();
   setP('obj',M.step<0?'':M.label+'|'+M.sub+'|'+(t?Math.round(Math.hypot(t.x-focus().x,t.y-focus().y)/10):0),v=>{
     H.obj.textContent='';if(!v)return;let[a,b,d]=v.split('|');
-    if(VW<640){a=a.replace('跑腿：','');b=b.replace('獎金 ','獎金').replace('，已完成 ','・')}
+    /* Compact mission pill on phones (portrait or short landscape):
+       drop the 跑腿： prefix and compress the reward line so the pill
+       never truncates; very narrow portrait also drops the trip count. */
+    if(VW<640||(VW>VH&&VH<500)){a=a.replace('跑腿：','');b=b.replace('獎金 ','獎金').replace('，已完成 ','・').replace(' 趟','趟')}
+    if(VW<360&&VW<VH){a=a.replace('開到標記點','標記點');b=b.replace(/・\d+趟$/,'')}
     H.obj.append(a+'　'+d+'m');const s=document.createElement('small');s.textContent=b;H.obj.append(s)});
   setP('hurt',hurtT>0,v=>H.hurt.classList.toggle('on',v));
   setT(H.cash,'cash','$'+P.cash.toLocaleString());
