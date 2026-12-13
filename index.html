@@ -139,6 +139,41 @@ body.tutorial[data-tut-step="1"][data-tut-sub="2"] #runHud{display:block}
 #tutKeys{position:fixed;right:calc(env(safe-area-inset-right) + 18px);bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:24;background:var(--panel);border-radius:14px;padding:10px 14px;font-size:14px;color:#c9d3e6;display:none;text-align:center;line-height:1.7}
 body.tutorial.tut-keys #tutKeys{display:block}
 #fsGuide{z-index:60}
+/* ---------- garage (P1 merge collection) ---------- */
+#garageBtn{flex:0 0 118px}
+#garOv{z-index:55}
+#garOv .card{max-width:640px}
+#garHead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#garHead h1{font-size:32px;margin:0}
+#garProg{color:#ffd15a;font-weight:800;font-size:14px}
+#garSub{color:#9fb0cc;font-size:13px;margin:6px 0 12px;line-height:1.5}
+.garGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.garCard{border:1px solid rgba(255,255,255,.14);background:rgba(238,242,250,.06);border-radius:14px;padding:9px 8px 10px;text-align:center;position:relative}
+.garCard.seat{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber),0 0 16px rgba(255,194,61,.35)}
+.garCard.locked{opacity:.55}
+.garCard canvas{position:static;inset:auto;width:100%;max-width:104px;height:auto;display:block;margin:0 auto}
+.garCard b{display:block;font-size:15px;margin-top:2px}
+.garCard small{display:block;color:#9fb0cc;font-size:11px;line-height:1.45;min-height:32px}
+.garCnt{position:absolute;top:7px;right:9px;font-weight:900;color:#9cf28c;font-size:15px}
+.garBtns{display:grid;gap:6px;margin-top:7px}
+.garBtns button{min-height:36px;border:0;border-radius:10px;font:800 13px/1 inherit;cursor:pointer;background:rgba(238,242,250,.14);color:var(--ink);padding:0 6px}
+.garBtns button.merge{background:var(--amber);color:#141821}
+.garBtns button:disabled{opacity:.38;cursor:not-allowed}
+.garCard.flash{animation:garFlash .9s ease-out}
+@keyframes garFlash{0%{box-shadow:0 0 0 3px #fff,0 0 34px rgba(255,194,61,.95);transform:scale(1.06)}100%{box-shadow:none;transform:none}}
+#ovGarage{margin:0 0 14px;border:1px solid rgba(255,194,61,.5);background:rgba(255,194,61,.1);border-radius:12px;padding:9px 12px;font-weight:800;color:#ffd15a;font-size:15px}
+#ovGarage:empty{display:none}
+@media(orientation:landscape) and (max-height:500px){
+#garOv .card{padding:12px 16px}
+#garHead h1{font-size:24px}
+#garSub{margin:3px 0 8px;font-size:12px}
+.garGrid{grid-template-columns:repeat(6,1fr);gap:7px}
+.garCard{padding:6px 5px 7px}
+.garCard b{font-size:13px}
+.garCard small{font-size:10px;min-height:42px}
+.garBtns button{min-height:32px;font-size:12px}
+}
+@media(max-width:640px){.garGrid{gap:7px}.garCard{padding:7px 5px 8px}.garCard b{font-size:13.5px}.garCard small{font-size:10.5px}.garBtns button{font-size:12px;min-height:34px}}
 #fsGuide .card{max-width:440px}
 #fsGuide ol{margin:10px 0 16px;padding-left:22px;line-height:1.75;color:#dbe4f5}
 #fsGuide h2{margin:0;font-size:24px}
@@ -344,7 +379,7 @@ h1{font-size:34px}
     <button class="go" id="tutBtn">🎓 新手教學課程</button>
     <p id="tutHint"></p>
     <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button></div>
-    <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button></div>
+    <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button><button class="go alt" id="garageBtn">🚗 車庫</button></div>
     <div class="row"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button></div>
     <p id="audioState" role="status">點「啟用聲音」測試；iPhone 若仍無聲，請關閉側邊靜音開關並調高音量。</p>
     <div class="keys">
@@ -383,6 +418,14 @@ h1{font-size:34px}
     <button class="go" id="fsGuideClose">知道了</button>
   </div>
 </div>
+<div class="ov hide" id="garOv" role="dialog" aria-label="車庫合成收集">
+  <div class="card">
+    <div id="garHead"><h1>🚗 車<em>庫</em></h1><span id="garProg"></span></div>
+    <p id="garSub">每局結算把本局開過的最高級車收進車庫（成功甩掉警察額外多一台；座駕本身不重複入庫）。同級兩台合成高一級；選一台當座駕，開局就停在你旁邊，駕駛座駕時有速度／耐久／現金加成。</p>
+    <div class="garGrid" id="garGrid"></div>
+    <div class="row"><button class="go alt" id="garBackBtn">返回</button></div>
+  </div>
+</div>
 <div class="ov hide" id="pauseOv">
   <div class="card">
     <h1 style="font-size:34px">暫停中</h1>
@@ -416,7 +459,12 @@ h1{font-size:34px}
     <p class="sub" id="ovP"></p>
     <div class="stats" id="ovStats"></div>
     <div id="mpResults"></div>
+    <div id="ovGarage"></div>
     <button class="go" id="againBtn">再玩一局</button>
+    <div class="row" id="overNav">
+      <button class="go alt" id="overGarageBtn">🚗 車庫合成</button>
+      <button class="go alt" id="overMenuBtn">回主選單</button>
+    </div>
     <div class="row" id="mpOverBtns" style="display:none">
       <button class="go" id="mpAgainBtn">回等待室再戰</button>
       <button class="go alt" id="mpLeaveBtn">離開房間</button>
@@ -536,7 +584,7 @@ function dailyFor(key){
 let DAILY=dailyFor();
 let RUN=null;const UP={magnet:false,turbo:false,scanner:false,plate:false,armor:false};
 function comboMult(c){return Math.min(5,1+Math.floor(Math.max(0,(c==null?RUN.combo:c)-1)/3))}
-function freshRun(){return{left:DAILY.dur,earned:0,combo:0,comboT:0,bestCombo:0,near:0,driftPts:0,driftT:0,driftSfxT:0,upIdx:0,pendingUp:false,pendingWin:false,lastTick:99,started:false}}
+function freshRun(){return{left:DAILY.dur,bestTier:-1,earned:0,combo:0,comboT:0,bestCombo:0,near:0,driftPts:0,driftT:0,driftSfxT:0,upIdx:0,pendingUp:false,pendingWin:false,lastTick:99,started:false}}
 RUN=freshRun();
 /* ---------- multiplayer state (WebRTC room codes, no backend) ---------- */
 const MP_COLORS=['#1f6fd6','#ff4d8d','#3ddc5a','#ffb020'];
@@ -551,6 +599,43 @@ function updateDailyCard(){
   sm.textContent=DAILY.key+'｜90 秒內賺到 $'+DAILY.target.toLocaleString()+' 並甩掉通緝｜賞金 ×'+DAILY.mult+(r.done?'｜今日已完成 ✓':'')+(r.best?'｜今日最佳 $'+Number(r.best).toLocaleString():'');
   el.append(sm);
 }
+/* ---------- garage: merge collection (P1) ----------
+   Six tiers; every world car carries a tier (colour-coded), settlement
+   banks the best non-seat car driven this run, 2 of a tier merge up.
+   Seat car spawns beside the player; bonuses apply only while driving it:
+   speed +3%/tier, damage taken -6%/tier, cash +2%/tier. */
+const CAR_TIERS=[
+ {n:'小貨車',col:'#8d99ae',cols:['#8d99ae','#6c7a89','#a8b2c1'],maxV:390,acc:300},
+ {n:'計程車',col:'#ffd60a',cols:['#ffd60a','#ffb703'],maxV:405,acc:315},
+ {n:'轎車',col:'#1e90ff',cols:['#1e90ff','#06d6a0','#00bbf9','#80ed99'],maxV:420,acc:330},
+ {n:'跑車',col:'#e0483d',cols:['#e0483d','#ef476f','#ff7b00','#8338ec'],maxV:445,acc:360},
+ {n:'警車',col:'#eef1f6',cols:['#eef1f6'],maxV:460,acc:380},
+ {n:'霓虹超跑',col:'#ff4fd8',cols:['#ff4fd8'],maxV:485,acc:410}];
+const GAR=(()=>{const d={counts:[0,0,0,0,0,0],seat:-1};
+  try{const r=JSON.parse(localStorage.getItem('nh_garage')||'null');
+    if(r&&Array.isArray(r.counts))for(let i=0;i<6;i++)d.counts[i]=Math.max(0,Math.min(9999,Math.floor(+r.counts[i])||0));
+    if(r&&Number.isInteger(r.seat)&&r.seat>=0&&r.seat<6&&d.counts[r.seat]>0)d.seat=r.seat;
+  }catch(e){/* corrupted save: start fresh */}
+  return d})();
+function saveGarage(){try{localStorage.setItem('nh_garage',JSON.stringify(GAR))}catch(e){}}
+const garTotal=()=>GAR.counts.reduce((a,b)=>a+b,0);
+const seatBonus=t=>({spd:1+.03*t,dmg:1-.06*t,cash:1+.02*t});
+function weightedTier(){const r=Math.random();return r<.3?0:r<.55?1:r<.8?2:3}
+function collectCar(kind){
+  if(RUN.bestTier<0)return null;
+  const t=RUN.bestTier;let got=1;GAR.counts[t]++;
+  if(kind==='escape'){GAR.counts[t]++;got=2}
+  saveGarage();
+  return{tier:t,got,total:garTotal()};
+}
+function spawnSeatCar(x,y){
+  for(let k=cars.length-1;k>=0;k--)if(cars[k].seat)cars.splice(k,1);
+  const t=GAR.seat;if(t<0||!GAR.counts[t])return null;
+  for(let k=cars.length-1;k>=0;k--){const c=cars[k];if(c!==startCar&&Math.hypot(c.x-x,c.y-y)<52)cars.splice(k,1)}
+  const st=CAR_TIERS[t];
+  const c=makeCar(x,y,0,{perm:true,seat:true,tier:t,liv:t===4?'police':'civ',color:st.col,maxV:st.maxV,acc:st.acc});
+  c.hb=true;return c;
+}
 function resetRun(countPlay){
   DAILY=dailyFor();RUN=freshRun();RUN.started=true;
   for(const k in UP)UP[k]=false;
@@ -563,7 +648,8 @@ function pop(m,col){
   box.append(d);setTimeout(()=>d.remove(),1150);
 }
 function addCash(base,useCombo){
-  const amt=Math.max(5,Math.round(base*(useCombo?comboMult():1)*DAILY.mult/5)*5);
+  const seatMul=(P.car&&P.car.seat)?seatBonus(P.car.tier).cash:1;
+  const amt=Math.max(5,Math.round(base*(useCombo?comboMult():1)*DAILY.mult*seatMul/5)*5);
   P.cash+=amt;RUN.earned+=amt;
   if(!TUT.active){const marks=[.35,.7];
   if(RUN.upIdx<marks.length&&P.cash>=DAILY.target*marks[RUN.upIdx])RUN.pendingUp=true;
@@ -582,7 +668,8 @@ const PCOL=['#1e90ff','#ff4d8d','#ffd60a','#3ddc5a','#a259ff','#ff7b00','#ff3b30
 const WANT=[2,2,3,5,6,8];
 
 function makeCar(x,y,a,o={}){
-  const c={id:carId++,x,y,a,vx:0,vy:0,vl:0,throttle:0,steer:0,hb:true,hp:100,liv:o.liv||'civ',color:o.color||pick(CIV),ai:o.ai||null,perm:!!o.perm,st:o.st||null,maxV:o.maxV||420,acc:o.acc||320,stuck:0,rev:0,waitT:0,pushT:0,lastHit:-9,siren:false,chase:false,wp:null,wpT:0,sk:null,smokeT:0,idle:false,dead:false,cruise:rand(125,165)};
+  const tier=o.tier!=null?o.tier:(o.liv==='police'?4:weightedTier()),ts=CAR_TIERS[tier];
+  const c={id:carId++,x,y,a,vx:0,vy:0,vl:0,throttle:0,steer:0,hb:true,hp:100,liv:o.liv||'civ',tier,seat:!!o.seat,color:o.color||pick(ts.cols),ai:o.ai||null,perm:!!o.perm,st:o.st||null,maxV:o.maxV||ts.maxV,acc:o.acc||ts.acc,stuck:0,rev:0,waitT:0,pushT:0,lastHit:-9,siren:false,chase:false,wp:null,wpT:0,sk:null,smokeT:0,idle:false,dead:false,cruise:rand(125,165)};
   cars.push(c);return c;
 }
 const vfOf=c=>c.vx*Math.cos(c.a)+c.vy*Math.sin(c.a);
@@ -598,7 +685,7 @@ for(const b of blocks)if(b.type==='lot'){for(let k=0;k<11;k++)for(const yy of[b.
 {
   const b=blocks[4+4*N],sx=b.x+140,sy=nodeX(4)+CURB;
   for(let k=cars.length-1;k>=0;k--)if(Math.hypot(cars[k].x-sx,cars[k].y-sy)<90)cars.splice(k,1);
-  startCar=makeCar(sx,sy,0,{perm:true,color:'#e0483d',maxV:445,acc:360});
+  startCar=makeCar(sx,sy,0,{perm:true,tier:3,color:'#e0483d',maxV:445,acc:360});
   P.x=b.x+86;P.y=b.y+9;P.a=0;
 }
 
@@ -720,6 +807,7 @@ function playSfx(k,v){
     else if(k==='escape'){tone(587,.12,'triangle',.26);tone(880,.22,'triangle',.26,0,.12)}
     else if(k==='upgrade'){tone(659,.1,'square',.17);tone(880,.1,'square',.17,0,.09);tone(1175,.16,'square',.17,0,.18)}
     else if(k==='pick'){tone(784,.08,'triangle',.28);tone(1047,.16,'triangle',.28,0,.08)}
+    else if(k==='merge'){[440,587,880,1175].forEach((f,i)=>tone(f,.18,'square',.2,0,i*.09));noise(.3,.16,2400,'bandpass',4200)}
     else if(k==='tick'){tone(1047,.06,'square',.16)}
     else if(k==='win'){[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.28,0,i*.13))}
     else if(k==='lose'){tone(392,.25,'triangle',.26,330);tone(330,.35,'triangle',.26,262,.22)}
@@ -753,7 +841,7 @@ function sparkAt(x,y,n){for(let k=0;k<n&&sparks.length<160;k++){const a=Math.ran
 /* ---------- car physics ---------- */
 function addSkid(a,b,c,d){const o=skidI*4;skid[o]=a;skid[o+1]=b;skid[o+2]=c;skid[o+3]=d;skidI=(skidI+1)%700;skidN=Math.min(700,skidN+1)}
 function hurtCar(c,dmg){
-  if(c.dead)return;if(c===P.car&&UP.armor)dmg*=.5;c.hp-=dmg*(c.liv==='police'?.6:1);
+  if(c.dead)return;if(c===P.car&&UP.armor)dmg*=.5;if(c===P.car&&c.seat)dmg*=seatBonus(c.tier).dmg;c.hp-=dmg*(c.liv==='police'?.6:1);
   if(c.hp<=0){c.hp=0;c.dead=true;if(c.ai==='traffic')ejectDriver(c);c.ai=null;c.siren=false;if(c===P.car)toast('車子報廢了，下車換一台')}
 }
 function carPhysics(c,dt){
@@ -763,7 +851,7 @@ function carPhysics(c,dt){
   let ca=Math.cos(c.a),sa=Math.sin(c.a);
   let vf=c.vx*ca+c.vy*sa,vl=-c.vx*sa+c.vy*ca;
   const grass=onGrass(c.x,c.y),dead=c.hp<=0,t=dead||!driven?0:c.throttle;
-  const boost=(c===P.car&&UP.turbo)?1.3:1;
+  const boost=((c===P.car&&UP.turbo)?1.3:1)*((c===P.car&&c.seat)?seatBonus(c.tier).spd:1);
   if(t>0){if(vf<-5)vf+=620*t*dt;else vf+=c.acc*boost*t*dt*(grass?.5:1)}
   else if(t<0){if(vf>5)vf+=620*t*dt;else vf+=c.acc*.55*t*dt}
   else{const f=(driven?70:260)*dt;vf=Math.abs(vf)<f?0:vf-Math.sign(vf)*f}
@@ -977,6 +1065,7 @@ function useAction(){
   if(c.hp<=0){toast('這台車壞了，開不動');return}
   if(c.ai==='traffic'){ejectDriver(c);crime('jack',c.x,c.y)}
   c.ai=null;c.st=null;c.hb=false;c.idle=false;c.siren=false;P.car=c;sfx('door');
+  if(!TUT.active&&!c.seat&&RUN)RUN.bestTier=Math.max(RUN.bestTier,c.tier);
 }
 function playerUpdate(dt){
   const inp=readInput();
@@ -1238,6 +1327,7 @@ function tutUpdate(dt){
 }
 function startTutorial(){
   if(MP.active)mpLeave(true);
+  for(let k=cars.length-1;k>=0;k--)if(cars[k].seat)cars.splice(k,1);
   if(sound)audioInit(true);
   TUT.active=true;TUT.step=0;TUT.sub=0;TUT.target=null;TUT.pick=null;TUT.skipArm=false;
   stars=0;heat=0;unseen=0;bust=0;seen=false;maxStars=0;crimes=0;jobs=0;runT=0;hurtT=0;lastHitT=-9;
@@ -1245,7 +1335,7 @@ function startTutorial(){
   for(let k=picks.length-1;k>=0;k--)if(picks[k].tut)picks.splice(k,1);
   const b=startBlock(),sx=b.x+140,sy=nodeX(4)+CURB;
   if(P.car){P.car.hb=true;P.car=null}
-  if(!cars.includes(startCar))startCar=makeCar(sx,sy,0,{perm:true,color:'#e0483d',maxV:445,acc:360});
+  if(!cars.includes(startCar))startCar=makeCar(sx,sy,0,{perm:true,tier:3,color:'#e0483d',maxV:445,acc:360});
   Object.assign(startCar,{x:sx,y:sy,a:0,vx:0,vy:0,vl:0,throttle:0,steer:0,hb:true,hp:100,ai:null,st:null,siren:false,chase:false,idle:false});
   P.x=b.x+86;P.y=b.y+9;P.a=0;P.vx=P.vy=0;P.hp=100;P.down=0;P.cash=0;
   M.step=-1;
@@ -1502,6 +1592,7 @@ function stud(x,y,r,col){ctx.fillStyle=shade(col,-.25);ctx.beginPath();ctx.arc(x
   ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.arc(x-r*.35,y-r*.35,r*.32,0,TAU);ctx.fill()}
 function drawCar(c){
   ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.a);
+  if(c.tier===5){ctx.strokeStyle='rgba(255,79,216,.8)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,0,30+Math.sin(T*6+c.id)*2,0,TAU);ctx.stroke()}
   if(c===P.car){ctx.strokeStyle='rgba(255,194,61,.55)';ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.beginPath();ctx.arc(0,0,31,0,TAU);ctx.stroke();ctx.setLineDash([])}
   const pol=c.liv==='police',col=pol?'#eef1f6':c.color;
   ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(-19,-6,44,21); // ground shadow
@@ -2124,6 +2215,7 @@ function mpStartRun(){
   const b=startBlock();
   if(P.car){P.car.hb=true;P.car=null}
   P.x=b.x+70+MP.slot*58;P.y=b.y+9;P.a=0;P.vx=P.vy=0;P.cash=0;P.hp=100;P.down=0;
+  spawnSeatCar(P.x,P.y-21);
   cam.x=P.x;cam.y=P.y;
   MP.phase='play';MP.sendT=0;MP.hitCd=0;MP.hitRecvCd=0;
   toast('👥 多人對戰開始！90 秒賺 $'+DAILY.target.toLocaleString()+'，撞對手搶現金');
@@ -2336,6 +2428,81 @@ try{
   if(room&&/^[A-Za-z0-9]{6}$/.test(room)){$('mpCodeIn').value=room.toUpperCase();mpOpen();mpStatus('已帶入房號 '+room.toUpperCase()+'，輸入名字後點「加入」。')}
 }catch(e){}
 
+/* ---------- garage UI ---------- */
+let garReturn='menu',garFlash=-1;
+function drawGarPreview(cv2,tier,locked){
+  const g=cv2.getContext('2d'),W=cv2.width,H=cv2.height,st=CAR_TIERS[tier];
+  g.clearRect(0,0,W,H);
+  g.save();g.translate(W/2,H/2);g.scale(1.9,1.9);
+  const col=locked?'#39445c':st.col,pol=tier===4&&!locked;
+  g.fillStyle='rgba(0,0,0,.4)';g.fillRect(-19,-6,44,21);
+  for(const[wx,wy]of[[-14,-12.5],[13,-12.5],[-14,7.5],[13,7.5]]){g.fillStyle='#14161c';g.fillRect(wx,wy,10,5)}
+  g.fillStyle=locked?'#2c3548':shade(col,-.4);g.fillRect(-19,-7,42,20);
+  g.fillStyle=col;g.beginPath();if(g.roundRect)g.roundRect(-21,-10,42,20,2);else g.rect(-21,-10,42,20);g.fill();
+  if(pol){g.fillStyle='#161c28';g.fillRect(-20,-9,8,18);g.fillRect(13,-9,7,18)}
+  g.fillStyle='#101826';g.fillRect(-15,-8,24,16);
+  g.fillStyle=locked?'#232c40':'rgba(140,200,240,.85)';g.fillRect(5.5,-7,3.5,14);
+  g.fillStyle=locked?'#2c3548':shade(col,.12);g.fillRect(-11,-7.5,9.5,15);
+  if(pol){g.fillStyle='#ff3b30';g.fillRect(-9.5,-7,6,6.6);g.fillStyle='#2f7bff';g.fillRect(-9.5,.4,6,6.6)}
+  else if(!locked){for(const sx of[-8.6,-4.6])for(const sy of[-4,4]){g.fillStyle=shade(col,.25);g.beginPath();g.arc(sx,sy,2,0,TAU);g.fill()}}
+  if(tier===5&&!locked){g.strokeStyle='rgba(255,79,216,.85)';g.lineWidth=1.6;g.beginPath();g.arc(0,0,27,0,TAU);g.stroke()}
+  g.fillStyle=locked?'#39445c':'#fff3c4';g.fillRect(19.5,-8.5,2.5,4.5);g.fillRect(19.5,4,2.5,4.5);
+  g.restore();
+  if(locked){g.fillStyle='rgba(238,242,250,.75)';g.font='900 26px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText('?',W/2,H/2)}
+}
+function renderGarage(){
+  const unlocked=GAR.counts.filter(c=>c>0).length;
+  $('garProg').textContent='圖鑑 '+unlocked+' / 6｜共 '+garTotal()+' 台'+(GAR.seat>=0?'｜座駕：'+CAR_TIERS[GAR.seat].n:'｜尚未選座駕');
+  const grid=$('garGrid');grid.textContent='';
+  CAR_TIERS.forEach((st,t)=>{
+    const cnt=GAR.counts[t],locked=cnt===0,bn=seatBonus(t);
+    const card=document.createElement('div');
+    card.className='garCard'+(locked?' locked':'')+(GAR.seat===t?' seat':'')+(garFlash===t?' flash':'');
+    const cv2=document.createElement('canvas');cv2.width=104;cv2.height=62;card.append(cv2);
+    drawGarPreview(cv2,t,locked);
+    const cntEl=document.createElement('span');cntEl.className='garCnt';cntEl.textContent=locked?'':'×'+cnt;card.append(cntEl);
+    const nm=document.createElement('b');nm.textContent='Lv'+(t+1)+' '+st.n;card.append(nm);
+    const sm=document.createElement('small');
+    sm.textContent=locked?'尚未擁有：開到結算入庫，或合成取得'
+      :'座駕加成 速度+'+Math.round((bn.spd-1)*100)+'% 耐久+'+Math.round((1-bn.dmg)*100)+'% 現金+'+Math.round((bn.cash-1)*100)+'%';
+    card.append(sm);
+    const btns=document.createElement('div');btns.className='garBtns';
+    const mb=document.createElement('button');mb.className='merge';
+    mb.textContent=t>=5?'已是最高級':'合成 → '+CAR_TIERS[t+1].n;
+    mb.disabled=t>=5||cnt<2;
+    mb.addEventListener('click',()=>mergeCar(t));
+    const sb=document.createElement('button');
+    sb.textContent=GAR.seat===t?'⭐ 使用中（點取消）':'設為座駕';
+    sb.disabled=locked;
+    sb.addEventListener('click',()=>{GAR.seat=GAR.seat===t?-1:t;saveGarage();sfx('pick');renderGarage()});
+    btns.append(mb,sb);card.append(btns);grid.append(card);
+  });
+  garFlash=-1;
+}
+function mergeCar(t){
+  if(t>=5||GAR.counts[t]<2)return false;
+  GAR.counts[t]-=2;GAR.counts[t+1]++;
+  if(GAR.seat===t&&GAR.counts[t]===0)GAR.seat=t+1; // seat follows the merged car up
+  saveGarage();garFlash=t+1;sfx('merge');renderGarage();
+  toast('合成成功：'+CAR_TIERS[t+1].n+'！');
+  return true;
+}
+function openGarage(from){
+  garReturn=from||'menu';
+  hide('menu');hide('overOv');renderGarage();show('garOv');
+}
+function closeGarage(){
+  hide('garOv');
+  if(garReturn==='over')show('overOv');else{show('menu');syncMenuTut()}
+  cv.focus();
+}
+$('garageBtn').addEventListener('click',()=>openGarage('menu'));
+$('overGarageBtn').addEventListener('click',()=>openGarage('over'));
+$('garBackBtn').addEventListener('click',closeGarage);
+$('overMenuBtn').addEventListener('click',()=>{
+  hide('overOv');mode='menu';document.body.classList.remove('playing','mp');show('menu');syncMenuTut();cv.focus();
+});
+
 /* ---------- flow ---------- */
 function show(id){$(id).classList.remove('hide')}
 function hide(id){$(id).classList.add('hide')}
@@ -2358,7 +2525,12 @@ function gameOver(kind){
   const box=$('ovStats');box.textContent='';
   for(const[k,v]of st){const d=document.createElement('div');d.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(b);box.append(d)}
   sfx(kind==='escape'?'win':'lose');
+  const got=collectCar(kind),og=$('ovGarage');
+  og.textContent=got?('🚗 新車入庫：'+CAR_TIERS[got.tier].n+' ×'+got.got+(kind==='escape'?'（成功甩掉額外一台）':'')+'｜車庫共 '+got.total+' 台，兩台同級可合成')
+    :'🚗 本局沒開到新車：開一台車結算就能收進車庫合成升級';
+  if(got)setTimeout(()=>sfx('pick'),450);
   $('againBtn').style.display=MP.active?'none':'block';
+  $('overNav').style.display=MP.active?'none':'flex';
   $('mpOverBtns').style.display=MP.active?'flex':'none';
   show('overOv');
   if(MP.active)mpFinish(kind,kept);
@@ -2366,7 +2538,7 @@ function gameOver(kind){
 function respawn(){
   TUT.active=false;TUT.target=null;document.body.classList.remove('tutorial','tut-keys');$('tutHi').style.display='none';
   if(P.car){P.car.hb=true;P.car=null}
-  for(let k=cars.length-1;k>=0;k--){const c=cars[k];if(c.ai||(!c.perm))cars.splice(k,1)}
+  for(let k=cars.length-1;k>=0;k--){const c=cars[k];if(c.ai||(!c.perm)||c.seat)cars.splice(k,1)}
   peds.length=0;sparks.length=0;
   for(let k=picks.length-1;k>=0;k--)if(picks[k].tut)picks.splice(k,1);
   stars=0;heat=0;unseen=0;bust=0;seen=false;
@@ -2375,6 +2547,7 @@ function respawn(){
   P.x=b.x+B/2;P.y=b.y+9;P.vx=P.vy=0;P.hp=100;P.down=0;
   cam.x=P.x;cam.y=P.y;
   fillWorld();
+  spawnSeatCar(P.x,P.y-21); // seat car waits on the road beside the player
   hide('overOv');hide('pauseOv');hide('upOv');mode='play';
   resetRun(true);
   nextJob();
@@ -2499,7 +2672,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__game={tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
+window.__game={GAR,CAR_TIERS,seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
 }
 </script>
 </body>
