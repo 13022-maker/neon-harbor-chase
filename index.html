@@ -194,6 +194,41 @@ body.tutorial.tut-keys #tutKeys{display:block}
 .garBtns button{min-height:32px;font-size:12px}
 }
 @media(max-width:640px){.garGrid{gap:7px}.garCard{padding:7px 5px 8px}.garCard b{font-size:13.5px}.garCard small{font-size:10.5px}.garBtns button{font-size:12px;min-height:34px}}
+
+/* ---------- AR 3D showroom + equipment ---------- */
+#showOv{z-index:56}
+#showOv .card{max-width:680px;padding:18px 18px 14px}
+#showHead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#showHead h1{font-size:27px;margin:0}
+#showProg{color:#ffd15a;font-weight:800;font-size:13px}
+#showSub{color:#9fb0cc;font-size:12.5px;margin:4px 0 10px;line-height:1.45}
+#showStage{position:relative;border:1px solid rgba(57,208,255,.5);border-radius:16px;overflow:hidden;background:#081426;height:min(42vh,340px);min-height:225px}
+#showCv{position:static;inset:auto;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#showCv:active{cursor:grabbing}
+#showTierBar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+#showTierBar button{border:1px solid rgba(255,255,255,.25);background:rgba(6,16,32,.72);color:var(--ink);border-radius:999px;min-height:30px;padding:0 9px;font:800 12px/1 inherit;cursor:pointer;white-space:nowrap}
+#showTierBar button.sel{background:var(--amber);color:#141821;border-color:var(--amber)}
+#showBonus{margin:9px 2px 2px;color:#aee3ff;font-size:13px;font-weight:700;line-height:1.5}
+#eqList{overflow:auto;max-height:calc(100vh - 560px);min-height:96px;padding-right:2px;margin-top:6px}
+.eqGroup{margin:0 0 9px}
+.eqGroup h3{margin:0 0 5px;font-size:13.5px;color:var(--amber);letter-spacing:.05em}
+.eqOpts{display:flex;gap:6px;flex-wrap:wrap}
+.eqOpts button{flex:1 1 31%;border:1px solid rgba(255,255,255,.16);background:rgba(238,242,250,.07);color:var(--ink);border-radius:11px;min-height:44px;padding:5px 6px;font:800 12.5px/1.3 inherit;cursor:pointer}
+.eqOpts button small{display:block;font-weight:600;color:#9fb0cc;font-size:11px}
+.eqOpts button.sel{border-color:var(--amber);background:rgba(255,194,61,.18);box-shadow:0 0 0 1px var(--amber)}
+.eqOpts button:disabled{opacity:.42;cursor:not-allowed}
+#showOv .row{margin-top:9px}
+#showOv .row .go{min-height:46px;font-size:15px;padding:0 4px}
+@media(orientation:landscape) and (max-height:500px){
+#showOv .card{max-width:920px;padding:10px 14px}
+#showHead h1{font-size:21px}#showSub{display:none}
+.showWrap{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:start}
+#showStage{height:calc(100vh - 182px);min-height:118px}
+#eqList{max-height:calc(100vh - 196px);min-height:0}
+.eqOpts button{flex-basis:47%;min-height:38px}
+#showBonus{font-size:12px}
+}
+@media(max-width:640px){#showStage{height:min(40vh,320px)}#eqList{max-height:calc(100vh - 566px);min-height:74px}#showBonus{font-size:12px}}
 /* ---------- territory (P1 district capture) ---------- */
 #terrBtn{flex:0 0 118px}
 #kingTitle{margin:-2px 0 10px;font-weight:900;color:#ffd15a;font-size:17px;letter-spacing:.1em}
@@ -521,7 +556,22 @@ h1{font-size:34px}
     <div id="garHead"><h1>🚗 車<em>庫</em></h1><span id="garProg"></span></div>
     <p id="garSub">每局結算把本局開過的最高級車收進車庫（成功甩掉警察額外多一台；座駕本身不重複入庫）。同級兩台合成高一級；選一台當座駕，開局就停在你旁邊，駕駛座駕時有速度／耐久／現金加成。</p>
     <div class="garGrid" id="garGrid"></div>
-    <div class="row"><button class="go alt" id="garBackBtn">返回</button></div>
+    <div class="row"><button class="go" id="garShowBtn">🔍 AR 看車／改裝</button><button class="go alt" id="garBackBtn">返回</button></div>
+  </div>
+</div>
+
+<div class="ov hide" id="showOv" role="dialog" aria-label="AR 3D 車輛展示間與換裝備">
+  <div class="card">
+    <div id="showHead"><h1>🔍 AR <em>展示間</em></h1><span id="showProg"></span></div>
+    <p id="showSub">拖曳旋轉、雙指或滾輪縮放。裝備依車庫圖鑑與地盤進度解鎖，裝上後局內與多人畫面都看得到，並有小幅加成。</p>
+    <div class="showWrap">
+      <div>
+        <div id="showStage"><canvas id="showCv" aria-label="3D 車輛展示，拖曳旋轉"></canvas><div id="showTierBar"></div></div>
+        <p id="showBonus"></p>
+      </div>
+      <div id="eqList"></div>
+    </div>
+    <div class="row"><button class="go alt" id="showArBtn">📷 AR 實景：關</button><button class="go alt" id="showPhotoBtn">📸 拍照</button><button class="go" id="showBackBtn">返回車庫</button></div>
   </div>
 </div>
 <div class="ov hide" id="terrOv" role="dialog" aria-label="地盤佔領地圖">
@@ -821,6 +871,75 @@ function syncTerrTitle(){
   el.classList.toggle('hide',terrOwnedCount()<9);
 }
 
+/* ---------- equipment: AR showroom mods (unlock by dex / territory) ----------
+   Five slots, one pick each (0 = none / unequip). Bonuses are small and
+   stack with seat-car, territory and upgrade multipliers:
+   wing drift +15/30/50%, neon near-miss cash +20/35/60%,
+   wheels steering +8/16%, roof cash +2~5%, sticker combo window +.5~1.5s. */
+const EQUIP=[
+ {id:'wing',n:'🪽 尾翼',opts:[
+   {n:'無',d:'卸下',dex:0,terr:0,v:1},
+   {n:'小尾翼',d:'甩尾 +15%',dex:1,terr:0,v:1.15},
+   {n:'大尾翼',d:'甩尾 +30%',dex:0,terr:2,v:1.3},
+   {n:'火箭尾翼',d:'甩尾 +50%',dex:5,terr:0,v:1.5}]},
+ {id:'neon',n:'💡 車底霓虹燈',opts:[
+   {n:'無',d:'卸下',dex:0,terr:0,v:1},
+   {n:'青色霓虹',d:'擦車獎金 +20%',dex:0,terr:1,v:1.2,col:'#39d0ff'},
+   {n:'粉色霓虹',d:'擦車獎金 +35%',dex:3,terr:0,v:1.35,col:'#ff4fd8'},
+   {n:'彩虹霓虹',d:'擦車獎金 +60%',dex:0,terr:6,v:1.6,col:'rainbow'}]},
+ {id:'wheel',n:'🛞 輪圈',opts:[
+   {n:'原廠輪圈',d:'轉向標準',dex:0,terr:0,v:1},
+   {n:'金圈',d:'轉向 +8%',dex:2,terr:0,v:1.08,col:'#ffc23d'},
+   {n:'霓虹圈',d:'轉向 +16%',dex:0,terr:4,v:1.16,col:'#39d0ff'}]},
+ {id:'roof',n:'🎒 車頂配件',opts:[
+   {n:'無',d:'卸下',dex:0,terr:0,v:1},
+   {n:'警燈',d:'現金 +3%',dex:5,terr:0,v:1.03},
+   {n:'行李箱',d:'現金 +2%',dex:1,terr:0,v:1.02},
+   {n:'衝浪板',d:'現金 +5%',dex:0,terr:3,v:1.05}]},
+ {id:'sticker',n:'⚡ 車身貼紙',opts:[
+   {n:'無',d:'卸下',dex:0,terr:0,v:0},
+   {n:'閃電貼紙',d:'Combo 時間 +0.5 秒',dex:0,terr:1,v:.5},
+   {n:'火焰貼紙',d:'Combo 時間 +1 秒',dex:3,terr:0,v:1},
+   {n:'星星貼紙',d:'Combo 時間 +1.5 秒',dex:0,terr:5,v:1.5}]}];
+const dexCount=()=>GAR.counts.filter(c=>c>0).length;
+function cleanEquipCode(v){
+  const out=[0,0,0,0,0];
+  if(Array.isArray(v))for(let i=0;i<5;i++){const n=Math.floor(+v[i]);out[i]=isFinite(n)?Math.max(0,Math.min(EQUIP[i].opts.length-1,n)):0}
+  return out;
+}
+const EQ=(()=>{let out=[0,0,0,0,0];
+  try{out=cleanEquipCode(JSON.parse(localStorage.getItem('nh_equip')||'null'))}catch(e){/* corrupted save: no mods */}
+  return out})();
+function saveEquip(){try{localStorage.setItem('nh_equip',JSON.stringify(EQ))}catch(e){}}
+function equipUnlocked(slot,opt){
+  const o=EQUIP[slot].opts[opt];if(!o)return false;
+  return dexCount()>=o.dex&&terrOwnedCount()>=o.terr;
+}
+function equipReqText(o){
+  const parts=[];
+  if(o.dex)parts.push('圖鑑 '+o.dex+'/6');
+  if(o.terr)parts.push('佔領 '+o.terr+' 區');
+  return parts.length?'🔒 需'+parts.join('＋'):'';
+}
+function equipBonus(eq){
+  const e=cleanEquipCode(eq||EQ);
+  return{drift:EQUIP[0].opts[e[0]].v,near:EQUIP[1].opts[e[1]].v,steer:EQUIP[2].opts[e[2]].v,
+    cash:EQUIP[3].opts[e[3]].v,combo:EQUIP[4].opts[e[4]].v};
+}
+function setEquip(slot,opt){
+  if(slot<0||slot>4||!EQUIP[slot].opts[opt])return false;
+  if(opt>0&&!equipUnlocked(slot,opt))return false;
+  EQ[slot]=opt;saveEquip();return true;
+}
+function equipSummary(eq){
+  const e=cleanEquipCode(eq||EQ),b=equipBonus(e);
+  const names=EQUIP.map((g,i)=>e[i]?g.opts[e[i]].n:null).filter(Boolean);
+  return(names.length?names.join('・'):'尚未改裝')+'｜甩尾 ×'+b.drift+'・擦車 ×'+b.near+
+    '・轉向 ×'+b.steer+'・現金 ×'+b.cash+'・Combo +'+b.combo+' 秒';
+}
+const neonColOf=(eq,t)=>{const c=EQUIP[1].opts[cleanEquipCode(eq)[1]].col;
+  return c==='rainbow'?'hsl('+Math.floor((t*140)%360)+' 100% 65%)':c};
+
 /* ---------- rank: records, share card, friend challenge (P1, no backend) ----------
    Every formal run (single + multiplayer, not tutorial) is recorded to
    localStorage nh_stats (last 50). Share card is a canvas PNG; the share
@@ -987,7 +1106,7 @@ function pop(m,col){
 }
 function addCash(base,useCombo,fx,fy){
   const seatMul=(P.car&&P.car.seat)?seatBonus(P.car.tier).cash:1;
-  const amt=Math.max(5,Math.round(base*(useCombo?comboMult():1)*DAILY.mult*seatMul*terrCashMul()/5)*5);
+  const amt=Math.max(5,Math.round(base*(useCombo?comboMult():1)*DAILY.mult*seatMul*terrCashMul()*equipBonus().cash/5)*5);
   P.cash+=amt;RUN.earned+=amt;gainInf(amt/30);
   spawnCashFly(fx,fy,amt);
   if(!TUT.active){const marks=[.35,.7];
@@ -1202,7 +1321,7 @@ function carPhysics(c,dt){
   vf=clamp(vf,-150,c.maxV*boost*(grass?.55:1)*(c.hp<30?.7:1));
   vl*=Math.exp(-(c.hb&&driven?1.5:driven?8:4)*dt);
   const sp=Math.abs(vf),steer=driven?c.steer:0;
-  c.a+=steer*2.7*Math.min(1,sp/110)*(vf>=0?1:-1)*(c.hb?1.3:1)/(1+sp/800)*dt;
+  c.a+=steer*(c===P.car?equipBonus().steer:1)*2.7*Math.min(1,sp/110)*(vf>=0?1:-1)*(c.hb?1.3:1)/(1+sp/800)*dt;
   ca=Math.cos(c.a);sa=Math.sin(c.a);
   c.vx=ca*vf-sa*vl;c.vy=sa*vf+ca*vl;c.vl=vl;
   c.x+=c.vx*dt;c.y+=c.vy*dt;
@@ -1378,7 +1497,7 @@ function triggerSlowmo(){
    motion inputs do not fight. Backgrounding the page stops the camera
    tracks; returning re-acquires them while AR is still toggled on. */
 const AR={on:false,stream:null,suspended:false,px:0,py:0,tx:0,ty:0,base:null,orient:false,lastPhotoMode:'',lastPhotoSize:0};
-function syncArBtn(){const b=$('arBtn');if(b){b.textContent='📷 AR 實景：'+(AR.on?'開':'關');b.classList.toggle('on',AR.on)}document.body.classList.toggle('ar',AR.on)}
+function syncArBtn(){if(typeof syncShowArBtn==='function')syncShowArBtn();const b=$('arBtn');if(b){b.textContent='📷 AR 實景：'+(AR.on?'開':'關');b.classList.toggle('on',AR.on)}document.body.classList.toggle('ar',AR.on)}
 function arStopTracks(){if(AR.stream){for(const t of AR.stream.getTracks())try{t.stop()}catch(e){}AR.stream=null}const v=$('arVideo');if(v)v.srcObject=null}
 function disableAR(msg){
   AR.on=false;AR.suspended=false;AR.tx=AR.ty=AR.px=AR.py=0;AR.base=null;
@@ -1623,7 +1742,7 @@ function pickupsUpdate(dt){
       if(!TUT.active&&P.cash>=DAILY.target&&stars===0)RUN.pendingWin=true;
       picks.splice(i,1);continue;
     }
-    RUN.combo=RUN.comboT>0?RUN.combo+1:1;RUN.comboT=4;RUN.bestCombo=Math.max(RUN.bestCombo,RUN.combo);
+    RUN.combo=RUN.comboT>0?RUN.combo+1:1;RUN.comboT=4+equipBonus().combo;RUN.bestCombo=Math.max(RUN.bestCombo,RUN.combo);
     const got=addCash(p.v,true,p.x,p.y);
     pop('+$'+got+(comboMult()>1?'　Combo ×'+comboMult():''));
     sfx('cash',RUN.combo);
@@ -1899,7 +2018,7 @@ function stuntUpdate(dt){
       if(o===c||!o.ai||T-(o.nearT||-9)<2.5)continue;
       const dx=o.x-c.x,dy=o.y-c.y,lx=dx*ca+dy*sa,ly=-dx*sa+dy*ca;
       if(Math.abs(lx)<34&&Math.abs(ly)>23&&Math.abs(ly)<50){
-        o.nearT=T;RUN.near++;const got=addCash(25,false,c.x,c.y);
+        o.nearT=T;RUN.near++;const got=addCash(25*equipBonus().near,false,c.x,c.y);
         const slowed=triggerSlowmo();
         pop('擦車 +$'+got+(slowed?'　慢動作！':''),'#7dd7ff');sfx('near');
       }
@@ -1908,7 +2027,7 @@ function stuntUpdate(dt){
   if(c.hb&&sp>110&&Math.abs(c.vl)>70){
     RUN.driftT+=dt;RUN.driftSfxT-=dt;
     if(RUN.driftSfxT<=0){RUN.driftSfxT=.35;sfx('drift')}
-    if(RUN.driftT>=1){RUN.driftT-=1;RUN.driftPts+=20;const got=addCash(20,false,c.x,c.y);pop('甩尾 +$'+got,'#ffb0ff')}
+    if(RUN.driftT>=1){RUN.driftT-=1;RUN.driftPts+=Math.round(20*equipBonus().drift);const got=addCash(20*equipBonus().drift,false,c.x,c.y);pop('甩尾 +$'+got,'#ffb0ff')}
   }else RUN.driftT=Math.max(0,RUN.driftT-dt*2);
 }
 function runUpdate(dt){
@@ -2127,6 +2246,15 @@ function stud(x,y,r,col){ctx.fillStyle=shade(col,-.25);ctx.beginPath();ctx.arc(x
   ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.arc(x-r*.35,y-r*.35,r*.32,0,TAU);ctx.fill()}
 function drawCar(c){
   ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.a);
+  const eq=c.eq?cleanEquipCode(c.eq):(c===P.car||c.seat)?EQ:null;
+  if(eq&&eq[1]){ // underglow neon
+    const nc=neonColOf(eq,T);
+    ctx.save();ctx.globalCompositeOperation='lighter';
+    ctx.strokeStyle=nc;ctx.globalAlpha=.55;ctx.lineWidth=5;
+    rr(-23,-13,46,26,9);ctx.stroke();
+    ctx.globalAlpha=.3;ctx.lineWidth=10;rr(-24,-14,48,28,11);ctx.stroke();
+    ctx.restore();
+  }
   if(c.tier===5){ctx.strokeStyle='rgba(255,79,216,.8)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,0,30+Math.sin(T*6+c.id)*2,0,TAU);ctx.stroke()}
   if(c===P.car){ctx.strokeStyle='rgba(255,194,61,.55)';ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.beginPath();ctx.arc(0,0,31,0,TAU);ctx.stroke();ctx.setLineDash([])}
   const pol=c.liv==='police',col=pol?'#eef1f6':c.color;
@@ -2134,7 +2262,7 @@ function drawCar(c){
   // chunky square wheels protruding
   for(const[wx,wy]of[[-14,-12.5],[13,-12.5],[-14,7.5],[13,7.5]]){
     ctx.fillStyle='#14161c';ctx.fillRect(wx,wy,10,5);
-    ctx.fillStyle='#3c4250';ctx.fillRect(wx+3,wy+1.2,4,2.6);
+    ctx.fillStyle=eq&&eq[2]?EQUIP[2].opts[eq[2]].col:'#3c4250';ctx.fillRect(wx+2.6,wy+1,4.8,3);
   }
   // boxy body with extruded side
   ctx.fillStyle=shade(col,-.4);ctx.fillRect(-19,-7,42,20);
@@ -2168,6 +2296,30 @@ function drawCar(c){
   ctx.fillStyle='#fff3c4';ctx.fillRect(19.5,-8.5,2.5,4.5);ctx.fillRect(19.5,4,2.5,4.5);
   ctx.fillStyle=(c.throttle<0||c.hb)&&(c.ai||c===P.car)?'#ff4747':'#9b2525';
   ctx.fillRect(-21.5,-8.5,2.5,4.5);ctx.fillRect(-21.5,4,2.5,4.5);
+  if(eq){
+    if(eq[4]){ // side stickers on both flanks
+      const sc=['','#ffe066','#ff7b00','#ffd15a'][eq[4]];
+      ctx.fillStyle=sc;
+      for(const sy of[-9.6,7.2]){
+        if(eq[4]===1){ctx.beginPath();ctx.moveTo(12,sy+2.4);ctx.lineTo(4,sy);ctx.lineTo(7,sy+1.1);ctx.lineTo(-1,sy+2.4);ctx.lineTo(6,sy+.9);ctx.lineTo(3.4,sy+2.4);ctx.closePath();ctx.fill()}
+        else if(eq[4]===2){for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(11-k*6,sy+2.4);ctx.lineTo(7-k*6,sy);ctx.lineTo(4-k*6,sy+2.4);ctx.closePath();ctx.fill()}}
+        else{for(const sx of[9,1,-7]){ctx.save();ctx.translate(sx,sy+1.2);ctx.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?1:2.3;ctx[k?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.restore()}}
+      }
+    }
+    if(eq[3]===1){ // roof light bar
+      const ph=((T*5+c.id*.37)%1)<.5;
+      ctx.fillStyle=ph?'#ff3b30':'#7a2020';ctx.fillRect(-8,-6.4,5,6);
+      ctx.fillStyle=ph?'#2f7bff':'#1f2d6e';ctx.fillRect(-8,.4,5,6);
+    }else if(eq[3]===2){ctx.fillStyle='#2b3a55';rr(-9,-5.5,11,11,2);ctx.fill();ctx.fillStyle='#46587a';ctx.fillRect(-9,-1,11,2)}
+    else if(eq[3]===3){ctx.fillStyle='#ff8fab';ctx.beginPath();ctx.moveTo(15,0);ctx.quadraticCurveTo(2,-4.6,-13,-2.6);ctx.quadraticCurveTo(-16,0,-13,2.6);ctx.quadraticCurveTo(2,4.6,15,0);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(-12,-.8,24,1.6)}
+    if(eq[0]){ // rear wing (rocket wing gets flame cones)
+      const ww=[0,15,19,21][eq[0]],wc=eq[0]===3?'#8338ec':shade(col,-.25);
+      ctx.fillStyle='#14161c';ctx.fillRect(-21,-ww/2+2,3,2.4);ctx.fillRect(-21,ww/2-4.4,3,2.4);
+      ctx.fillStyle=wc;rr(-24.5,-ww/2,5,ww,1.5);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(-24.5,-ww/2,5,1.6);
+      if(eq[0]===3)for(const fy of[-6,6]){ctx.fillStyle='#ff7b00';ctx.beginPath();ctx.moveTo(-24.5,fy-2.4);ctx.lineTo(-31-Math.sin(T*22+fy)*2.5,fy);ctx.lineTo(-24.5,fy+2.4);ctx.closePath();ctx.fill()}
+    }
+  }
   if(c.hp<=0){ctx.fillStyle='rgba(8,8,12,.55)';rr(-21,-10,42,20,2);ctx.fill()}
   ctx.restore();
 }
@@ -2392,7 +2544,7 @@ function hud(){
   }
   setP('comboOn',RUN.combo>1&&RUN.comboT>0,v=>H.combo.classList.toggle('on',v));
   if(RUN.combo>1)setT(H.comboT,'comboT','Combo '+RUN.combo+'　×'+comboMult());
-  setP('comboBar',Math.round(clamp(RUN.comboT/4,0,1)*100),v=>H.comboF.style.width=v+'%');
+  setP('comboBar',Math.round(clamp(RUN.comboT/(4+equipBonus().combo),0,1)*100),v=>H.comboF.style.width=v+'%');
   setT(H.spd,'spd',P.car?Math.round(Math.abs(vfOf(P.car))*.36)+' km/h':'步行');
   setT(H.hpl,'hpl',P.car?'車況':'體力');
   const hp=Math.max(0,Math.round(P.car?P.car.hp:P.hp));
@@ -2774,7 +2926,7 @@ function mpStartRun(){
 function mpLocalState(){
   const F=focus();
   return{type:'state',from:MP.id,x:Math.round(F.x),y:Math.round(F.y),a:P.car?P.car.a:P.a,
-    vx:Math.round(F.vx),vy:Math.round(F.vy),car:P.car?1:0,cc:P.car?P.car.color:'',
+    vx:Math.round(F.vx),vy:Math.round(F.vy),car:P.car?1:0,cc:P.car?P.car.color:'',eq:EQ.slice(),ct:P.car?P.car.tier:-1,
     cash:P.cash,stars,down:P.down>0?1:0};
 }
 function mpApplyState(id,msg){
@@ -2784,7 +2936,7 @@ function mpApplyState(id,msg){
   if(!r){r={id,x,y,a:0,vx:0,vy:0,car:false,cc:'#888888',cash:0,stars:0,down:false,last:0};MP.players.set(id,r)}
   r.name=entry.name;r.color=entry.color;r.slot=entry.slot;
   r.tx=x;r.ty=y;r.ta=mpNum(msg.a,-7,7);r.vx=mpNum(msg.vx,-700,700);r.vy=mpNum(msg.vy,-700,700);
-  r.car=msg.car===1||msg.car===true;r.cc=mpColor(msg.cc);r.cash=mpNum(msg.cash,0,999999);
+  r.car=msg.car===1||msg.car===true;r.cc=mpColor(msg.cc);r.eq=cleanEquipCode(msg.eq);r.ct=Math.round(mpNum(msg.ct,-1,5));r.cash=mpNum(msg.cash,0,999999);
   r.stars=Math.round(mpNum(msg.stars,0,5));r.down=msg.down===1||msg.down===true;r.last=performance.now();
   if(Math.hypot(r.x-x,r.y-y)>900){r.x=x;r.y=y;r.a=r.ta}
 }
@@ -2865,7 +3017,7 @@ function drawRemotePlayers(carsOnly){
     ctx.save();
     if(age>2500)ctx.globalAlpha=Math.max(0,1-(age-2500)/1000);
     if(r.car){
-      drawCar({id:900+r.slot,x:r.x,y:r.y,a:r.a,vx:r.vx,vy:r.vy,throttle:0,hb:false,hp:100,liv:'civ',color:r.cc,ai:'remote',siren:false});
+      drawCar({id:900+r.slot,x:r.x,y:r.y,a:r.a,vx:r.vx,vy:r.vy,throttle:0,hb:false,hp:100,liv:r.ct===4?'police':'civ',tier:r.ct>=0?r.ct:2,color:r.cc,ai:'remote',siren:false,eq:r.eq});
       ctx.strokeStyle=r.color;ctx.lineWidth=2.5;ctx.setLineDash([6,5]);ctx.beginPath();ctx.arc(r.x,r.y,31,0,TAU);ctx.stroke();ctx.setLineDash([]);
     }else{
       ctx.translate(r.x,r.y);
@@ -3049,6 +3201,278 @@ function closeGarage(){
 $('garageBtn').addEventListener('click',()=>openGarage('menu'));
 $('overGarageBtn').addEventListener('click',()=>openGarage('over'));
 $('garBackBtn').addEventListener('click',closeGarage);
+/* ---------- AR 3D showroom: rotating blocky car + equipment ----------
+   Canvas painter-projection (yaw + fixed elevation, painter sort), no
+   WebGL. AR on: camera frame drawn as backdrop; AR off: neon stage.
+   Drag rotates 360°, pinch/wheel zooms, idle auto-rotates. */
+const SHOW={open:false,tier:0,angle:.7,zoom:1,auto:true,drag:false,raf:0,last:0,ptrs:new Map(),pinch:0,photoMode:'',photoSize:0,demo:false};
+function showTierDefault(){
+  if(GAR.seat>=0)return{tier:GAR.seat,demo:false};
+  for(let t=5;t>=0;t--)if(GAR.counts[t]>0)return{tier:t,demo:false};
+  return{tier:0,demo:true};
+}
+function openShowroom(){
+  const d=showTierDefault();SHOW.tier=d.tier;SHOW.demo=d.demo;
+  SHOW.open=true;SHOW.angle=.7;SHOW.zoom=1;SHOW.auto=true;SHOW.last=performance.now();
+  hide('garOv');show('showOv');renderShowroom();
+  cancelAnimationFrame(SHOW.raf);SHOW.raf=requestAnimationFrame(showLoop);
+}
+function closeShowroom(){
+  SHOW.open=false;cancelAnimationFrame(SHOW.raf);SHOW.ptrs.clear();
+  hide('showOv');renderGarage();show('garOv');
+}
+function showLoop(now){
+  if(!SHOW.open)return;
+  const dt=Math.min(.05,(now-SHOW.last)/1000);SHOW.last=now;
+  if(SHOW.auto&&!SHOW.drag)SHOW.angle+=dt*.55;
+  drawShowroom();
+  SHOW.raf=requestAnimationFrame(showLoop);
+}
+function syncShowArBtn(){const b=$('showArBtn');if(b){b.textContent='📷 AR 實景：'+(AR.on?'開':'關');b.classList.toggle('on',AR.on)}}
+function renderShowroom(){
+  $('showProg').textContent='圖鑑 '+dexCount()+' / 6｜地盤 '+terrOwnedCount()+' / 9'+(SHOW.demo?'｜示範車（開到車入庫後換你的座駕）':'');
+  const bar=$('showTierBar');bar.textContent='';
+  CAR_TIERS.forEach((st,t)=>{
+    const b=document.createElement('button');
+    b.textContent='Lv'+(t+1);b.title=st.n+(GAR.counts[t]?'':'（預覽）');if(!GAR.counts[t])b.style.opacity=.62;
+    b.className=SHOW.tier===t?'sel':'';
+    b.addEventListener('click',()=>{SHOW.tier=t;SHOW.demo=!GAR.counts[t]&&GAR.seat!==t;sfx('click');renderShowroom()});
+    bar.append(b);
+  });
+  $('showBonus').textContent='目前改裝：'+equipSummary();
+  const list=$('eqList');list.textContent='';
+  EQUIP.forEach((grp,slot)=>{
+    const wrap=document.createElement('div');wrap.className='eqGroup';
+    const h=document.createElement('h3');h.textContent=grp.n;wrap.append(h);
+    const opts=document.createElement('div');opts.className='eqOpts';
+    grp.opts.forEach((o,oi)=>{
+      const un=equipUnlocked(slot,oi),b=document.createElement('button');
+      b.className=EQ[slot]===oi?'sel':'';
+      b.disabled=!un;
+      b.dataset.slot=slot;b.dataset.opt=oi;
+      const nm=document.createElement('span');nm.textContent=(EQ[slot]===oi?'✓ ':'')+o.n;b.append(nm);
+      const sm=document.createElement('small');sm.textContent=un?o.d:equipReqText(o)+'・'+o.d;b.append(sm);
+      b.addEventListener('click',()=>{
+        if(setEquip(slot,oi)){sfx('pick');toast(oi?('已裝備：'+o.n):('已卸下'+grp.n.replace(/^\S+\s/,'')));renderShowroom()}
+      });
+      opts.append(b);
+    });
+    wrap.append(opts);list.append(wrap);
+  });
+  syncShowArBtn();drawShowroom();
+}
+/* --- 3D blocky car projection --- */
+function drawShowCar(g,cx,cy,s,tier,eq,angle,t){
+  const st=CAR_TIERS[tier],pol=tier===4,col=pol?'#eef1f6':st.col;
+  const L=[2.05,2.1,2.15,2.25,2.2,2.3][tier],Wd=[1.02,1,1,1.05,1.02,1.08][tier];
+  const bodyTop=[.92,.88,.86,.74,.86,.7][tier],cabTop=bodyTop+[.52,.5,.48,.4,.48,.38][tier];
+  const cosA=Math.cos(angle),sinA=Math.sin(angle);
+  const proj=(x,y,z)=>{
+    const rx=x*cosA-y*sinA,ry=x*sinA+y*cosA,p=1+ry*.055;
+    return[cx+rx*s*p,cy+(-z+ry*.46)*s*p,ry];
+  };
+  const polys=[];
+  const poly=(pts,fill)=>{polys.push({pts:pts.map(q=>proj(q[0],q[1],q[2])),fill,
+    d:pts.reduce((a,q)=>a+q[0]*sinA+q[1]*cosA,0)/pts.length})};
+  const box=(x0,x1,y0,y1,z0,z1,c,alpha)=>{
+    const f=(pts,sh)=>poly(pts,alpha!=null?c:shade(c,sh));
+    f([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],.16);            // top
+    f([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],-.08);          // front
+    f([[x0,y1,z0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1]],-.3);           // rear
+    f([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],-.18);          // side +
+    f([[x1,y0,z0],[x0,y0,z0],[x0,y0,z1],[x1,y0,z1]],-.36);          // side -
+    if(alpha!=null)for(let i=polys.length-5;i<polys.length;i++)polys[i].alpha=alpha;
+  };
+  /* ground shadow + underglow */
+  g.save();
+  g.fillStyle='rgba(0,0,0,.42)';
+  g.beginPath();g.ellipse(cx,cy+.32*s,s*2.35,s*.62,0,0,TAU);g.fill();
+  if(eq[1]||tier===5){
+    const nc=eq[1]?neonColOf(eq,t):'#ff4fd8';
+    g.globalCompositeOperation='lighter';g.strokeStyle=nc;g.globalAlpha=.75;g.lineWidth=Math.max(2,s*.07);
+    g.beginPath();g.ellipse(cx,cy+.3*s,s*2.3,s*.6,0,0,TAU);g.stroke();
+    g.globalAlpha=.3;g.lineWidth=Math.max(4,s*.16);
+    g.beginPath();g.ellipse(cx,cy+.3*s,s*2.42,s*.65,0,0,TAU);g.stroke();
+    g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  }
+  g.restore();
+  /* wheels */
+  const hub=eq[2]?EQUIP[2].opts[eq[2]].col:'#3c4250';
+  for(const wx of[-L+.48,L-.48])for(const wy of[-Wd+.08,Wd-.08]){
+    box(wx-.34,wx+.34,wy-.14,wy+.14,0,.62,'#14161c');
+    box(wx-.17,wx+.17,wy+(wy>0?.1:-.16),wy+(wy>0?.16:-.1),.16,.46,hub);
+  }
+  /* body */
+  box(-L,L,-Wd,Wd,.34,bodyTop,col);
+  if(pol){box(-L,-L+.55,-Wd,Wd,.34,bodyTop,'#161c28');box(L-.5,L,-Wd,Wd,.34,bodyTop,'#161c28')}
+  if(tier===0)box(-L+.1,-.35,-Wd+.06,Wd-.06,bodyTop,bodyTop+.72,'#a8b2c1'); // cargo box
+  if(tier===3)box(-L,-L+.3,-Wd,Wd,bodyTop,bodyTop+.16,shade(col,-.2));     // sport lip
+  /* driver head, then glass cabin over it */
+  box(-.05,.42,-.42,.05,bodyTop,bodyTop+.44,'#f5cd30');
+  box(-.95,.62,-Wd+.2,Wd-.2,bodyTop,cabTop,'#7fc4ee',.5);
+  box(-.8,.35,-Wd+.14,Wd-.14,cabTop,cabTop+.13,col);                        // roof
+  if(!eq[3]&&!pol)for(const sx of[-.55,-.05])for(const sy of[-.42,.42])
+    box(sx-.14,sx+.14,sy-.14,sy+.14,cabTop+.13,cabTop+.24,col);             // roof studs
+  for(const sy of[-.45,.45])box(L-.42,L-.14,sy-.14,sy+.14,bodyTop,bodyTop+.11,col); // hood studs
+  box(L-.06,L+.04,-Wd+.12,-Wd+.5,.5,.72,'#fff3c4');box(L-.06,L+.04,Wd-.5,Wd-.12,.5,.72,'#fff3c4');
+  box(-L-.04,-L+.06,-Wd+.12,-Wd+.5,.5,.72,'#ff4747');box(-L-.04,-L+.06,Wd-.5,Wd-.12,.5,.72,'#ff4747');
+  if(tier===1)box(-.45,.1,-.3,.3,cabTop+.13,cabTop+.42,'#14161c');          // taxi sign
+  if(pol||eq[3]===1){ // light bar (police inherent / roof mod)
+    const ph=((t*5)%1)<.5;
+    box(-.62,-.18,-.62,-.04,cabTop+.13,cabTop+.4,ph?'#ff3b30':'#7a2020');
+    box(-.62,-.18,.04,.62,cabTop+.13,cabTop+.4,ph?'#2f7bff':'#1f2d6e');
+  }else if(eq[3]===2){
+    box(-.75,.3,-.58,.58,cabTop+.13,cabTop+.52,'#2b3a55');
+    box(-.75,.3,-.1,.1,cabTop+.52,cabTop+.58,'#46587a');
+  }else if(eq[3]===3){
+    poly([[1.35,0,cabTop+.3],[.3,-.5,cabTop+.3],[-1.25,-.34,cabTop+.3],[-1.55,0,cabTop+.3],[-1.25,.34,cabTop+.3],[.3,.5,cabTop+.3]],'#ff8fab');
+    poly([[1.35,0,cabTop+.42],[.3,-.5,cabTop+.42],[-1.25,-.34,cabTop+.42],[-1.55,0,cabTop+.42],[-1.25,.34,cabTop+.42],[.3,.5,cabTop+.42]],'#ffb3c8');
+  }
+  /* stickers on both flanks */
+  if(eq[4]){
+    const sc=['','#ffe066','#ff7b00','#ffd15a'][eq[4]];
+    for(const side of[-1,1]){
+      const y=side*(Wd+.012);
+      if(eq[4]===1)poly([[1.15,y,.78],[.25,y,.44],[.55,y,.62],[-.45,y,.4],[.05,y,.6],[-.2,y,.8]],sc);
+      else if(eq[4]===2)for(let k=0;k<3;k++){const x=.95-k*.62;poly([[x,y,.42],[x-.34,y,.82],[x-.68,y,.42]],sc)}
+      else for(const sx of[.85,.05,-.75]){
+        const pts=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?.13:.3;
+          pts.push([sx+Math.cos(a)*r,y,.62+Math.sin(a)*r])}
+        poly(pts,sc);
+      }
+    }
+  }
+  /* rear wing */
+  if(eq[0]){
+    const wh=[0,1.12,1.34,1.5][eq[0]],ww=[0,.92,1.1,1.16][eq[0]];
+    const wc=eq[0]===3?'#8338ec':shade(col,-.25);
+    box(-L+.02,-L+.2,-ww+.1,-ww+.3,bodyTop,wh,'#14161c');
+    box(-L+.02,-L+.2,ww-.3,ww-.1,bodyTop,wh,'#14161c');
+    box(-L-.34,-L+.26,-ww,ww,wh,wh+.13,wc);
+    if(eq[0]===3)for(const fy of[-.55,.55]){
+      box(-L-.62,-L-.3,fy-.17,fy+.17,wh-.24,wh+.02,'#3c4250');
+      poly([[-L-.62,fy-.17,wh-.22],[-L-1.25-Math.sin(t*22+fy*9)*.12,fy,wh-.11],[-L-.62,fy+.17,wh-.0]],'#ff7b00');
+    }
+  }
+  polys.sort((a,b)=>a.d-b.d);
+  for(const q of polys){
+    g.beginPath();
+    q.pts.forEach((pt,i)=>i?g.lineTo(pt[0],pt[1]):g.moveTo(pt[0],pt[1]));
+    g.closePath();
+    g.globalAlpha=q.alpha!=null?q.alpha:1;
+    g.fillStyle=q.fill;g.fill();
+    g.globalAlpha=1;g.strokeStyle='rgba(4,10,22,.28)';g.lineWidth=1;g.stroke();
+  }
+  /* driver face hint on the glass */
+  const fp=proj(.2,-.19,bodyTop+.24);
+  g.fillStyle='#141821';
+  g.fillRect(fp[0]-s*.1,fp[1]-s*.05,s*.055,s*.07);g.fillRect(fp[0]+s*.05,fp[1]-s*.05,s*.055,s*.07);
+}
+function drawShowBackdrop(g,W,H){
+  const v=$('arVideo');
+  if(AR.on&&v&&v.videoWidth>0){
+    const sc=Math.max(W/v.videoWidth,H/v.videoHeight),dw=v.videoWidth*sc,dh=v.videoHeight*sc;
+    g.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);
+    g.fillStyle='rgba(6,20,38,.28)';g.fillRect(0,0,W,H);
+    return;
+  }
+  const bg=g.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#0a2238');bg.addColorStop(.62,'#101a3a');bg.addColorStop(1,'#2a0f33');
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(57,208,255,.16)';g.lineWidth=1;
+  const horizon=H*.66;
+  for(let i=-8;i<=8;i++){g.beginPath();g.moveTo(W/2+i*W*.045,horizon);g.lineTo(W/2+i*W*.16,H);g.stroke()}
+  for(let i=0;i<6;i++){const y=horizon+Math.pow(i/5,1.7)*(H-horizon);g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+  g.save();g.globalCompositeOperation='lighter';
+  const spot=g.createRadialGradient(W/2,H*.58,10,W/2,H*.58,W*.55);
+  spot.addColorStop(0,'rgba(120,220,255,.34)');spot.addColorStop(1,'rgba(120,220,255,0)');
+  g.fillStyle=spot;g.fillRect(0,0,W,H);g.restore();
+  g.strokeStyle='rgba(255,194,61,.8)';g.lineWidth=3;
+  g.beginPath();g.ellipse(W/2,H*.72,W*.36,H*.11,0,0,TAU);g.stroke();
+}
+function drawShowroom(){
+  const cv2=$('showCv');if(!cv2)return;
+  const rect=cv2.getBoundingClientRect();
+  const W=Math.max(2,Math.round(rect.width*DPR)),H=Math.max(2,Math.round(rect.height*DPR));
+  if(cv2.width!==W||cv2.height!==H){cv2.width=W;cv2.height=H}
+  const g=cv2.getContext('2d');
+  drawShowBackdrop(g,W,H);
+  const s=Math.min(W*.185,H*.235)*SHOW.zoom;
+  drawShowCar(g,W/2,H*.5,s,SHOW.tier,EQ,SHOW.angle,performance.now()/1000);
+  const F='"PingFang TC","Noto Sans TC",system-ui,sans-serif';
+  g.textAlign='left';g.textBaseline='top';
+  g.font='900 '+Math.round(17*DPR)+'px '+F;g.fillStyle='#ffc23d';
+  g.fillText('Lv'+(SHOW.tier+1)+' '+CAR_TIERS[SHOW.tier].n+(SHOW.demo?'（示範）':''),12*DPR,10*DPR);
+  g.font='700 '+Math.round(12*DPR)+'px '+F;g.fillStyle='rgba(238,242,250,.85)';
+  g.fillText(AR.on?'📷 AR 實景展示':'霓虹展台・拖曳旋轉',12*DPR,34*DPR);
+}
+async function showPhoto(){
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
+  const g=c.getContext('2d'),F='"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif';
+  drawShowBackdrop(g,W,H*.78);
+  g.fillStyle='#0a1830';g.fillRect(0,H*.78,W,H*.22);
+  drawShowCar(g,W/2,H*.43,182,SHOW.tier,EQ,SHOW.angle,performance.now()/1000);
+  g.textAlign='center';
+  g.fillStyle='#ffc23d';g.font='900 64px '+F;
+  g.fillText('霓港追逐 🔍 AR 改裝',W/2,86);
+  g.fillStyle='#eef2fa';g.font='800 40px '+F;
+  g.fillText('Lv'+(SHOW.tier+1)+' '+CAR_TIERS[SHOW.tier].n,W/2,H*.815);
+  g.font='700 31px '+F;g.fillStyle='#aee3ff';
+  const lines=[equipSummary(),'neon-harbor-chase.vercel.app'];
+  lines.forEach((t,i)=>{
+    let fs=31;g.font='700 '+fs+'px '+F;
+    while(g.measureText(t).width>W-90&&fs>17){fs-=2;g.font='700 '+fs+'px '+F}
+    g.fillText(t,W/2,H*.875+i*52);
+  });
+  let blob=null;try{blob=await new Promise(res=>c.toBlob(res,'image/png'))}catch(e){}
+  SHOW.photoSize=blob?blob.size:0;
+  if(!blob){toast('拍照失敗，請再試一次');return SHOW.photoMode='fail'}
+  const text='我的《霓港追逐》改裝車：'+equipSummary()+' neon-harbor-chase.vercel.app';
+  try{
+    if(navigator.share&&navigator.canShare){
+      const file=new File([blob],'neon-harbor-showroom.png',{type:'image/png'});
+      if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'霓港追逐 AR 改裝',text});return SHOW.photoMode='share-file'}
+    }
+    if(navigator.share){await navigator.share({title:'霓港追逐 AR 改裝',text});return SHOW.photoMode='share-text'}
+    throw new Error('no-share');
+  }catch(e){if(e&&e.name==='AbortError')return SHOW.photoMode='abort'}
+  try{
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='neon-harbor-showroom.png';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    toast('📸 改裝照已下載');return SHOW.photoMode='download';
+  }catch(e){toast('拍照失敗，請再試一次');return SHOW.photoMode='fail'}
+}
+/* showroom input: drag rotate, pinch / wheel zoom */
+(function(){
+  const cv2=$('showCv');if(!cv2)return;
+  cv2.addEventListener('pointerdown',e=>{
+    SHOW.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    SHOW.drag=true;SHOW.auto=false;
+    try{cv2.setPointerCapture(e.pointerId)}catch(_){}
+    if(SHOW.ptrs.size===2){const p=[...SHOW.ptrs.values()];SHOW.pinch=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}
+  });
+  cv2.addEventListener('pointermove',e=>{
+    const prev=SHOW.ptrs.get(e.pointerId);if(!prev)return;
+    const dx=e.clientX-prev.x;
+    SHOW.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(SHOW.ptrs.size===2){
+      const p=[...SHOW.ptrs.values()],d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+      if(SHOW.pinch>0)SHOW.zoom=clamp(SHOW.zoom*d/SHOW.pinch,.55,2.4);
+      SHOW.pinch=d;
+    }else SHOW.angle+=dx*.012;
+  });
+  const end=e=>{
+    SHOW.ptrs.delete(e.pointerId);
+    if(!SHOW.ptrs.size){SHOW.drag=false;SHOW.auto=true;SHOW.last=performance.now()}
+  };
+  cv2.addEventListener('pointerup',end);cv2.addEventListener('pointercancel',end);
+  cv2.addEventListener('wheel',e=>{e.preventDefault();SHOW.zoom=clamp(SHOW.zoom*(e.deltaY<0?1.1:.9),.55,2.4)},{passive:false});
+})();
+$('garShowBtn').addEventListener('click',openShowroom);
+$('showBackBtn').addEventListener('click',closeShowroom);
+$('showPhotoBtn').addEventListener('click',()=>showPhoto());
+$('showArBtn').addEventListener('click',async()=>{await toggleAR();syncShowArBtn();drawShowroom()});
+
 /* ---------- territory UI ---------- */
 let terrReturn='menu';
 function renderTerritory(){
@@ -3333,7 +3757,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__game={STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},ONE,setOneFinger,syncOneBtn,AR,toggleAR,enableAR,disableAR,arPhoto,arOrient,syncArBtn,SLOW,triggerSlowmo,flyCash,spawnCashFly,toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
+window.__game={STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},ONE,setOneFinger,syncOneBtn,EQ,EQUIP,equipBonus,equipUnlocked,equipReqText,equipSummary,setEquip,cleanEquipCode,dexCount,SHOW,openShowroom,closeShowroom,renderShowroom,drawShowroom,drawShowCar,showPhoto,AR,toggleAR,enableAR,disableAR,arPhoto,arOrient,syncArBtn,SLOW,triggerSlowmo,flyCash,spawnCashFly,toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
 }
 </script>
 </body>
