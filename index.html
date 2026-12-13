@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>霓港追逐</title>
+<title>霓港追逐｜90 秒，你能搶多少？</title>
+<meta name="description" content="霓港追逐：原創俯視角開放城市追逐遊戲。90 秒通緝令，搶車狂飆、撿現金、甩掉警察，合成你的車庫、佔領九大街區，還能 2–4 人房間碼多人對戰與 AR 實景改裝。免下載，點開就玩。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="霓港追逐">
+<meta property="og:title" content="霓港追逐｜90 秒，你能搶多少？">
+<meta property="og:description" content="90 秒通緝令：搶車、撿現金、甩警察。合成車庫、佔領地盤、2–4 人多人對戰、AR 看 3D 車改裝。免下載，點開就玩！">
+<meta property="og:url" content="https://neon-harbor-chase.vercel.app/">
+<meta property="og:image" content="https://neon-harbor-chase.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="霓港追逐：積木車在霓虹港口城市被警車追逐，90 秒你能搶多少">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="霓港追逐｜90 秒，你能搶多少？">
+<meta name="twitter:description" content="90 秒通緝令：搶車、撿現金、甩警察。多人對戰＋AR 改裝，免下載點開就玩。">
+<meta name="twitter:image" content="https://neon-harbor-chase.vercel.app/og.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -94,6 +108,52 @@ body.ar #panel,body.ar #runHud,body.ar #combo,body.ar #toast,body.ar #mpRank{bor
 .row.arOnly{display:none}
 body.ar .row.arOnly{display:flex}
 #menuRow2 .go{font-size:15px;line-height:1.3;padding:6px 2px}
+#menuRow2{flex-wrap:wrap}#menuRow2 .go{flex:1 1 30%}
+/* ---------- entry: new-player hero first screen + QR poster ---------- */
+#heroTag{display:none}
+body.newbie #heroTag{display:block;margin:0 0 14px;font-size:clamp(21px,5.6vw,28px);font-weight:900;color:#ffd15a;letter-spacing:.04em;text-shadow:0 0 18px rgba(255,194,61,.45)}
+body.newbie #menu .card{padding:22px 22px 18px}
+body.newbie #menu h1{font-size:clamp(46px,12vw,64px);margin-bottom:2px}
+body.newbie #menu .sub,body.newbie #menu .keys,body.newbie #menu .note,body.newbie #arNote,body.newbie #audioState{display:none}
+body.newbie #daily{margin-bottom:12px}
+body.newbie #startRow{margin-top:0;align-items:stretch}
+body.newbie #menu #startBtn{flex:2.6;min-height:80px;font-size:clamp(24px,6.4vw,30px);border-radius:18px;box-shadow:0 0 0 2px rgba(255,255,255,.35),0 10px 34px rgba(255,194,61,.5);animation:heroPulse 1.6s ease-in-out infinite alternate}
+@keyframes heroPulse{from{box-shadow:0 0 0 2px rgba(255,255,255,.35),0 10px 26px rgba(255,194,61,.4)}to{box-shadow:0 0 0 3px rgba(255,255,255,.55),0 10px 42px rgba(255,194,61,.75)}}
+body.newbie #arBtn{flex:1;min-height:80px}
+body.newbie #tutBtn{margin-top:10px}
+body.newbie #menu .go{min-height:47px;font-size:15.5px}
+body.newbie #menu .row{margin-top:9px;gap:8px}
+body.newbie #tutHint{margin-top:8px;font-size:13.5px}
+#qrOv{z-index:57}
+#qrOv .card{max-width:430px;text-align:center;padding:18px 20px 16px}
+#qrOv h1{font-size:28px;margin:0 0 4px}
+#qrSub{color:#9fb0cc;font-size:13px;margin:0 0 12px;line-height:1.5}
+#qrPosterCv{position:static;inset:auto;width:min(100%,330px);height:auto;display:block;margin:0 auto;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#mpQrWrap{text-align:center;margin:8px 0 2px}
+#mpQr{position:static;inset:auto;width:132px;height:132px;display:block;margin:0 auto;background:#fff;border-radius:12px;padding:0}
+#mpQrWrap small{display:block;color:#9fb0cc;font-size:12px;margin-top:4px}
+@media(orientation:landscape) and (max-height:500px){
+body.newbie #menu .card{padding:12px 18px}
+body.newbie #menu h1{font-size:32px}
+body.newbie #heroTag{font-size:18px;margin-bottom:7px}
+body.newbie #daily{padding:7px 12px;margin-bottom:8px}
+body.newbie #chalBanner{padding:6px 12px;margin-bottom:8px}
+body.newbie #menu #startBtn{min-height:56px;font-size:22px}
+body.newbie #arBtn{min-height:56px}
+body.newbie #menu .go{min-height:39px;font-size:13.5px}
+body.newbie #menu .row{margin-top:7px}
+body.newbie #tutBtn{margin-top:7px}
+body.newbie #tutHint{margin-top:5px;font-size:12.5px}
+#qrOv .card{max-width:760px}
+#qrPosterCv{width:auto;height:calc(100vh - 190px);max-height:430px}
+#mpQr{width:104px;height:104px}
+}
+@media(orientation:landscape) and (max-height:340px){
+body.newbie #tutHint{display:none}
+body.newbie #daily small{display:none}
+body.newbie #menuRow2{flex-wrap:nowrap}
+body.newbie #menuRow2 .go{flex:1 1 0;font-size:12px;padding:2px 1px}
+}
 body.tilt.incar #joyTip{display:none}
 body.tilt.incar #bUse{width:64px;height:64px;bottom:calc(env(safe-area-inset-bottom) + 134px);font-size:15px}
 body.tilt.incar #bAlt{right:calc(env(safe-area-inset-right) + 124px);bottom:calc(env(safe-area-inset-bottom) + 28px)}
@@ -504,6 +564,7 @@ h1{font-size:34px}
   <div class="card">
     <h1>霓港<em>追逐</em></h1>
     <p id="kingTitle" class="hide">👑 霓港之王</p>
+    <p id="heroTag">90 秒，你能搶多少？</p>
     <p class="sub">夜裡的港口城市，一台車、一條街、一路警笛。原創俯視角開放城市｜可玩原型</p>
     <div id="daily"></div>
     <div id="chalBanner" class="hide"></div>
@@ -511,7 +572,7 @@ h1{font-size:34px}
     <p id="tutHint"></p>
     <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button><button class="go alt" id="arBtn">📷 AR 實景：關</button></div>
     <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button><button class="go alt" id="garageBtn">🚗 車庫</button><button class="go alt" id="terrBtn">🗺️ 地盤</button></div>
-    <div class="row" id="menuRow2"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button><button class="go alt" id="rankBtn">🏆 戰績</button><button class="go alt" id="oneBtn">☝️ 一指操作：關</button></div>
+    <div class="row" id="menuRow2"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button><button class="go alt" id="rankBtn">🏆 戰績</button><button class="go alt" id="oneBtn">☝️ 一指操作：關</button><button class="go alt" id="qrBtn">📱 QR 入局</button></div>
     <p id="arNote">📷 AR 實景：用後鏡頭當背景，城市半透明疊在真實世界。影像只在本機顯示、不上傳；每次開啟遊戲預設關閉，要用再自己打開。</p>
     <p id="audioState" role="status">點「啟用聲音」測試；iPhone 若仍無聲，請關閉側邊靜音開關並調高音量。</p>
     <div class="keys">
@@ -644,6 +705,14 @@ h1{font-size:34px}
     </div>
   </div>
 </div>
+<div class="ov hide" id="qrOv" role="dialog" aria-label="QR 入局海報">
+  <div class="card">
+    <h1>📱 QR <em>入局</em></h1>
+    <p id="qrSub">把海報傳給朋友、貼限動，或投影到螢幕上——掃 QR 就能直接開玩，免下載。</p>
+    <canvas id="qrPosterCv" width="1080" height="1350" aria-label="霓港追逐 QR 入局海報"></canvas>
+    <div class="row"><button class="go" id="qrShareBtn">📤 分享海報</button><button class="go alt" id="qrDlBtn">⬇️ 下載海報</button><button class="go alt" id="qrBackBtn">返回</button></div>
+  </div>
+</div>
 <div class="ov hide" id="mpOv">
   <div class="card" style="max-width:460px">
     <h1 style="font-size:34px">多人<em>對戰</em></h1>
@@ -660,6 +729,7 @@ h1{font-size:34px}
     <div id="mpLobby">
       <div style="text-align:center;color:#9fb0cc;font-size:13px">房號（只分享給朋友，拿到房號就能進房）</div>
       <div id="mpRoomCode">------</div>
+      <div id="mpQrWrap"><canvas id="mpQr" width="264" height="264" aria-label="掃碼加入房間 QR code"></canvas><small>朋友掃 QR 直接進房（房號只分享給朋友）</small></div>
       <ul id="mpPlayers"></ul>
       <div class="row" style="margin-top:0">
         <button class="go" id="mpStartBtn">開始對戰</button>
@@ -960,6 +1030,10 @@ const STATS=(()=>{let out=[];
   return out})();
 function saveStats(){try{localStorage.setItem('nh_stats',JSON.stringify(STATS))}catch(e){}}
 const statsBest=()=>STATS.reduce((m,r)=>Math.max(m,r.a),0);
+/* entry funnel: a player with no recorded formal run gets the hero
+   first screen; their first formal settlement also banks a gift car. */
+const isNewbie=()=>STATS.length===0;
+let giftClaimed=false;try{giftClaimed=localStorage.getItem('nh_first_gift')==='1'}catch(e){}
 function recordRun(kind,kept){
   const prevBest=statsBest();
   const rec={a:kept,k:kind,s:maxStars,c:RUN.bestCombo,d:dateKey(),mp:MP.active};
@@ -1092,6 +1166,231 @@ async function shareResult(){
   try{await navigator.clipboard.writeText(text);toast('戰績與挑戰連結已複製，貼給朋友吧');return lastShareMode='copy'}
   catch(e){toast(text);return lastShareMode='fail'}
 }
+
+/* ---------- entry: QR poster + room QR (local encoder, no external API) ----------
+   Minimal QR encoder (byte mode, EC level M, versions 1-9) written for
+   this game following the QR specification (Reed-Solomon over GF(256),
+   mask evaluation by penalty score). URLs here are short, so version <=5
+   in practice. */
+const ENTRY_URL='https://neon-harbor-chase.vercel.app/';
+function entryUrl(){return /^https?:$/.test(location.protocol)?location.origin+location.pathname:ENTRY_URL}
+const QR_EC_M=[10,16,26,18,24,16,18,22,22],QR_NB_M=[1,1,1,2,2,4,4,4,5];
+const QR_ALIGN=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46]];
+const QR_REM_BITS=[0,7,7,7,7,7,0,0,0];
+const QR_EXP=new Uint8Array(512),QR_LOG=new Uint8Array(256);
+{let x=1;for(let i=0;i<255;i++){QR_EXP[i]=x;QR_LOG[x]=i;x<<=1;if(x&0x100)x^=0x11d}for(let i=255;i<512;i++)QR_EXP[i]=QR_EXP[i-255]}
+const qrGfMul=(a,b)=>a&&b?QR_EXP[QR_LOG[a]+QR_LOG[b]]:0;
+function qrRsDivisor(deg){
+  const res=new Array(deg).fill(0);res[deg-1]=1;
+  let root=1;
+  for(let i=0;i<deg;i++){
+    for(let j=0;j<res.length;j++){res[j]=qrGfMul(res[j],root);if(j+1<res.length)res[j]^=res[j+1]}
+    root=qrGfMul(root,2);
+  }
+  return res;
+}
+function qrRsRemainder(data,div){
+  const res=new Array(div.length).fill(0);
+  for(const b of data){
+    const factor=b^res.shift();res.push(0);
+    div.forEach((coef,i)=>{res[i]^=qrGfMul(coef,factor)});
+  }
+  return res;
+}
+function qrRawModules(v){
+  let r=(16*v+128)*v+64;
+  if(v>=2){const na=Math.floor(v/7)+2;r-=(25*na-10)*na-55;if(v>=7)r-=36}
+  return r;
+}
+const qrDataCw=v=>Math.floor(qrRawModules(v)/8)-QR_EC_M[v-1]*QR_NB_M[v-1];
+function qrMatrix(text){
+  const bytes=[...new TextEncoder().encode(text)];
+  let ver=0;
+  for(let v=1;v<=9;v++)if(4+8+bytes.length*8<=qrDataCw(v)*8){ver=v;break}
+  if(!ver)throw new Error('QR text too long');
+  const bits=[];
+  const push=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>>i)&1)};
+  push(4,4);push(bytes.length,8);bytes.forEach(b=>push(b,8));
+  const cap=qrDataCw(ver)*8;
+  push(0,Math.min(4,cap-bits.length));
+  while(bits.length%8)bits.push(0);
+  for(let pad=0xec;bits.length<cap;pad^=0xec^0x11)push(pad,8);
+  const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(''),2));
+  const nb=QR_NB_M[ver-1],eccLen=QR_EC_M[ver-1],rawCw=Math.floor(qrRawModules(ver)/8);
+  const numShort=nb-rawCw%nb,shortLen=Math.floor(rawCw/nb),div=qrRsDivisor(eccLen);
+  const blocks=[];let k=0;
+  for(let i=0;i<nb;i++){
+    const datLen=shortLen-eccLen+(i<numShort?0:1),dat=data.slice(k,k+datLen);k+=datLen;
+    blocks.push({dat,ecc:qrRsRemainder(dat,div)});
+  }
+  const all=[];
+  for(let i=0;i<shortLen-eccLen+1;i++)blocks.forEach(b=>{if(i<b.dat.length)all.push(b.dat[i])});
+  for(let i=0;i<eccLen;i++)blocks.forEach(b=>all.push(b.ecc[i]));
+  const dataBits=[];all.forEach(b=>{for(let i=7;i>=0;i--)dataBits.push((b>>>i)&1)});
+  for(let i=0;i<QR_REM_BITS[ver-1];i++)dataBits.push(0);
+  const size=ver*4+17;
+  const mod=Array.from({length:size},()=>new Array(size).fill(false));
+  const fn=Array.from({length:size},()=>new Array(size).fill(false));
+  const setF=(x,y,v)=>{if(x>=0&&x<size&&y>=0&&y<size){mod[y][x]=!!v;fn[y][x]=true}};
+  for(let i=0;i<size;i++){setF(6,i,i%2===0);setF(i,6,i%2===0)}
+  const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+    const d=Math.max(Math.abs(dx),Math.abs(dy));setF(cx+dx,cy+dy,d!==2&&d!==4)}};
+  finder(3,3);finder(size-4,3);finder(3,size-4);
+  const al=QR_ALIGN[ver-1];
+  al.forEach((cy,j)=>al.forEach((cx,i)=>{
+    if((i===0&&j===0)||(i===0&&j===al.length-1)||(i===al.length-1&&j===0))return;
+    for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)
+      setF(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);
+  }));
+  const drawFormat=mask=>{
+    const data2=mask; // EC level M format bits = 00
+    let rem=data2;
+    for(let i=0;i<10;i++)rem=(rem<<1)^(((rem>>>9)&1)*0x537);
+    const fbits=((data2<<10)|rem)^0x5412,bit=i=>((fbits>>>i)&1)!==0;
+    for(let i=0;i<=5;i++)setF(8,i,bit(i));
+    setF(8,7,bit(6));setF(8,8,bit(7));setF(7,8,bit(8));
+    for(let i=9;i<15;i++)setF(14-i,8,bit(i));
+    for(let i=0;i<8;i++)setF(size-1-i,8,bit(i));
+    for(let i=8;i<15;i++)setF(8,size-15+i,bit(i));
+    setF(8,size-8,true);
+  };
+  drawFormat(0);
+  if(ver>=7){
+    let rem=ver;for(let i=0;i<12;i++)rem=(rem<<1)^(((rem>>>11)&1)*0x1f25);
+    const vbits=(ver<<12)|rem;
+    for(let i=0;i<18;i++){const b=((vbits>>>i)&1)!==0;
+      setF(size-11+i%3,Math.floor(i/3),b);setF(Math.floor(i/3),size-11+i%3,b)}
+  }
+  const maskBit=(mask,x,y)=>{
+    switch(mask){
+      case 0:return(x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;
+      case 3:return(x+y)%3===0;case 4:return(Math.floor(y/2)+Math.floor(x/3))%2===0;
+      case 5:{const p=x*y;return p%2+p%3===0}
+      case 6:{const p=x*y;return(p%2+p%3)%2===0}
+      default:return((x+y)%2+(x*y)%3)%2===0;
+    }
+  };
+  const placeData=mask=>{
+    let i=0;
+    for(let right=size-1;right>=1;right-=2){
+      if(right===6)right=5;
+      for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){
+        const x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;
+        if(!fn[y][x]){
+          let b=i<dataBits.length&&dataBits[i]===1;i++;
+          if(maskBit(mask,x,y))b=!b;
+          mod[y][x]=b;
+        }
+      }
+    }
+  };
+  const penalty=()=>{
+    let p=0,dark=0;
+    const runPen=line=>{let run=1,pen=0;
+      for(let i=1;i<=line.length;i++){
+        if(i<line.length&&line[i]===line[i-1])run++;
+        else{if(run>=5)pen+=3+run-5;run=1}
+      }return pen};
+    for(let y=0;y<size;y++){p+=runPen(mod[y]);p+=runPen(mod.map(r=>r[y]));
+      for(let x=0;x<size;x++){if(mod[y][x])dark++;
+        if(x+1<size&&y+1<size&&mod[y][x]===mod[y][x+1]&&mod[y][x]===mod[y+1][x]&&mod[y][x]===mod[y+1][x+1])p+=3}}
+    const total=size*size,k=Math.max(0,Math.ceil(Math.abs(dark*20-total*10)/total)-1);
+    return p+k*10;
+  };
+  let bestMask=0,bestPen=Infinity;
+  for(let mask=0;mask<8;mask++){
+    placeData(mask);drawFormat(mask);
+    const pen=penalty();if(pen<bestPen){bestPen=pen;bestMask=mask}
+  }
+  placeData(bestMask);drawFormat(bestMask);
+  return{size,modules:mod,version:ver,mask:bestMask};
+}
+function drawQr(g,x,y,px,text){
+  const{size,modules}=qrMatrix(text),total=size+8;
+  const cell=Math.max(1,Math.floor(px/total)),actual=cell*total,ox=x+(px-actual)/2,oy=y+(px-actual)/2;
+  g.fillStyle='#ffffff';g.fillRect(ox,oy,actual,actual);
+  g.fillStyle='#0a1428';
+  for(let j=0;j<size;j++)for(let i=0;i<size;i++)
+    if(modules[j][i])g.fillRect(ox+(i+4)*cell,oy+(j+4)*cell,cell,cell);
+  return actual;
+}
+let lastQrMode='';
+function drawQrPoster(cv2){
+  const W=1080,H=1350,g=cv2.getContext('2d'),F='"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif';
+  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0a2238');bg.addColorStop(.55,'#101a3a');bg.addColorStop(1,'#2a0f33');
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(57,208,255,.13)';g.lineWidth=2;
+  for(let x=60;x<W;x+=90){g.beginPath();g.moveTo(x,0);g.lineTo(x-180,H);g.stroke()}
+  for(let y=80;y<H;y+=90){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+  const glow=['#ff4f8b','#39d0ff','#ffc23d','#8cff6a','#b98cff'];
+  glow.forEach((c,i)=>{g.fillStyle=c;g.shadowColor=c;g.shadowBlur=26;g.beginPath();g.arc(90+i*(W-180)/4,64,13,0,TAU);g.fill()});
+  g.shadowBlur=0;
+  g.strokeStyle='#ffc23d';g.lineWidth=6;g.shadowColor='rgba(255,194,61,.8)';g.shadowBlur=30;
+  g.beginPath();if(g.roundRect)g.roundRect(36,36,W-72,H-72,44);else g.rect(36,36,W-72,H-72);g.stroke();g.shadowBlur=0;
+  g.textAlign='center';g.textBaseline='middle';
+  g.fillStyle='#eef2fa';g.font='900 118px '+F;g.fillText('霓港追逐',W/2,168);
+  g.fillStyle='#ffd15a';g.font='900 56px '+F;g.fillText('90 秒，你能搶多少？',W/2,262);
+  /* blocky taxi + police car */
+  const miniCar=(cx,cy,col,police)=>{
+    g.save();g.translate(cx,cy);g.scale(4.6,4.6);
+    g.fillStyle='rgba(0,0,0,.45)';g.fillRect(-20,-6,46,22);
+    for(const[wx,wy]of[[-15,-13],[13,-13],[-15,8],[13,8]]){g.fillStyle='#14161c';g.fillRect(wx,wy,11,5.5)}
+    g.fillStyle=shade(col,-.4);g.fillRect(-20,-7,44,20);
+    g.fillStyle=col;g.fillRect(-22,-10,44,20);
+    if(police){g.fillStyle='#161c28';g.fillRect(-21,-9,8,18);g.fillRect(14,-9,7,18)}
+    g.fillStyle='#101826';g.fillRect(-15,-8,25,16);
+    g.fillStyle='rgba(140,200,240,.9)';g.fillRect(6,-7,3.5,14);
+    g.fillStyle=shade(col,.12);g.fillRect(-11,-7.5,10,15);
+    if(police){g.fillStyle='#ff3b30';g.fillRect(-9.5,-7,6,6.6);g.fillStyle='#2f7bff';g.fillRect(-9.5,.4,6,6.6)}
+    else for(const sx of[-8.6,-4.6])for(const sy of[-4,4]){g.fillStyle=shade(col,.25);g.beginPath();g.arc(sx,sy,2,0,TAU);g.fill()}
+    g.fillStyle='#ffd23d';g.fillRect(-8,-4.5,9,9);
+    g.fillStyle='#141821';g.fillRect(-5.6,-1.8,1.7,2.2);g.fillRect(-2.4,-1.8,1.7,2.2);g.fillRect(-5,1.4,4.6,1.1);
+    g.fillStyle='#fff3c4';g.fillRect(20.5,-8.5,2.5,4.5);g.fillRect(20.5,4,2.5,4.5);
+    g.restore();
+  };
+  miniCar(W/2-150,372,'#ffd60a',false);
+  miniCar(W/2+190,372,'#eef1f6',true);
+  const qrPx=596,qx=(W-qrPx)/2,qy=452;
+  g.fillStyle='#ffffff';g.shadowColor='rgba(57,208,255,.55)';g.shadowBlur=34;
+  g.beginPath();if(g.roundRect)g.roundRect(qx-18,qy-18,qrPx+36,qrPx+36,36);else g.rect(qx-18,qy-18,qrPx+36,qrPx+36);g.fill();g.shadowBlur=0;
+  drawQr(g,qx,qy,qrPx,entryUrl());
+  g.fillStyle='#eef2fa';g.font='900 50px '+F;g.fillText('📱 掃碼直接開玩・免下載',W/2,1136);
+  g.fillStyle='#9fb0cc';g.font='700 37px '+F;
+  g.fillText('今日通緝令「'+DAILY.name+'」目標 $'+DAILY.target.toLocaleString()+'・賞金 ×'+DAILY.mult,W/2,1204);
+  g.fillStyle='#39d0ff';g.font='700 38px '+F;g.fillText('neon-harbor-chase.vercel.app',W/2,1272);
+  return cv2;
+}
+async function shareQrPoster(forceDownload){
+  const url=entryUrl();
+  const text='《霓港追逐》90 秒通緝令：搶車、撿現金、甩警察！📱 掃海報 QR 或點連結直接開玩：'+url;
+  let blob=null;
+  try{blob=await new Promise(res=>drawQrPoster($('qrPosterCv')).toBlob(res,'image/png'))}catch(e){}
+  if(!forceDownload){
+    try{
+      if(blob&&navigator.share&&navigator.canShare){
+        const file=new File([blob],'neon-harbor-QR入局.png',{type:'image/png'});
+        if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'霓港追逐 QR 入局',text});return lastQrMode='share-file'}
+      }
+      if(navigator.share){await navigator.share({title:'霓港追逐 QR 入局',text,url});return lastQrMode='share-text'}
+      throw new Error('no-share');
+    }catch(e){if(e&&e.name==='AbortError')return lastQrMode='abort'}
+  }
+  if(blob){
+    try{
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='neon-harbor-QR入局.png';
+      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+      toast('QR 海報已下載，傳給朋友掃碼入局');return lastQrMode='download';
+    }catch(e){}
+  }
+  try{await navigator.clipboard.writeText(text);toast('入局連結已複製，貼給朋友吧');return lastQrMode='copy'}
+  catch(e){toast(text);return lastQrMode='fail'}
+}
+function openQr(){drawQrPoster($('qrPosterCv'));hide('menu');show('qrOv')}
+function closeQr(){hide('qrOv');show('menu');syncMenuTut();cv.focus()}
+$('qrBtn').addEventListener('click',openQr);
+$('qrBackBtn').addEventListener('click',closeQr);
+$('qrShareBtn').addEventListener('click',()=>{shareQrPoster(false)});
+$('qrDlBtn').addEventListener('click',()=>{shareQrPoster(true)});
 
 function resetRun(countPlay){
   DAILY=dailyFor();RUN=freshRun();RUN.started=true;curDistrict=-1;distToastAt=T+2.6;
@@ -1841,10 +2140,18 @@ function markTutDone(){tutDone=true;try{localStorage.setItem('nh_tut','1')}catch
 function syncMenuTut(){
   const tb=$('tutBtn'),sb=$('startBtn'),hint=$('tutHint'),row=$('startRow');
   if(!tb||!sb)return;
-  tb.className=tutDone?'go alt':'go';sb.className=tutDone?'go':'go alt';
-  if(hint)hint.textContent=tutDone?'教學已完成，可隨時重玩課程複習操作。':'第一次玩建議先上教學課程：熟悉介面與操作，不計時、警察不會抓人。也可以直接接通緝令跳過。';
+  const nb=isNewbie();
+  document.body.classList.toggle('newbie',nb);
+  sb.textContent=nb?'▶ 立刻開搶（90 秒）':'接下通緝令（90 秒）';
+  tb.className=(!nb&&!tutDone)?'go':'go alt';sb.className=(nb||tutDone)?'go':'go alt';
+  if(hint)hint.textContent=nb
+    ?(giftClaimed?'第一次玩建議先上教學課程熟悉操作，也可以直接開搶。':'🎁 首局禮包：完成第一局，保證入庫一台 Lv2 計程車！也可以先上教學熟悉操作。')
+    :tutDone?'教學已完成，可隨時重玩課程複習操作。':'第一次玩建議先上教學課程：熟悉介面與操作，不計時、警察不會抓人。也可以直接接通緝令跳過。';
   const card=tb.parentNode;
-  if(card&&row&&hint){if(tutDone){card.insertBefore(row,tb);card.insertBefore(tb,hint)}else{card.insertBefore(tb,hint);card.insertBefore(hint,row)}}
+  if(card&&row&&hint){
+    if(nb||tutDone){card.insertBefore(row,tb);card.insertBefore(tb,hint)}
+    else{card.insertBefore(tb,hint);card.insertBefore(hint,row)}
+  }
 }
 function tutText(){
   const touch=isTouch;
@@ -2657,6 +2964,7 @@ function mpRenderLobby(){
   if(!MP.active){lob.classList.remove('on');return}
   lob.classList.add('on');
   $('mpRoomCode').textContent=MP.code||'------';
+  if(MP.code){try{drawQr($('mpQr').getContext('2d'),0,0,264,entryUrl()+'?room='+MP.code)}catch(e){}}
   const ul=$('mpPlayers');ul.textContent='';
   for(const r of MP.roster){
     const li=document.createElement('li');
@@ -3559,6 +3867,7 @@ function gameOver(kind){
   const kept=kind==='escape'?P.cash+bonus:kind==='busted'?Math.floor(P.cash*.5):kind==='wasted'?Math.floor(P.cash*.6):P.cash;
   let best=0;try{best=+localStorage.getItem('nh_best')||0}catch(e){}
   const recSingle=!MP.active&&kept>best&&kept>0;if(recSingle){best=kept;try{localStorage.setItem('nh_best',String(best))}catch(e){}}
+  const giftDue=isNewbie()&&!giftClaimed; // first formal run ever (tutorial never reaches gameOver)
   const recorded=recordRun(kind,kept),rec=recorded.isRecord;
   best=Math.max(best,statsBest());
   lastResult={kind,kept,earned:RUN.earned,target:DAILY.target,maxStars,bestCombo:RUN.bestCombo,
@@ -3579,6 +3888,12 @@ function gameOver(kind){
   const got=collectCar(kind),og=$('ovGarage');
   og.textContent=got?('🚗 新車入庫：'+CAR_TIERS[got.tier].n+' ×'+got.got+(kind==='escape'?'（成功甩掉額外一台）':'')+'｜車庫共 '+got.total+' 台，兩台同級可合成')
     :'🚗 本局沒開到新車：開一台車結算就能收進車庫合成升級';
+  if(giftDue){
+    giftClaimed=true;try{localStorage.setItem('nh_first_gift','1')}catch(e){}
+    GAR.counts[1]++;saveGarage();
+    og.textContent+='｜🎁 首局禮包：Lv2 計程車入庫！去車庫選它當座駕';
+    setTimeout(()=>sfx('merge'),650);
+  }
   if(got)setTimeout(()=>sfx('pick'),450);
   const terr=settleTerritory(kind),ot=$('ovTerr');
   if(terr.captured.length){
@@ -3757,7 +4072,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__game={STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},ONE,setOneFinger,syncOneBtn,EQ,EQUIP,equipBonus,equipUnlocked,equipReqText,equipSummary,setEquip,cleanEquipCode,dexCount,SHOW,openShowroom,closeShowroom,renderShowroom,drawShowroom,drawShowCar,showPhoto,AR,toggleAR,enableAR,disableAR,arPhoto,arOrient,syncArBtn,SLOW,triggerSlowmo,flyCash,spawnCashFly,toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
+window.__game={isNewbie,get giftClaimed(){return giftClaimed},qrMatrix,drawQr,drawQrPoster,shareQrPoster,openQr,closeQr,entryUrl,ENTRY_URL,get lastQrMode(){return lastQrMode},STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},ONE,setOneFinger,syncOneBtn,EQ,EQUIP,equipBonus,equipUnlocked,equipReqText,equipSummary,setEquip,cleanEquipCode,dexCount,SHOW,openShowroom,closeShowroom,renderShowroom,drawShowroom,drawShowCar,showPhoto,AR,toggleAR,enableAR,disableAR,arPhoto,arOrient,syncArBtn,SLOW,triggerSlowmo,flyCash,spawnCashFly,toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
 }
 </script>
 </body>
