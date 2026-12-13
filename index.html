@@ -54,6 +54,7 @@ body.touch.playing #touch{display:block}
 #bAlt{right:calc(env(safe-area-inset-right) + 114px);bottom:calc(env(safe-area-inset-bottom) + 40px);width:66px;height:66px;background:rgba(238,242,250,.88);font-size:14px}
 .ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);background:rgba(5,10,24,.5)}
 .ov.hide{display:none}
+.hide{display:none!important}
 .card{background:rgba(11,19,38,.93);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:28px 26px;max-width:580px;width:100%;max-height:100%;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 h1{font-size:clamp(38px,9vw,52px);line-height:1.05;margin:0 0 8px;font-weight:900;letter-spacing:.06em}
 h1 em{font-style:normal;color:var(--amber)}
@@ -206,6 +207,46 @@ body.tutorial.tut-keys #tutKeys{display:block}
 #terrSub{display:none}
 }
 @media(max-width:640px){.terrGrid{gap:6px}.terrCell{padding:8px 5px}.terrCell b{font-size:13.5px}}
+/* ---------- rank: records, share card, friend challenge (P1) ---------- */
+#chalBanner{border:1px solid rgba(255,79,216,.55);background:rgba(255,79,216,.1);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:800;color:#ffb3ec;text-align:left;line-height:1.45}
+#audioBtn,#fsBtn,#rankBtn{font-size:15.5px;padding:0 4px}
+#rankOv{z-index:55}
+#rankOv .card{max-width:640px}
+#rankHead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#rankHead h1{font-size:32px;margin:0}
+#rankProg{color:#ffd15a;font-weight:800;font-size:14px}
+#rankSub{color:#9fb0cc;font-size:13px;margin:6px 0 12px;line-height:1.5}
+.rankStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.rankStats div{border:1px solid rgba(255,255,255,.12);background:rgba(238,242,250,.06);border-radius:12px;padding:8px 10px;font-size:12px;color:#9fb0cc;text-align:center}
+.rankStats b{display:block;font-size:17px;color:var(--amber);line-height:1.25;white-space:nowrap}
+.rankList{display:grid;gap:6px;max-height:calc(100vh - 452px);overflow:auto;padding-right:2px}
+.rankRow{display:flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.1);background:rgba(238,242,250,.05);border-radius:11px;padding:7px 11px;font-size:14px}
+.rankRow .no{flex:0 0 30px;font-weight:900;color:#ffd15a;text-align:center}
+.rankRow .amt{font-weight:900;color:#9cf28c;font-variant-numeric:tabular-nums}
+.rankRow .meta{flex:1;color:#c9d3e6;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rankRow .dt{color:#8796b0;font-size:12px;font-variant-numeric:tabular-nums}
+.rankRow.top1{border-color:rgba(255,194,61,.6);background:rgba(255,194,61,.1)}
+.rankEmpty{color:#9fb0cc;text-align:center;padding:18px 8px;border:1px dashed rgba(255,255,255,.18);border-radius:12px;line-height:1.6}
+#ovRank{margin:0 0 10px;border:1px solid rgba(255,194,61,.65);background:rgba(255,194,61,.14);border-radius:12px;padding:9px 12px;font-weight:900;color:#ffd15a;font-size:17px}
+#ovRank:empty{display:none}
+#ovChal{margin:0 0 10px;border:1px solid rgba(255,79,216,.55);background:rgba(255,79,216,.12);border-radius:12px;padding:9px 12px;font-weight:900;color:#ffb3ec;font-size:16px;line-height:1.5}
+#ovChal:empty{display:none}
+#shareBtn{background:linear-gradient(90deg,#ff4fd8,#8338ec);color:#fff;font-size:16px;padding:0 6px}
+#overMain{margin:0 0 12px}#againBtn{flex:1.15}
+#mpBtn{flex:1.55;font-size:16px;padding:0 6px}#garageBtn,#terrBtn{flex:1;font-size:16px;padding:0 4px}
+#overOv .stats{gap:7px 16px;margin-bottom:12px}#overOv .stats b{font-size:19px}
+@media(orientation:landscape) and (max-height:500px){
+#rankOv .card{padding:12px 16px}
+#rankHead h1{font-size:24px}
+#rankSub{display:none}
+.rankWrap{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;align-items:start}
+.rankStats{grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:0}
+.rankStats div{padding:5px 7px}
+.rankStats b{font-size:16px}
+.rankList{max-height:calc(100vh - 150px);overflow:auto}
+.rankRow{padding:4px 9px;font-size:13px}
+}
+@media(max-width:640px){.rankStats{gap:6px}.rankStats b{font-size:16px}.rankRow{font-size:13.5px;padding:6px 9px}}
 #fsGuide .card{max-width:440px}
 #fsGuide ol{margin:10px 0 16px;padding-left:22px;line-height:1.75;color:#dbe4f5}
 #fsGuide h2{margin:0;font-size:24px}
@@ -409,11 +450,12 @@ h1{font-size:34px}
     <p id="kingTitle" class="hide">👑 霓港之王</p>
     <p class="sub">夜裡的港口城市，一台車、一條街、一路警笛。原創俯視角開放城市｜可玩原型</p>
     <div id="daily"></div>
+    <div id="chalBanner" class="hide"></div>
     <button class="go" id="tutBtn">🎓 新手教學課程</button>
     <p id="tutHint"></p>
     <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button></div>
     <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button><button class="go alt" id="garageBtn">🚗 車庫</button><button class="go alt" id="terrBtn">🗺️ 地盤</button></div>
-    <div class="row"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button></div>
+    <div class="row"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button><button class="go alt" id="rankBtn">🏆 戰績</button></div>
     <p id="audioState" role="status">點「啟用聲音」測試；iPhone 若仍無聲，請關閉側邊靜音開關並調高音量。</p>
     <div class="keys">
       <div><h2>電腦</h2>
@@ -467,6 +509,17 @@ h1{font-size:34px}
     <div class="row"><button class="go alt" id="terrBackBtn">返回</button></div>
   </div>
 </div>
+<div class="ov hide" id="rankOv" role="dialog" aria-label="排行榜與戰績">
+  <div class="card">
+    <div id="rankHead"><h1>🏆 戰<em>績</em></h1><span id="rankProg"></span></div>
+    <p id="rankSub">個人排行榜（存在這台裝置）：每局正式局結算自動記錄，保留最近 50 局。結算畫面按「📸 分享戰績」可把戰績卡和挑戰連結傳給朋友。</p>
+    <div class="rankWrap">
+      <div class="rankStats" id="rankStats"></div>
+      <div class="rankList" id="rankList"></div>
+    </div>
+    <div class="row"><button class="go alt" id="rankBackBtn">返回</button></div>
+  </div>
+</div>
 <div class="ov hide" id="pauseOv">
   <div class="card">
     <h1 style="font-size:34px">暫停中</h1>
@@ -500,9 +553,11 @@ h1{font-size:34px}
     <p class="sub" id="ovP"></p>
     <div class="stats" id="ovStats"></div>
     <div id="mpResults"></div>
+    <div id="ovRank"></div>
+    <div id="ovChal"></div>
+    <div class="row" id="overMain"><button class="go" id="againBtn">再玩一局</button><button class="go alt" id="shareBtn">📸 分享戰績＋挑戰</button></div>
     <div id="ovGarage"></div>
     <div id="ovTerr"></div>
-    <button class="go" id="againBtn">再玩一局</button>
     <div class="row" id="overNav">
       <button class="go alt" id="overGarageBtn">🚗 車庫合成</button>
       <button class="go alt" id="overTerrBtn">🗺️ 地盤</button>
@@ -740,6 +795,160 @@ function syncTerrTitle(){
   const el=$('kingTitle');if(!el)return;
   el.classList.toggle('hide',terrOwnedCount()<9);
 }
+
+/* ---------- rank: records, share card, friend challenge (P1, no backend) ----------
+   Every formal run (single + multiplayer, not tutorial) is recorded to
+   localStorage nh_stats (last 50). Share card is a canvas PNG; the share
+   text carries a ?challenge=AMT&name=NAME link judged at settlement. */
+const RESULT_LABEL={escape:'成功甩掉',busted:'被逮捕',time:'時間到',wasted:'倒下'};
+const sanitizeName=v=>String(v==null?'':v).replace(/[<>&"'`\\]/g,'').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,12);
+function cleanRecord(r){
+  if(!r||typeof r!=='object')return null;
+  const a=Math.floor(+r.a);if(!isFinite(a)||a<0||a>10000000)return null;
+  return{a,k:RESULT_LABEL[r.k]?r.k:'time',s:Math.max(0,Math.min(5,Math.floor(+r.s)||0)),
+    c:Math.max(0,Math.min(999,Math.floor(+r.c)||0)),
+    d:/^\d{4}-\d{2}-\d{2}$/.test(r.d)?r.d:dateKey(),mp:r.mp===true};
+}
+const STATS=(()=>{let out=[];
+  try{const r=JSON.parse(localStorage.getItem('nh_stats')||'null');
+    if(Array.isArray(r))out=r.map(cleanRecord).filter(Boolean).slice(-50);
+  }catch(e){/* corrupted save: start fresh */}
+  return out})();
+function saveStats(){try{localStorage.setItem('nh_stats',JSON.stringify(STATS))}catch(e){}}
+const statsBest=()=>STATS.reduce((m,r)=>Math.max(m,r.a),0);
+function recordRun(kind,kept){
+  const prevBest=statsBest();
+  const rec={a:kept,k:kind,s:maxStars,c:RUN.bestCombo,d:dateKey(),mp:MP.active};
+  STATS.push(rec);while(STATS.length>50)STATS.shift();saveStats();
+  return{rec,isRecord:kept>0&&kept>prevBest,prevBest};
+}
+function rankSummary(){
+  const today=dateKey(),runs=STATS.length,esc=STATS.filter(r=>r.k==='escape').length;
+  const todayBest=STATS.filter(r=>r.d===today).reduce((m,r)=>Math.max(m,r.a),0);
+  const top=[...STATS].sort((x,y)=>y.a-x.a).slice(0,10);
+  const owned=terrOwnedCount(),dex=GAR.counts.filter(c=>c>0).length;
+  const title=owned>=9?'👑 霓港之王':owned>=5?'地盤大亨':runs>=10?'霓港老手':'新手車手';
+  return{runs,esc,escRate:runs?Math.round(esc/runs*100):0,todayBest,best:statsBest(),
+    bestCombo:STATS.reduce((m,r)=>Math.max(m,r.c),0),top,owned,dex,title};
+}
+/* friend challenge from ?challenge=AMT&name=NAME (sanitised, judged once) */
+const CHAL=(()=>{try{
+  const q=new URLSearchParams(location.search),amt=Math.floor(+q.get('challenge'));
+  if(!isFinite(amt)||amt<1||amt>1000000)return null;
+  return{amt,name:sanitizeName(q.get('name'))||'挑戰者',done:false,win:null};
+}catch(e){return null}})();
+function syncChalBanner(){
+  const el=$('chalBanner');if(!el)return;
+  if(!CHAL){el.classList.add('hide');return}
+  el.classList.remove('hide');
+  el.textContent=CHAL.done
+    ?(CHAL.win===true?'🏆 挑戰成功！你打敗了 '+CHAL.name+' 的 $'+CHAL.amt.toLocaleString()
+      :CHAL.win==='tie'?'🤝 挑戰平手：你和 '+CHAL.name+' 都是 $'+CHAL.amt.toLocaleString()
+      :'💪 挑戰未過：'+CHAL.name+' 的 $'+CHAL.amt.toLocaleString()+' 還在等你，再玩一局！')
+    :'⚔️ 好友挑戰：打敗 '+CHAL.name+' 的 $'+CHAL.amt.toLocaleString()+'！接下通緝令，結算見分曉。';
+}
+function judgeChallenge(kept){
+  if(!CHAL||CHAL.done)return null;
+  CHAL.done=true;CHAL.win=kept>CHAL.amt?true:kept===CHAL.amt?'tie':false;
+  syncChalBanner();
+  return CHAL.win===true?'🏆 挑戰成功！你帶走 $'+kept.toLocaleString()+'，打敗 '+CHAL.name+' 的 $'+CHAL.amt.toLocaleString()+'！'
+    :CHAL.win==='tie'?'🤝 挑戰平手：你和 '+CHAL.name+' 都是 $'+CHAL.amt.toLocaleString()+'，再來一局分勝負！'
+    :'💪 挑戰失敗：你帶走 $'+kept.toLocaleString()+'，還差 $'+(CHAL.amt-kept+1).toLocaleString()+' 打敗 '+CHAL.name+'。';
+}
+let lastResult=null,lastShareMode='';
+function myShareName(){
+  let n='';try{n=sanitizeName(localStorage.getItem('nh_name'))}catch(e){}
+  return n||'霓港車手';
+}
+function challengeUrl(amt){
+  const base=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://neon-harbor-chase.vercel.app/';
+  return base+'?challenge='+amt+'&name='+encodeURIComponent(myShareName());
+}
+function drawShareCard(r){
+  const W=1080,H=1350,cv2=document.createElement('canvas');cv2.width=W;cv2.height=H;
+  const g=cv2.getContext('2d'),F='"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif';
+  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0a2238');bg.addColorStop(.55,'#101a3a');bg.addColorStop(1,'#2a0f33');
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(57,208,255,.13)';g.lineWidth=2;
+  for(let x=60;x<W;x+=90){g.beginPath();g.moveTo(x,0);g.lineTo(x-180,H);g.stroke()}
+  for(let y=80;y<H;y+=90){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+  const glow=['#ff4f8b','#39d0ff','#ffc23d','#8cff6a','#b98cff'];
+  glow.forEach((c,i)=>{g.fillStyle=c;g.shadowColor=c;g.shadowBlur=26;g.beginPath();g.arc(90+i*(W-180)/4,64,13,0,TAU);g.fill()});
+  g.shadowBlur=0;
+  g.strokeStyle='#ffc23d';g.lineWidth=6;g.shadowColor='rgba(255,194,61,.8)';g.shadowBlur=30;
+  g.beginPath();if(g.roundRect)g.roundRect(36,36,W-72,H-72,44);else g.rect(36,36,W-72,H-72);g.stroke();g.shadowBlur=0;
+  g.textAlign='center';g.textBaseline='middle';
+  g.fillStyle='#eef2fa';g.font='900 104px '+F;g.fillText('霓港追逐',W/2,168);
+  g.fillStyle='#9fb0cc';g.font='700 40px '+F;g.fillText('90 秒通緝令戰績',W/2,248);
+  /* blocky car + driver */
+  const tier=r.seatTier>=0?r.seatTier:(r.bestTier>=0?r.bestTier:2),col=CAR_TIERS[tier].col;
+  g.save();g.translate(W/2,420);g.scale(6.4,6.4);
+  g.fillStyle='rgba(0,0,0,.45)';g.fillRect(-20,-6,46,22);
+  for(const[wx,wy]of[[-15,-13],[13,-13],[-15,8],[13,8]]){g.fillStyle='#14161c';g.fillRect(wx,wy,11,5.5)}
+  g.fillStyle=shade(col,-.4);g.fillRect(-20,-7,44,20);
+  g.fillStyle=col;g.fillRect(-22,-10,44,20);
+  if(tier===4){g.fillStyle='#161c28';g.fillRect(-21,-9,8,18);g.fillRect(14,-9,7,18)}
+  g.fillStyle='#101826';g.fillRect(-15,-8,25,16);
+  g.fillStyle='rgba(140,200,240,.9)';g.fillRect(6,-7,3.5,14);
+  g.fillStyle=shade(col,.12);g.fillRect(-11,-7.5,10,15);
+  if(tier===4){g.fillStyle='#ff3b30';g.fillRect(-9.5,-7,6,6.6);g.fillStyle='#2f7bff';g.fillRect(-9.5,.4,6,6.6)}
+  else for(const sx of[-8.6,-4.6])for(const sy of[-4,4]){g.fillStyle=shade(col,.25);g.beginPath();g.arc(sx,sy,2,0,TAU);g.fill()}
+  if(tier===5){g.strokeStyle='rgba(255,79,216,.9)';g.lineWidth=1.6;g.beginPath();g.arc(0,0,28,0,TAU);g.stroke()}
+  g.fillStyle='#ffd23d';g.fillRect(-8,-4.5,9,9);
+  g.fillStyle='#141821';g.fillRect(-5.6,-1.8,1.7,2.2);g.fillRect(-2.4,-1.8,1.7,2.2);g.fillRect(-5,1.4,4.6,1.1);
+  g.fillStyle='#fff3c4';g.fillRect(20.5,-8.5,2.5,4.5);g.fillRect(20.5,4,2.5,4.5);
+  g.restore();
+  g.fillStyle=r.kind==='escape'?'#5ee08a':'#ffd15a';g.font='900 54px '+F;
+  g.fillText((r.kind==='escape'?'🏆 ':'')+RESULT_LABEL[r.kind]+'・本局帶走',W/2,588);
+  g.fillStyle='#9cf28c';g.font='900 168px '+F;g.shadowColor='rgba(92,224,138,.65)';g.shadowBlur=36;
+  g.fillText('$'+r.kept.toLocaleString(),W/2,716);g.shadowBlur=0;
+  g.fillStyle='#c9d3e6';g.font='700 38px '+F;
+  g.fillText('賺到 $'+r.earned.toLocaleString()+'｜目標 $'+r.target.toLocaleString()+'｜'+r.date,W/2,820);
+  g.font='900 62px '+F;
+  for(let i=0;i<5;i++){g.fillStyle=i<r.maxStars?'#ffc23d':'rgba(255,255,255,.18)';g.fillText('★',W/2+(i-2)*86,892)}
+  const rows=[['最高 Combo',r.bestCombo+'（×'+comboMult(r.bestCombo)+'）'],['擦車',r.near+' 次'],
+    ['甩尾分',r.driftPts+' 分'],['完成跑腿',r.jobs+' 趟'],
+    ['座駕',r.seatTier>=0?CAR_TIERS[r.seatTier].n:'尚未選座駕'],
+    ['地盤／車庫',r.owned+' / 9 區・圖鑑 '+r.dex+' / 6']];
+  g.fillStyle='rgba(238,242,250,.07)';g.strokeStyle='rgba(255,255,255,.14)';g.lineWidth=2;
+  g.beginPath();if(g.roundRect)g.roundRect(120,940,W-240,254,28);else g.rect(120,940,W-240,254);g.fill();g.stroke();
+  rows.forEach((row,i)=>{
+    const x=170+(i%2)*(W/2-60),y=988+Math.floor(i/2)*74;
+    g.textAlign='left';g.fillStyle='#9fb0cc';g.font='700 32px '+F;g.fillText(row[0],x,y);
+    g.fillStyle='#eef2fa';g.font='900 36px '+F;g.fillText(row[1],x,y+38);
+  });
+  g.textAlign='center';
+  g.fillStyle='#ffb3ec';g.font='900 44px '+F;g.fillText('⚔️ 你能打敗我的 $'+r.kept.toLocaleString()+' 嗎？',W/2,1248);
+  g.fillStyle='#39d0ff';g.font='700 36px '+F;g.fillText('neon-harbor-chase.vercel.app',W/2,1300);
+  return cv2;
+}
+async function shareResult(){
+  const r=lastResult;if(!r){toast('先玩一局，結算後就能分享戰績');return lastShareMode='fail'}
+  const url=challengeUrl(r.kept);
+  const text='我在《霓港追逐》90 秒通緝令帶走 $'+r.kept.toLocaleString()+'（'+RESULT_LABEL[r.kind]+'，最高 '+r.maxStars+' 星）！⚔️ 挑戰你打敗我：'+url;
+  let blob=null;
+  try{blob=await new Promise(res=>drawShareCard(r).toBlob(res,'image/png'))}catch(e){}
+  try{
+    if(blob&&navigator.share&&navigator.canShare){
+      const file=new File([blob],'neon-harbor-戰績.png',{type:'image/png'});
+      if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'霓港追逐戰績',text});return lastShareMode='share-file'}
+    }
+    if(navigator.share){await navigator.share({title:'霓港追逐戰績',text,url});return lastShareMode='share-text'}
+    throw new Error('no-share');
+  }catch(e){
+    if(e&&e.name==='AbortError')return lastShareMode='abort';
+  }
+  if(blob){
+    try{
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='neon-harbor-戰績.png';
+      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+      toast('戰績卡已下載，挑戰連結在圖片下方網址');return lastShareMode='download';
+    }catch(e){}
+  }
+  try{await navigator.clipboard.writeText(text);toast('戰績與挑戰連結已複製，貼給朋友吧');return lastShareMode='copy'}
+  catch(e){toast(text);return lastShareMode='fail'}
+}
+
 function resetRun(countPlay){
   DAILY=dailyFor();RUN=freshRun();RUN.started=true;curDistrict=-1;distToastAt=T+2.6;
   for(const k in UP)UP[k]=false;
@@ -2643,8 +2852,47 @@ $('terrBtn').addEventListener('click',()=>openTerritory('menu'));
 $('overTerrBtn').addEventListener('click',()=>openTerritory('over'));
 $('terrBackBtn').addEventListener('click',closeTerritory);
 syncTerrTitle();
+
+/* ---------- rank UI ---------- */
+let rankReturn='menu';
+function renderRank(){
+  const sm=rankSummary();
+  $('rankProg').textContent=sm.runs?('今日最佳 $'+sm.todayBest.toLocaleString()+'｜個人最佳 $'+sm.best.toLocaleString()):'尚無戰績，玩一局就上榜';
+  const cells=[['總局數',sm.runs+' 局'],['成功逃脫',sm.esc+' 次（'+sm.escRate+'%）'],['最高 Combo',sm.bestCombo],
+    ['地盤',sm.owned+' / 9'],['車庫圖鑑',sm.dex+' / 6'],['稱號',sm.title]];
+  const box=$('rankStats');box.textContent='';
+  for(const[k,v]of cells){const d=document.createElement('div');d.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(b);box.append(d)}
+  const list=$('rankList');list.textContent='';
+  if(!sm.top.length){
+    const d=document.createElement('div');d.className='rankEmpty';
+    d.textContent='還沒有戰績。接下通緝令跑一局，這裡就會出現你的個人排行榜！';list.append(d);return;
+  }
+  const medals=['🥇','🥈','🥉'];
+  sm.top.forEach((r,i)=>{
+    const row=document.createElement('div');row.className='rankRow'+(i===0?' top1':'');
+    const no=document.createElement('span');no.className='no';no.textContent=medals[i]||(i+1);
+    const amt=document.createElement('span');amt.className='amt';amt.textContent='$'+r.a.toLocaleString();
+    const meta=document.createElement('span');meta.className='meta';
+    meta.textContent=({escape:'甩掉',busted:'被捕',time:'超時',wasted:'倒下'})[r.k]+'・'+r.s+'★・Combo '+r.c+(r.mp?'・多人':'');
+    const dt=document.createElement('span');dt.className='dt';dt.textContent=r.d.slice(5);
+    row.append(no,amt,meta,dt);list.append(row);
+  });
+}
+function openRank(from){
+  rankReturn=from||'menu';
+  hide('menu');hide('overOv');renderRank();show('rankOv');
+}
+function closeRank(){
+  hide('rankOv');
+  if(rankReturn==='over')show('overOv');else{show('menu');syncMenuTut();syncTerrTitle();syncChalBanner()}
+  cv.focus();
+}
+$('rankBtn').addEventListener('click',()=>openRank('menu'));
+$('rankBackBtn').addEventListener('click',closeRank);
+$('shareBtn').addEventListener('click',()=>{shareResult()});
+syncChalBanner();
 $('overMenuBtn').addEventListener('click',()=>{
-  hide('overOv');mode='menu';document.body.classList.remove('playing','mp');show('menu');syncMenuTut();syncTerrTitle();cv.focus();
+  hide('overOv');mode='menu';document.body.classList.remove('playing','mp');show('menu');syncMenuTut();syncTerrTitle();syncChalBanner();cv.focus();
 });
 
 /* ---------- flow ---------- */
@@ -2656,7 +2904,12 @@ function gameOver(kind){
   const bonus=kind==='escape'?Math.round(200*DAILY.mult):0;
   const kept=kind==='escape'?P.cash+bonus:kind==='busted'?Math.floor(P.cash*.5):kind==='wasted'?Math.floor(P.cash*.6):P.cash;
   let best=0;try{best=+localStorage.getItem('nh_best')||0}catch(e){}
-  const rec=!MP.active&&kept>best&&kept>0;if(rec){best=kept;try{localStorage.setItem('nh_best',String(best))}catch(e){}}
+  const recSingle=!MP.active&&kept>best&&kept>0;if(recSingle){best=kept;try{localStorage.setItem('nh_best',String(best))}catch(e){}}
+  const recorded=recordRun(kind,kept),rec=recorded.isRecord;
+  best=Math.max(best,statsBest());
+  lastResult={kind,kept,earned:RUN.earned,target:DAILY.target,maxStars,bestCombo:RUN.bestCombo,
+    near:RUN.near,driftPts:RUN.driftPts,jobs,seatTier:GAR.seat,bestTier:RUN.bestTier,
+    owned:terrOwnedCount(),dex:GAR.counts.filter(c=>c>0).length,date:dateKey()};
   const dr=dailyRecord();if(!MP.active){dr.best=Math.max(dr.best||0,kept);if(kind==='escape')dr.done=true;saveDaily(dr);updateDailyCard()}
   const short=Math.max(0,DAILY.target-P.cash),need=UP.plate?5:8;
   let hint='';
@@ -2664,7 +2917,7 @@ function gameOver(kind){
   else if(kind==='time')hint=short>0?`只差 $${short.toLocaleString()} 就達標！`:`已達標，只差甩掉 ${stars} 星通緝！`;
   else if(kind==='wasted')hint=short>0?`只差 $${short.toLocaleString()} 就達標！`:'已經達標了，下次小心車流！';
   $('ovT').textContent=kind==='escape'?'成功甩掉！':kind==='busted'?'被逮捕了':kind==='time'?'時間到':'你倒下了';
-  $('ovP').textContent=(kind==='escape'?`通緝令完成，額外賞金 +$${bonus.toLocaleString()}！`:kind==='busted'?'警察把你攔下帶走了，只保留一半現金。':kind==='time'?'90 秒到了，這張通緝令先結算。':'被車撞得太重，只保留六成現金。')+(hint?' '+hint:'')+(rec?' 刷新最佳紀錄！':'')+(dr.done?' 今日通緝令已完成 ✓':'');
+  $('ovP').textContent=(kind==='escape'?`通緝令完成，額外賞金 +$${bonus.toLocaleString()}！`:kind==='busted'?'警察把你攔下帶走了，只保留一半現金。':kind==='time'?'90 秒到了，這張通緝令先結算。':'被車撞得太重，只保留六成現金。')+(hint?' '+hint:'')+(rec?' 🏆 新紀錄！':'')+(dr.done?' 今日通緝令已完成 ✓':'');
   const st=[['本局帶走','$'+kept.toLocaleString()],['本局賺到','$'+RUN.earned.toLocaleString()],['目標','$'+DAILY.target.toLocaleString()],['最佳紀錄','$'+best.toLocaleString()],['最高 Combo',RUN.bestCombo+'（×'+comboMult(RUN.bestCombo)+'）'],['擦車',RUN.near+' 次'],['甩尾分',RUN.driftPts+' 分'],['最高通緝',maxStars+' 星'],['完成跑腿',jobs+' 趟'],['用時',fmtT(runT)]];
   const box=$('ovStats');box.textContent='';
   for(const[k,v]of st){const d=document.createElement('div');d.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(b);box.append(d)}
@@ -2681,6 +2934,10 @@ function gameOver(kind){
     ot.textContent='🗺️ 地盤推進：'+terr.gains.slice(0,3).map(g=>DISTRICTS[g.i].n+' +'+g.amt+'（'+g.prog+'%）').join('、')+'｜已佔 '+terr.owned+'/9';
   }else ot.textContent='🗺️ 在街區裡賺錢、跑腿、甩警察累積影響力，佔領九大街區！';
   syncTerrTitle();
+  if(lastResult){lastResult.owned=terr.owned;lastResult.dex=GAR.counts.filter(c=>c>0).length}
+  $('ovRank').textContent=rec?'🏆 新紀錄！$'+kept.toLocaleString()+' 登上個人排行榜第一名':'';
+  $('ovChal').textContent=judgeChallenge(kept)||'';
+  if(rec||(CHAL&&CHAL.win===true))setTimeout(()=>sfx('merge'),1050);
   $('againBtn').style.display=MP.active?'none':'block';
   $('overNav').style.display=MP.active?'none':'flex';
   $('mpOverBtns').style.display=MP.active?'flex':'none';
@@ -2824,7 +3081,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__game={GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
+window.__game={STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
 }
 </script>
 </body>
