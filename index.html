@@ -25,7 +25,9 @@ body.playing #hud{display:block}
 #stars b.on{color:var(--amber);text-shadow:0 0 10px rgba(255,194,61,.65)}
 #stars.flash b.on{animation:fl .5s steps(2) infinite}
 @keyframes fl{50%{opacity:.25}}
-#cash{font-size:22px;font-weight:800;color:#9cf28c;margin-top:5px;line-height:1.2}
+#cash{font-size:22px;font-weight:800;color:#9cf28c;margin-top:5px;line-height:1.2;transform-origin:right center}
+#cash.bump{animation:cashBump .32s ease-out}
+@keyframes cashBump{35%{transform:scale(1.28);color:#d6ffb8}}
 #spd{font-size:14px;color:#b8c2d6}
 #hp{margin-top:6px;display:flex;align-items:center;gap:8px;justify-content:flex-end;font-size:13px;color:#b8c2d6}
 #hp i{display:block;width:84px;height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}
@@ -75,6 +77,10 @@ body.tilt #bCal{display:block}
 #bBrake{left:calc(env(safe-area-inset-left) + 18px);background:#ff7a7a}
 #bGas.on,#bBrake.on{filter:brightness(.8);transform:scale(.96)}
 body.tilt.incar #bGas,body.tilt.incar #bBrake{display:block}
+body.onefinger.incar #bBrake{display:block}
+body.onefinger.incar #joyTip{display:none}
+#oneBtn.on{background:var(--amber);color:#141821}
+#menuRow2 .go{font-size:15px;line-height:1.3;padding:6px 2px}
 body.tilt.incar #joyTip{display:none}
 body.tilt.incar #bUse{width:64px;height:64px;bottom:calc(env(safe-area-inset-bottom) + 134px);font-size:15px}
 body.tilt.incar #bAlt{right:calc(env(safe-area-inset-right) + 124px);bottom:calc(env(safe-area-inset-bottom) + 28px)}
@@ -455,7 +461,7 @@ h1{font-size:34px}
     <p id="tutHint"></p>
     <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button></div>
     <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button><button class="go alt" id="garageBtn">🚗 車庫</button><button class="go alt" id="terrBtn">🗺️ 地盤</button></div>
-    <div class="row"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button><button class="go alt" id="rankBtn">🏆 戰績</button></div>
+    <div class="row" id="menuRow2"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button><button class="go alt" id="rankBtn">🏆 戰績</button><button class="go alt" id="oneBtn">☝️ 一指操作：關</button></div>
     <p id="audioState" role="status">點「啟用聲音」測試；iPhone 若仍無聲，請關閉側邊靜音開關並調高音量。</p>
     <div class="keys">
       <div><h2>電腦</h2>
@@ -466,7 +472,8 @@ h1{font-size:34px}
       <div><h2>手機</h2>
         <p>左半邊按住拖曳：搖桿（開車時往哪推就往哪開）</p>
         <p>右下「上車／下車」，旁邊「跑」或「手煞車」</p>
-        <p>左上「啟用體感方向盤」：手機橫拿，左右轉動像方向盤，用「油門」「煞車」鍵加速減速，「校正」把目前角度設成正中。</p></div>
+        <p>左上「啟用體感方向盤」：手機橫拿，左右轉動像方向盤，用「油門」「煞車」鍵加速減速，「校正」把目前角度設成正中。</p>
+        <p>「一指操作」開啟後開車自動油門，左右滑動轉向，左下煞車／倒車；體感開啟時以體感為準。</p></div>
       <div><h2>通緝規則</h2>
         <p>搶有司機的車、撞到行人、撞警車：通緝 +1 星。</p>
         <p>撞民車：熱度 +40，星星下方紅條滿 100 就升 1 星。</p>
@@ -534,7 +541,7 @@ h1{font-size:34px}
       <div><h2>手機</h2>
         <p>左半邊按住拖曳：搖桿</p>
         <p>右下「上車／下車」，旁邊「跑」或「手煞車」</p>
-        <p>「啟用體感方向盤」後用「油門」「煞車」鍵</p></div>
+        <p>「啟用體感方向盤」後用「油門」「煞車」鍵；「一指操作」開車自動油門、左右滑動轉向</p></div>
       <div><h2>通緝規則</h2>
         <p>搶有司機的車、撞到行人、撞警車：通緝 +1 星。</p>
         <p>撞民車：熱度 +40，星星下方紅條滿 100 就升 1 星。</p>
@@ -960,10 +967,11 @@ function pop(m,col){
   const d=document.createElement('div');d.className='pop';d.textContent=m;if(col)d.style.color=col;
   box.append(d);setTimeout(()=>d.remove(),1150);
 }
-function addCash(base,useCombo){
+function addCash(base,useCombo,fx,fy){
   const seatMul=(P.car&&P.car.seat)?seatBonus(P.car.tier).cash:1;
   const amt=Math.max(5,Math.round(base*(useCombo?comboMult():1)*DAILY.mult*seatMul*terrCashMul()/5)*5);
   P.cash+=amt;RUN.earned+=amt;gainInf(amt/30);
+  spawnCashFly(fx,fy,amt);
   if(!TUT.active){const marks=[.35,.7];
   if(RUN.upIdx<marks.length&&P.cash>=DAILY.target*marks[RUN.upIdx])RUN.pendingUp=true;
   if(P.cash>=DAILY.target&&stars===0)RUN.pendingWin=true}
@@ -971,6 +979,7 @@ function addCash(base,useCombo){
 }
 const HL=21,HW=10;
 const sparks=[];
+const flyCash=[];let lastDing=-9;
 const cam={x:0,y:0,z:1,shake:0};
 const P={x:0,y:0,a:0,vx:0,vy:0,car:null,hp:100,down:0,cash:0};
 const cars=[],peds=[],picks=[],smoke=[];
@@ -1126,6 +1135,8 @@ function playSfx(k,v){
     else if(k==='lose'){tone(392,.25,'triangle',.26,330);tone(330,.35,'triangle',.26,262,.22)}
     else if(k==='click'){tone(660,.05,'square',.14)}
     else if(k==='door'){noise(.12,.3,700);tone(180,.1,'sine',.24,90)}
+    else if(k==='ding'){const b=1180+Math.min(12,v)*55;tone(b,.07,'sine',.12);tone(b*1.5,.1,'sine',.09,0,.05)}
+    else if(k==='slowmo'){noise(.55,.34,2600,'bandpass',220);tone(420,.55,'sine',.2,90)}
   }catch(e){}
 }
 function sfx(k,v){
@@ -1318,6 +1329,29 @@ function policeAI(c,dt){
   if(Math.abs(d)>1&&vf>120)c.hb=true;
 }
 
+/* ---------- one-finger driving + near-miss slow motion (feel) ----------
+   One-finger: auto-throttle, relative horizontal swipe steers, release
+   recentres. Tilt steering takes priority when enabled. Slow motion:
+   a high-speed near miss scales the whole simulation (countdown and
+   police included) to 0.35x for ~0.6 real seconds, 4s cooldown.
+   Disabled in multiplayer so the shared clock stays in sync. */
+const ONE={on:false,steer:0,active:false,id:-1,lx:0,hinted:false};
+try{ONE.on=localStorage.getItem('nh_onefinger')==='1'}catch(e){}
+function syncOneBtn(){
+  const b=$('oneBtn');if(b){b.textContent='☝️ 一指操作：'+(ONE.on?'開':'關');b.classList.toggle('on',ONE.on)}
+  document.body.classList.toggle('onefinger',ONE.on);
+}
+function setOneFinger(v){
+  ONE.on=!!v;ONE.steer=0;ONE.active=false;
+  try{localStorage.setItem('nh_onefinger',ONE.on?'1':'0')}catch(e){}
+  syncOneBtn();
+  toast(ONE.on?'一指操作開：開車自動油門，左右滑動轉向':'一指操作關：回到經典搖桿駕駛');
+}
+const SLOW={t:0,cd:0,scale:1};
+function triggerSlowmo(){
+  if(MP.active||mode!=='play'||SLOW.cd>0)return false;
+  SLOW.t=.6;SLOW.cd=4;sfx('slowmo');return true;
+}
 /* ---------- tilt steering ---------- */
 const tilt={on:false,got:0,raw:0,center:null,steer:0,gas:false,brake:false};
 function screenAngle(){const a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);return((a%360)+360)%360}
@@ -1345,14 +1379,19 @@ async function toggleTilt(){
 const keys={};let usePressed=false;
 const touch={hb:false,run:false};
 const joy={active:false,id:-1,bx:0,by:0,dx:0,dy:0,m:0};
-function readInput(){
+function readInput(dt){
   const k=c=>keys[c]?1:0;
   const x=(k('KeyD')||k('ArrowRight'))-(k('KeyA')||k('ArrowLeft')),y=(k('KeyS')||k('ArrowDown'))-(k('KeyW')||k('ArrowUp'));
   const o={mx:0,my:0,th:0,st:0,hb:!!keys.Space||touch.hb,run:!!(keys.ShiftLeft||keys.ShiftRight)||touch.run,use:usePressed};
   usePressed=false;
+  if(!ONE.active&&ONE.steer)ONE.steer*=Math.exp(-(dt||.016)*7); // release: wheel recentres
   if(P.car){
     o.th=-y;o.st=x;
     if(tilt.on&&tilt.got>0){if(!x)o.st=tilt.steer;if(!y)o.th=tilt.gas?1:tilt.brake?-1:0}
+    else if(ONE.on&&!(tilt.on)){
+      if(!x)o.st=ONE.steer;
+      if(!y)o.th=tilt.brake?-1:1; // auto-throttle; brake button stops/reverses
+    }
     else if(joy.active&&joy.m>.2){
       const c=P.car,des=Math.atan2(joy.dy,joy.dx),d=angDiff(c.a,des);
       if(Math.abs(d)<2.1){o.th=joy.m;o.st=clamp(d*2.2,-1,1)}
@@ -1378,10 +1417,11 @@ function useAction(){
   if(c.hp<=0){toast('這台車壞了，開不動');return}
   if(c.ai==='traffic'){ejectDriver(c);crime('jack',c.x,c.y)}
   c.ai=null;c.st=null;c.hb=false;c.idle=false;c.siren=false;P.car=c;sfx('door');
+  if(ONE.on&&!tilt.on&&!ONE.hinted){ONE.hinted=true;toast('自動油門！左右滑動轉向，左下煞車')}
   if(!TUT.active&&!c.seat&&RUN)RUN.bestTier=Math.max(RUN.bestTier,c.tier);
 }
 function playerUpdate(dt){
-  const inp=readInput();
+  const inp=readInput(dt);
   if(P.car){const c=P.car;c.throttle=inp.th;c.steer=inp.st;c.hb=inp.hb;P.x=c.x;P.y=c.y;P.vx=c.vx;P.vy=c.vy}
   else{
     if(P.down>0){P.down-=dt;const f=Math.exp(-4*dt);P.vx*=f;P.vy*=f}
@@ -1441,12 +1481,12 @@ function pickupsUpdate(dt){
     if(UP.magnet&&pd<200&&pd>r){const pull=340*(1-pd/220);p.x+=(F.x-p.x)/pd*pull*(dt||.016);p.y+=(F.y-p.y)/pd*pull*(dt||.016)}
     if(Math.abs(p.x-F.x)>r||Math.abs(p.y-F.y)>r||Math.hypot(p.x-F.x,p.y-F.y)>r)continue;
     if(p.drop){ // cash knocked out of a rival: face value, no combo/multiplier
-      P.cash+=p.v;RUN.earned+=p.v;pop('搶到 +$'+p.v,'#ffb0ff');sfx('cash',4);
+      P.cash+=p.v;RUN.earned+=p.v;spawnCashFly(p.x,p.y,p.v);pop('搶到 +$'+p.v,'#ffb0ff');sfx('cash',4);
       if(!TUT.active&&P.cash>=DAILY.target&&stars===0)RUN.pendingWin=true;
       picks.splice(i,1);continue;
     }
     RUN.combo=RUN.comboT>0?RUN.combo+1:1;RUN.comboT=4;RUN.bestCombo=Math.max(RUN.bestCombo,RUN.combo);
-    const got=addCash(p.v,true);
+    const got=addCash(p.v,true,p.x,p.y);
     pop('+$'+got+(comboMult()>1?'　Combo ×'+comboMult():''));
     sfx('cash',RUN.combo);
     if(p.tut){picks.splice(i,1);continue}
@@ -1529,7 +1569,7 @@ function missionUpdate(dt){
   else if(M.step===2){if(P.car){sfx('done');toast('上車了！');if(startCar&&P.car!==startCar)M.sub='';setStep(3)}}
   else if(M.step===3||M.step===10){
     if(Math.hypot(F.x-M.tx,F.y-M.ty)<70){
-      const got=addCash(M.reward,false);pop('任務 +$'+got);sfx('done');
+      const got=addCash(M.reward,false,M.tx,M.ty);pop('任務 +$'+got);sfx('done');
       if(M.step===3){tutDone=true;try{localStorage.setItem('nh_tut','1')}catch(e){}toast(`教學完成！+$${got}，接下來接跑腿任務`)}
       else{jobs++;gainInf(6,M.tx,M.ty);toast(`任務完成！+$${got}`)}
       nextJob();
@@ -1555,12 +1595,12 @@ function tutText(){
     '左上小地圖：白箭頭是你，黃點現金，紅藍閃爍是警車，黃菱形是目標。',
     '右上是通緝星等與熱度條：熱度滿 100 升 1 星。下面是現金、速度、體力／車況。',
     '上方中央是倒數與目標金額，綠條是賺錢進度。教學不計時，正式局 90 秒。',
-    touch?'操作：左半邊拖曳是搖桿，右下大鈕上車／下車，旁邊跑／手煞車。':'操作：WASD 移動開車，E 上下車，空白鍵甩尾，Shift 奔跑。'
+    touch?(ONE.on?'操作：步行左半邊搖桿；開車自動油門、左右滑動轉向，右下上車／手煞車，左下煞車。':'操作：左半邊拖曳是搖桿，右下大鈕上車／下車，旁邊跑／手煞車。'):'操作：WASD 移動開車，E 上下車，空白鍵甩尾，Shift 奔跑。'
   ][TUT.sub];
   if(TUT.step===2)return touch?'換你：左半邊拖曳搖桿，走到黃色光圈裡。推到底會奔跑。':'換你：WASD 走到黃色光圈裡，Shift 奔跑。';
   if(TUT.step===3)return'走上黃色現金自動撿起。4 秒內連撿 Combo 升倍率（最高 ×5）。先撿箭頭那枚。';
   if(TUT.step===4)return touch?'走到紅色跑車旁，點右下「上車」。教學裡放心坐，不升星。':'走到紅色跑車旁，按 E 上車。教學裡放心坐，不升星。';
-  if(TUT.step===5)return(touch?'往哪推就往哪開，跟箭頭開到光圈。按住「手煞車」轉彎可甩尾拿獎金（不強制）。':'W／S 油門煞車、A／D 轉向，跟箭頭開到光圈。空白鍵轉彎可甩尾（不強制）。')+(TUT.drifted?' ✓ 已成功甩尾！':'');
+  if(TUT.step===5)return(touch?(ONE.on?'自動油門！左右滑動轉向，跟箭頭開到光圈。左下「煞車」停車，按住「手煞車」轉彎可甩尾（不強制）。':'往哪推就往哪開，跟箭頭開到光圈。按住「手煞車」轉彎可甩尾拿獎金（不強制）。'):'W／S 油門煞車、A／D 轉向，跟箭頭開到光圈。空白鍵轉彎可甩尾（不強制）。')+(TUT.drifted?' ✓ 已成功甩尾！':'');
   if(TUT.step===6)return'示範：你有 1 星通緝。開離警車、躲出視線，星星閃爍後下降。警察抓不到你。';
   if(TUT.step===7)return'正式局賺到目標 35%／70% 跳三選一升級。這次只在教學有效。';
   if(TUT.step===8)return'正式目標：90 秒賺到目標金額，再甩掉所有星等。準備好就開始！';
@@ -1721,15 +1761,16 @@ function stuntUpdate(dt){
       if(o===c||!o.ai||T-(o.nearT||-9)<2.5)continue;
       const dx=o.x-c.x,dy=o.y-c.y,lx=dx*ca+dy*sa,ly=-dx*sa+dy*ca;
       if(Math.abs(lx)<34&&Math.abs(ly)>23&&Math.abs(ly)<50){
-        o.nearT=T;RUN.near++;const got=addCash(25,false);
-        pop('擦車 +$'+got,'#7dd7ff');sfx('near');
+        o.nearT=T;RUN.near++;const got=addCash(25,false,c.x,c.y);
+        const slowed=triggerSlowmo();
+        pop('擦車 +$'+got+(slowed?'　慢動作！':''),'#7dd7ff');sfx('near');
       }
     }
   }
   if(c.hb&&sp>110&&Math.abs(c.vl)>70){
     RUN.driftT+=dt;RUN.driftSfxT-=dt;
     if(RUN.driftSfxT<=0){RUN.driftSfxT=.35;sfx('drift')}
-    if(RUN.driftT>=1){RUN.driftT-=1;RUN.driftPts+=20;const got=addCash(20,false);pop('甩尾 +$'+got,'#ffb0ff')}
+    if(RUN.driftT>=1){RUN.driftT-=1;RUN.driftPts+=20;const got=addCash(20,false,c.x,c.y);pop('甩尾 +$'+got,'#ffb0ff')}
   }else RUN.driftT=Math.max(0,RUN.driftT-dt*2);
 }
 function runUpdate(dt){
@@ -1768,6 +1809,48 @@ function managers(dt){
   for(let k=0;k<3&&side+k<48;k++)spawnPed(false);
 }
 
+/* ---------- cash fly-in (visual only) ----------
+   Bills fly from the pickup point to the cash HUD along a bezier;
+   arrival bumps the cash number and dings at Combo pitch. Particle
+   count is capped so big rewards never stall the frame. */
+function spawnCashFly(wx,wy,amt){
+  if(mode!=='play')return;
+  const F=focus();if(wx==null){wx=F.x;wy=F.y}
+  const sx=VW/2+(wx-cam.x)*cam.z,sy=VH/2+(wy-cam.y)*cam.z;
+  const n=Math.min(14,Math.max(3,Math.round(amt/60)));
+  for(let i=0;i<n&&flyCash.length<60;i++){
+    flyCash.push({sx:sx+rand(-14,14),sy:sy+rand(-10,10),
+      cx:(sx+VW*.82)/2+rand(-40,40),cy:Math.min(sy,VH*.3)-rand(30,90),
+      t:-i*.035,dur:rand(.55,.8),rot:rand(-.6,.6),vr:rand(-4,4)});
+  }
+}
+function flyUpdate(dt){
+  if(!flyCash.length)return;
+  const r=H.cash.getBoundingClientRect(),tx=r.left+r.width/2,ty=r.top+r.height/2;
+  for(let i=flyCash.length-1;i>=0;i--){
+    const f=flyCash[i];f.t+=dt/f.dur;f.rot+=f.vr*dt;
+    if(f.t>=1){
+      flyCash.splice(i,1);
+      H.cash.classList.remove('bump');void H.cash.offsetWidth;H.cash.classList.add('bump');
+      if(T-lastDing>.09){lastDing=T;sfx('ding',RUN.combo)}
+      continue;
+    }
+    if(f.t<0)continue;
+    const u=f.t,v=1-u;
+    f.x=v*v*f.sx+2*v*u*f.cx+u*u*tx;
+    f.y=v*v*f.sy+2*v*u*f.cy+u*u*ty;
+  }
+}
+function drawCashFly(){
+  for(const f of flyCash){
+    if(f.t<0||f.x==null)continue;
+    ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);
+    ctx.fillStyle='rgba(46,160,80,.95)';rr(-11,-7,22,14,3);ctx.fill();
+    ctx.strokeStyle='#b8ffc9';ctx.lineWidth=1.4;rr(-11,-7,22,14,3);ctx.stroke();
+    ctx.fillStyle='#eaffea';ctx.font='bold 10px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('$',0,.5);
+    ctx.restore();
+  }
+}
 /* ---------- particles & camera ---------- */
 function particles(dt){
   const F=focus();
@@ -2111,6 +2194,14 @@ function render(){
   if(stars>0&&seen&&mode==='play'){ctx.fillStyle=(T*3)%1<.5?'rgba(255,40,60,.06)':'rgba(60,90,255,.06)';ctx.fillRect(0,0,VW,VH)}
   if(mode==='play')drawArrow();
   if(mode!=='menu')drawMinimap();
+  drawCashFly();
+  if(SLOW.t>0){ // near-miss slow motion: neon edge glow
+    const a=Math.sin(Math.min(1,SLOW.t/.6)*Math.PI)*.5;
+    const vg=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.32,VW/2,VH/2,Math.hypot(VW,VH)*.62);
+    vg.addColorStop(0,'rgba(57,208,255,0)');vg.addColorStop(.78,'rgba(57,208,255,'+(a*.35)+')');vg.addColorStop(1,'rgba(255,79,216,'+(a*.55)+')');
+    ctx.fillStyle=vg;ctx.fillRect(0,0,VW,VH);
+    ctx.strokeStyle='rgba(125,215,255,'+a+')';ctx.lineWidth=3;ctx.strokeRect(4,4,VW-8,VH-8);
+  }
 }
 
 /* ---------- HUD ---------- */
@@ -2948,7 +3039,7 @@ function respawn(){
   TUT.active=false;TUT.target=null;document.body.classList.remove('tutorial','tut-keys');$('tutHi').style.display='none';
   if(P.car){P.car.hb=true;P.car=null}
   for(let k=cars.length-1;k>=0;k--){const c=cars[k];if(c.ai||(!c.perm)||c.seat)cars.splice(k,1)}
-  peds.length=0;sparks.length=0;
+  peds.length=0;sparks.length=0;flyCash.length=0;SLOW.t=0;
   for(let k=picks.length-1;k>=0;k--)if(picks[k].tut)picks.splice(k,1);
   stars=0;heat=0;unseen=0;bust=0;seen=false;
   P.cash=0;jobs=0;maxStars=0;crimes=0;runT=0;lastHitT=-9;hurtT=0;
@@ -2996,6 +3087,7 @@ $('fsGuideClose').addEventListener('click',()=>{hide('fsGuide');cv.focus()});
 document.addEventListener('fullscreenchange',syncFsBtn);
 document.addEventListener('webkitfullscreenchange',syncFsBtn);
 syncFsBtn();
+$('oneBtn').addEventListener('click',()=>setOneFinger(!ONE.on));syncOneBtn();
 $('startBtn').addEventListener('click',startFormal);
 $('tutBtn').addEventListener('click',startTutorial);
 $('tutNext').addEventListener('click',tutNext);
@@ -3027,18 +3119,31 @@ if((window.matchMedia&&matchMedia('(pointer: coarse)').matches)||'ontouchstart' 
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse')return;setTouch();
-  if(mode!=='play'||joy.active||e.clientX>VW*.6||(tilt.on&&P.car))return;
+  if(mode!=='play')return;
+  if(ONE.on&&P.car&&!tilt.on){ // one-finger swipe steering (anywhere on canvas)
+    if(ONE.active)return;
+    ONE.active=true;ONE.id=e.pointerId;ONE.lx=e.clientX;$('joyTip').style.opacity=0;
+    try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    return;
+  }
+  if(joy.active||e.clientX>VW*.6||(tilt.on&&P.car))return;
   joy.active=true;joy.id=e.pointerId;joy.bx=e.clientX;joy.by=e.clientY;joy.dx=joy.dy=joy.m=0;
   const el=$('joy');el.style.left=joy.bx+'px';el.style.top=joy.by+'px';el.style.display='block';$('knob').style.transform='';$('joyTip').style.opacity=0;
   try{cv.setPointerCapture(e.pointerId)}catch(_){}
 });
 cv.addEventListener('pointermove',e=>{
+  if(ONE.active&&e.pointerId===ONE.id){
+    ONE.steer=clamp(ONE.steer+(e.clientX-ONE.lx)/85,-1,1); // relative slide amount
+    ONE.lx=e.clientX;return;
+  }
   if(!joy.active||e.pointerId!==joy.id)return;
   const dx=e.clientX-joy.bx,dy=e.clientY-joy.by,l=Math.hypot(dx,dy),R0=55;
   joy.m=Math.min(1,l/R0);if(l>0){joy.dx=dx/l;joy.dy=dy/l}
   const k=Math.min(l,R0);$('knob').style.transform=`translate(${joy.dx*k}px,${joy.dy*k}px)`;
 });
-const jend=e=>{if(e.pointerId!==joy.id)return;joy.active=false;joy.id=-1;joy.m=0;$('joy').style.display='none'};
+const jend=e=>{
+  if(ONE.active&&e.pointerId===ONE.id){ONE.active=false;ONE.id=-1;return} // steer recentres in readInput
+  if(e.pointerId!==joy.id)return;joy.active=false;joy.id=-1;joy.m=0;$('joy').style.display='none'};
 cv.addEventListener('pointerup',jend);cv.addEventListener('pointercancel',jend);
 H.use.addEventListener('pointerdown',e=>{e.preventDefault();usePressed=true});
 H.alt.addEventListener('pointerdown',e=>{e.preventDefault();if(P.car)touch.hb=true;else touch.run=true});
@@ -3073,15 +3178,20 @@ cam.x=P.x;cam.y=P.y;cam.z=clamp(Math.min(VW,VH)/600,.6,1.4)*1.2;
 fillWorld();
 let last=performance.now();
 function frame(now){
-  const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
+  const raw=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
+  if(SLOW.cd>0)SLOW.cd-=raw;
+  SLOW.scale=SLOW.t>0?.35:1;
+  if(SLOW.t>0)SLOW.t-=raw;
+  const dt=raw*SLOW.scale;
   if(mode==='play'||mode==='menu'||mode==='over'){update(dt)}
   if(mode==='pause'||mode==='upgrade')audioUpdate(0);
+  if(mode==='play'||mode==='upgrade'||mode==='over')flyUpdate(raw);
   cameraUpdate(mode==='pause'?0:dt);
   render();hud();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__game={STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
+window.__game={STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},ONE,setOneFinger,syncOneBtn,SLOW,triggerSlowmo,flyCash,spawnCashFly,toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
 }
 </script>
 </body>
