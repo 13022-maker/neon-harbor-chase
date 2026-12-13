@@ -80,6 +80,19 @@ body.tilt.incar #bGas,body.tilt.incar #bBrake{display:block}
 body.onefinger.incar #bBrake{display:block}
 body.onefinger.incar #joyTip{display:none}
 #oneBtn.on{background:var(--amber);color:#141821}
+#arBtn.on{background:#39d0ff;color:#0a2238}
+#startRow #startBtn{flex:1.7}
+#startRow #arBtn{flex:1;font-size:16px;line-height:1.25;padding:4px 2px}
+#arNote{font-size:13px;color:#9fd8ef;margin:8px 2px 0;line-height:1.45}
+#arVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#000}
+body.ar #arVideo{display:block}
+#arFx{position:fixed;inset:0;pointer-events:none;display:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(57,208,255,.045) 3px 4px);box-shadow:inset 0 0 90px rgba(57,208,255,.28),inset 0 0 0 2px rgba(57,208,255,.35)}
+body.ar #arFx{display:block}
+body.ar .ov{background:rgba(5,10,24,.16)}
+body.ar .card{background:rgba(11,19,38,.84);border-color:rgba(57,208,255,.55);box-shadow:0 0 24px rgba(57,208,255,.35),0 20px 60px rgba(0,0,0,.5)}
+body.ar #panel,body.ar #runHud,body.ar #combo,body.ar #toast,body.ar #mpRank{border:1px solid rgba(57,208,255,.65);box-shadow:0 0 14px rgba(57,208,255,.4);background:rgba(6,24,40,.62)}
+.row.arOnly{display:none}
+body.ar .row.arOnly{display:flex}
 #menuRow2 .go{font-size:15px;line-height:1.3;padding:6px 2px}
 body.tilt.incar #joyTip{display:none}
 body.tilt.incar #bUse{width:64px;height:64px;bottom:calc(env(safe-area-inset-bottom) + 134px);font-size:15px}
@@ -409,7 +422,9 @@ h1{font-size:34px}
 </style>
 </head>
 <body>
+<video id="arVideo" playsinline muted autoplay aria-hidden="true"></video>
 <canvas id="game" tabindex="0" aria-label="遊戲畫面"></canvas>
+<div id="arFx" aria-hidden="true"></div>
 <div id="safe"></div>
 <div id="hurt"></div>
 <div id="hud">
@@ -459,9 +474,10 @@ h1{font-size:34px}
     <div id="chalBanner" class="hide"></div>
     <button class="go" id="tutBtn">🎓 新手教學課程</button>
     <p id="tutHint"></p>
-    <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button></div>
+    <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button><button class="go alt" id="arBtn">📷 AR 實景：關</button></div>
     <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button><button class="go alt" id="garageBtn">🚗 車庫</button><button class="go alt" id="terrBtn">🗺️ 地盤</button></div>
     <div class="row" id="menuRow2"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button><button class="go alt" id="rankBtn">🏆 戰績</button><button class="go alt" id="oneBtn">☝️ 一指操作：關</button></div>
+    <p id="arNote">📷 AR 實景：用後鏡頭當背景，城市半透明疊在真實世界。影像只在本機顯示、不上傳；每次開啟遊戲預設關閉，要用再自己打開。</p>
     <p id="audioState" role="status">點「啟用聲音」測試；iPhone 若仍無聲，請關閉側邊靜音開關並調高音量。</p>
     <div class="keys">
       <div><h2>電腦</h2>
@@ -532,6 +548,7 @@ h1{font-size:34px}
     <h1 style="font-size:34px">暫停中</h1>
     <div class="row"><button class="go" id="resumeBtn">繼續</button><button class="go alt" id="restartBtn">重新開始</button></div>
     <div class="row"><button class="go alt" id="soundBtn">音效：開</button></div>
+    <div class="row arOnly"><button class="go alt" id="arPhotoBtnP">📸 AR 拍照（實景＋遊戲）</button></div>
     <div class="keys">
       <div><h2>電腦</h2>
         <p><kbd>W A S D</kbd> 或方向鍵：走路、開車</p>
@@ -563,6 +580,7 @@ h1{font-size:34px}
     <div id="ovRank"></div>
     <div id="ovChal"></div>
     <div class="row" id="overMain"><button class="go" id="againBtn">再玩一局</button><button class="go alt" id="shareBtn">📸 分享戰績＋挑戰</button></div>
+    <div class="row arOnly"><button class="go alt" id="arPhotoBtnO">📸 AR 拍照（實景＋戰績）</button></div>
     <div id="ovGarage"></div>
     <div id="ovTerr"></div>
     <div class="row" id="overNav">
@@ -1352,6 +1370,126 @@ function triggerSlowmo(){
   if(MP.active||mode!=='play'||SLOW.cd>0)return false;
   SLOW.t=.6;SLOW.cd=4;sfx('slowmo');return true;
 }
+/* ---------- AR camera overlay (not WebXR) ----------
+   Rear-camera video as background, game canvas semi-transparent on top.
+   Video stays on-device (never uploaded). AR defaults OFF every load so
+   the camera never starts by surprise. Gyro parallax is visual only;
+   while tilt steering is driving, parallax is damped to 25% so the two
+   motion inputs do not fight. Backgrounding the page stops the camera
+   tracks; returning re-acquires them while AR is still toggled on. */
+const AR={on:false,stream:null,suspended:false,px:0,py:0,tx:0,ty:0,base:null,orient:false,lastPhotoMode:'',lastPhotoSize:0};
+function syncArBtn(){const b=$('arBtn');if(b){b.textContent='📷 AR 實景：'+(AR.on?'開':'關');b.classList.toggle('on',AR.on)}document.body.classList.toggle('ar',AR.on)}
+function arStopTracks(){if(AR.stream){for(const t of AR.stream.getTracks())try{t.stop()}catch(e){}AR.stream=null}const v=$('arVideo');if(v)v.srcObject=null}
+function disableAR(msg){
+  AR.on=false;AR.suspended=false;AR.tx=AR.ty=AR.px=AR.py=0;AR.base=null;
+  arStopTracks();window.removeEventListener('deviceorientation',arOrient);AR.orient=false;
+  const hud=$('hud');if(hud)hud.style.transform='';
+  const v=$('arVideo');if(v)v.style.transform='';
+  syncArBtn();if(msg)toast(msg);
+}
+function arOrient(e){
+  if(!AR.on||e.gamma==null||e.beta==null)return;
+  if(!AR.base)AR.base={g:e.gamma,b:e.beta};
+  AR.tx=clamp((e.gamma-AR.base.g)/25,-1,1)*14;
+  AR.ty=clamp((e.beta-AR.base.b)/25,-1,1)*10;
+}
+function arApplyParallax(){
+  if(!AR.on)return;
+  AR.px+=(AR.tx-AR.px)*.08;AR.py+=(AR.ty-AR.py)*.08;
+  const f=(tilt.on&&P.car)?.25:1,px=AR.px*f,py=AR.py*f;
+  const v=$('arVideo');if(v)v.style.transform='scale(1.08) translate('+(-px)+'px,'+(-py)+'px)';
+  const hud=$('hud');if(hud)hud.style.transform='translate('+(px*.35)+'px,'+(py*.35)+'px)';
+}
+async function arAcquire(){
+  const md=navigator.mediaDevices;
+  if(!md||!md.getUserMedia)throw new Error('no-camera-api');
+  try{return await md.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})}
+  catch(e){
+    if(e&&(e.name==='OverconstrainedError'||e.name==='NotFoundError'))return await md.getUserMedia({video:true,audio:false});
+    throw e;
+  }
+}
+async function enableAR(){
+  if(AR.on)return true;
+  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    toast('這個環境不能開相機（需要 HTTPS 安全連線），維持正常模式');syncArBtn();return false;
+  }
+  let orientNote='';
+  try{
+    if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+      const st=await DeviceOrientationEvent.requestPermission();
+      if(st!=='granted')orientNote='（陀螺儀未授權，無視差）';
+    }
+  }catch(e){orientNote='（陀螺儀不可用，無視差）'}
+  let stream;
+  try{stream=await arAcquire()}
+  catch(e){
+    toast(e&&e.name==='NotAllowedError'?'沒有拿到相機權限，AR 已關閉，維持正常模式':'找不到可用相機，AR 已關閉，維持正常模式');
+    syncArBtn();return false;
+  }
+  AR.stream=stream;AR.on=true;AR.suspended=false;AR.base=null;
+  const v=$('arVideo');v.srcObject=stream;
+  try{await v.play()}catch(e){/* autoplay muted inline should play; first tap also resumes */}
+  window.addEventListener('deviceorientation',arOrient);AR.orient=true; // permission gates event delivery, listener is harmless without it
+  syncArBtn();
+  toast('📷 AR 實景開：影像只在本機顯示'+orientNote);
+  return true;
+}
+async function toggleAR(){if(AR.on){disableAR('📷 AR 實景關，相機已停止');return false}return enableAR()}
+async function arPhoto(){
+  if(!AR.on){toast('先在主選單開啟「📷 AR 實景」再拍照');return AR.lastPhotoMode='fail'}
+  const v=$('arVideo'),scale=Math.min(1,1600/Math.max(1,VW*DPR));
+  const W=Math.max(1,Math.round(VW*DPR*scale)),H=Math.max(1,Math.round(VH*DPR*scale));
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const g=c.getContext('2d');
+  g.fillStyle='#0a2238';g.fillRect(0,0,W,H);
+  if(v&&v.videoWidth>0){ // cover-crop the camera frame like object-fit:cover
+    const s=Math.max(W/v.videoWidth,H/v.videoHeight),dw=v.videoWidth*s,dh=v.videoHeight*s;
+    g.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);
+  }
+  g.drawImage(cv,0,0,W,H); // game canvas is already semi-transparent in AR
+  const F='"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif',u=W/390;
+  const lines=['霓港追逐 📷 AR'];
+  if(mode==='over'&&lastResult)lines.push(RESULT_LABEL[lastResult.kind]+'・帶走 $'+lastResult.kept.toLocaleString());
+  else lines.push('現金 $'+P.cash.toLocaleString()+'・通緝 '+'★'.repeat(stars)+'☆'.repeat(5-stars));
+  lines.push(new Date().toISOString().slice(0,10)+'｜neon-harbor-chase.vercel.app');
+  const bw=Math.min(W-24*u,330*u),bh=(lines.length*30+22)*u,bx=12*u,by=H-bh-12*u;
+  g.fillStyle='rgba(6,24,40,.78)';g.strokeStyle='rgba(57,208,255,.8)';g.lineWidth=2*u;
+  g.beginPath();if(g.roundRect)g.roundRect(bx,by,bw,bh,14*u);else g.rect(bx,by,bw,bh);g.fill();g.stroke();
+  g.textAlign='left';g.textBaseline='middle';
+  lines.forEach((t,i)=>{g.fillStyle=i===0?'#ffc23d':'#eef2fa';let fs=(i===0?24:19)*u;
+    g.font=(i===0?'900 ':'700 ')+Math.round(fs)+'px '+F;
+    while(g.measureText(t).width>bw-32*u&&fs>10*u){fs-=u;g.font=(i===0?'900 ':'700 ')+Math.round(fs)+'px '+F}
+    g.fillText(t,bx+16*u,by+(26+i*30)*u)});
+  let blob=null;try{blob=await new Promise(res=>c.toBlob(res,'image/png'))}catch(e){}
+  AR.lastPhotoSize=blob?blob.size:0;
+  if(!blob){toast('拍照失敗，請再試一次');return AR.lastPhotoMode='fail'}
+  const text='我在《霓港追逐》AR 實景模式'+(mode==='over'&&lastResult?'帶走 $'+lastResult.kept.toLocaleString():'狂飆中')+'！neon-harbor-chase.vercel.app';
+  try{
+    if(navigator.share&&navigator.canShare){
+      const file=new File([blob],'neon-harbor-AR.png',{type:'image/png'});
+      if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'霓港追逐 AR',text});return AR.lastPhotoMode='share-file'}
+    }
+    if(navigator.share){await navigator.share({title:'霓港追逐 AR',text});return AR.lastPhotoMode='share-text'}
+    throw new Error('no-share');
+  }catch(e){if(e&&e.name==='AbortError')return AR.lastPhotoMode='abort'}
+  try{
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='neon-harbor-AR.png';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    toast('📸 AR 照片已下載');return AR.lastPhotoMode='download';
+  }catch(e){toast('拍照失敗，請再試一次');return AR.lastPhotoMode='fail'}
+}
+document.addEventListener('visibilitychange',async()=>{
+  if(!AR.on)return;
+  if(document.hidden){AR.suspended=true;arStopTracks()} // camera light off in background
+  else if(AR.suspended){
+    AR.suspended=false;
+    try{AR.stream=await arAcquire();const v=$('arVideo');v.srcObject=AR.stream;await v.play()}
+    catch(e){disableAR('相機無法恢復，AR 已關閉，維持正常模式')}
+  }
+});
+window.addEventListener('pagehide',()=>{if(AR.on)arStopTracks()});
+
 /* ---------- tilt steering ---------- */
 const tilt={on:false,got:0,raw:0,center:null,steer:0,gas:false,brake:false};
 function screenAngle(){const a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);return((a%360)+360)%360}
@@ -2165,10 +2303,11 @@ function drawMinimap(){
   ctx.restore();
 }
 function render(){
-  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=C.water;ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.setTransform(1,0,0,1,0,0);if(AR.on)ctx.clearRect(0,0,cv.width,cv.height);else{ctx.fillStyle=C.water;ctx.fillRect(0,0,cv.width,cv.height)}
   const z=cam.z,sx=(Math.random()-.5)*cam.shake,sy=(Math.random()-.5)*cam.shake;
-  ctx.setTransform(DPR*z,0,0,DPR*z,DPR*(VW/2-(cam.x+sx)*z),DPR*(VH/2-(cam.y+sy)*z));
+  ctx.setTransform(DPR*z,0,0,DPR*z,DPR*(VW/2-(cam.x+sx)*z+(AR.on?AR.px*.5:0)),DPR*(VH/2-(cam.y+sy)*z+(AR.on?AR.py*.5:0)));
   vx0=cam.x-VW/2/z-70;vx1=cam.x+VW/2/z+70;vy0=cam.y-VH/2/z-70;vy1=cam.y+VH/2/z+70;
+  ctx.globalAlpha=AR.on?.52:1; // AR: city ground/buildings translucent, actors stay solid
   ctx.strokeStyle='rgba(140,190,230,.12)';ctx.lineWidth=2;ctx.beginPath();
   for(let y=Math.floor(vy0/60)*60;y<vy1;y+=60)for(let x=Math.floor(vx0/90)*90;x<vx1;x+=90){if(x>-20&&x<WORLD+20&&y>-20&&y<WORLD+20)continue;const o=Math.sin(T*.8+x*.01+y*.02)*8;ctx.moveTo(x+o,y);ctx.lineTo(x+o+26,y)}
   ctx.stroke();
@@ -2177,20 +2316,20 @@ function render(){
   const bi0=clamp(Math.floor((vx0-R)/CELL),0,N-1),bi1=clamp(Math.floor((vx1-R)/CELL),0,N-1),bj0=clamp(Math.floor((vy0-R)/CELL),0,N-1),bj1=clamp(Math.floor((vy1-R)/CELL),0,N-1);
   const list=[];for(let j=bj0;j<=bj1;j++)for(let i=bi0;i<=bi1;i++)list.push(blocks[i+j*N]);
   for(const b of list)drawGround(b);
-  drawMarkings();drawSkids();
+  drawMarkings();drawSkids();ctx.globalAlpha=1;
   for(const p of picks)if(inV(p.x,p.y))drawPick(p);
   for(const p of peds)if(inV(p.x,p.y))drawPed(p);
   if(MP.active)drawRemotePlayers(false);
   if(!P.car)drawPlayer();
   for(const c of cars)if(inV(c.x,c.y))drawCar(c);
   if(MP.active)drawRemotePlayers(true);
-  drawRoofs(list);
+  ctx.globalAlpha=AR.on?.68:1;drawRoofs(list);ctx.globalAlpha=1;
   if(MP.active)drawRemoteLabels();
   for(const s of smoke){if(!inV(s.x,s.y))continue;ctx.fillStyle=s.dark?`rgba(40,40,46,${s.life*.4})`:`rgba(150,155,165,${s.life*.3})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,TAU);ctx.fill()}
   drawLights(list);
   if(mode==='play')drawObjective();
   ctx.setTransform(DPR,0,0,DPR,0,0);
-  const g=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.35,VW/2,VH/2,Math.hypot(VW,VH)*.6);g.addColorStop(0,'rgba(0,0,10,0)');g.addColorStop(1,'rgba(0,0,12,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
+  const g=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.35,VW/2,VH/2,Math.hypot(VW,VH)*.6);g.addColorStop(0,'rgba(0,0,10,0)');g.addColorStop(1,AR.on?'rgba(0,0,12,.16)':'rgba(0,0,12,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
   if(stars>0&&seen&&mode==='play'){ctx.fillStyle=(T*3)%1<.5?'rgba(255,40,60,.06)':'rgba(60,90,255,.06)';ctx.fillRect(0,0,VW,VH)}
   if(mode==='play')drawArrow();
   if(mode!=='menu')drawMinimap();
@@ -3088,6 +3227,9 @@ document.addEventListener('fullscreenchange',syncFsBtn);
 document.addEventListener('webkitfullscreenchange',syncFsBtn);
 syncFsBtn();
 $('oneBtn').addEventListener('click',()=>setOneFinger(!ONE.on));syncOneBtn();
+$('arBtn').addEventListener('click',()=>toggleAR());syncArBtn();
+$('arPhotoBtnP').addEventListener('click',()=>arPhoto());
+$('arPhotoBtnO').addEventListener('click',()=>arPhoto());
 $('startBtn').addEventListener('click',startFormal);
 $('tutBtn').addEventListener('click',startTutorial);
 $('tutNext').addEventListener('click',tutNext);
@@ -3186,12 +3328,12 @@ function frame(now){
   if(mode==='play'||mode==='menu'||mode==='over'){update(dt)}
   if(mode==='pause'||mode==='upgrade')audioUpdate(0);
   if(mode==='play'||mode==='upgrade'||mode==='over')flyUpdate(raw);
-  cameraUpdate(mode==='pause'?0:dt);
+  cameraUpdate(mode==='pause'?0:dt);arApplyParallax();
   render();hud();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__game={STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},ONE,setOneFinger,syncOneBtn,SLOW,triggerSlowmo,flyCash,spawnCashFly,toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
+window.__game={STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},ONE,setOneFinger,syncOneBtn,AR,toggleAR,enableAR,disableAR,arPhoto,arOrient,syncArBtn,SLOW,triggerSlowmo,flyCash,spawnCashFly,toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
 }
 </script>
 </body>
