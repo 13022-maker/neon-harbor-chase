@@ -161,7 +161,7 @@ body.tutorial.tut-keys #tutKeys{display:block}
 .garBtns button:disabled{opacity:.38;cursor:not-allowed}
 .garCard.flash{animation:garFlash .9s ease-out}
 @keyframes garFlash{0%{box-shadow:0 0 0 3px #fff,0 0 34px rgba(255,194,61,.95);transform:scale(1.06)}100%{box-shadow:none;transform:none}}
-#ovGarage{margin:0 0 14px;border:1px solid rgba(255,194,61,.5);background:rgba(255,194,61,.1);border-radius:12px;padding:9px 12px;font-weight:800;color:#ffd15a;font-size:15px}
+#ovGarage{margin:0 0 10px;border:1px solid rgba(255,194,61,.5);background:rgba(255,194,61,.1);border-radius:12px;padding:9px 12px;font-weight:800;color:#ffd15a;font-size:15px}
 #ovGarage:empty{display:none}
 @media(orientation:landscape) and (max-height:500px){
 #garOv .card{padding:12px 16px}
@@ -174,6 +174,38 @@ body.tutorial.tut-keys #tutKeys{display:block}
 .garBtns button{min-height:32px;font-size:12px}
 }
 @media(max-width:640px){.garGrid{gap:7px}.garCard{padding:7px 5px 8px}.garCard b{font-size:13.5px}.garCard small{font-size:10.5px}.garBtns button{font-size:12px;min-height:34px}}
+/* ---------- territory (P1 district capture) ---------- */
+#terrBtn{flex:0 0 118px}
+#kingTitle{margin:-2px 0 10px;font-weight:900;color:#ffd15a;font-size:17px;letter-spacing:.1em}
+#terrOv{z-index:55}
+#terrOv .card{max-width:560px}
+#terrHead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#terrHead h1{font-size:32px;margin:0}
+#terrProg{color:#ffd15a;font-weight:800;font-size:14px}
+#terrSub{color:#9fb0cc;font-size:13px;margin:6px 0 12px;line-height:1.5}
+.terrGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.terrCell{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 9px;text-align:center;position:relative;overflow:hidden}
+.terrCell b{display:block;font-size:15px}
+.terrCell .pct{display:block;font-size:20px;font-weight:900;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.terrCell .bar{height:8px;border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden}
+.terrCell .bar i{display:block;height:100%;border-radius:99px}
+.terrCell small{display:block;color:#c9d3e6;font-size:11px;margin-top:5px;min-height:14px}
+.terrCell.owned{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 0 14px rgba(255,209,90,.3)}
+#ovTerr{margin:0 0 10px;border:1px solid rgba(120,220,255,.5);background:rgba(80,180,255,.1);border-radius:12px;padding:7px 10px;font-weight:800;color:#aee3ff;font-size:14px;line-height:1.55}
+#ovTerr:empty{display:none}
+@media(orientation:landscape) and (max-height:500px){
+#terrOv .card{padding:12px 16px}
+#terrHead h1{font-size:24px}
+#terrSub{margin:3px 0 8px;font-size:12px}
+.terrGrid{gap:6px}
+.terrCell{padding:5px 6px}
+.terrCell b{display:inline;font-size:13px}
+.terrCell .pct{display:inline;font-size:14px;margin:0 0 0 6px}
+.terrCell .bar{height:6px;margin-top:4px}
+.terrCell small{display:none}
+#terrSub{display:none}
+}
+@media(max-width:640px){.terrGrid{gap:6px}.terrCell{padding:8px 5px}.terrCell b{font-size:13.5px}}
 #fsGuide .card{max-width:440px}
 #fsGuide ol{margin:10px 0 16px;padding-left:22px;line-height:1.75;color:#dbe4f5}
 #fsGuide h2{margin:0;font-size:24px}
@@ -374,12 +406,13 @@ h1{font-size:34px}
 <div class="ov" id="menu">
   <div class="card">
     <h1>霓港<em>追逐</em></h1>
+    <p id="kingTitle" class="hide">👑 霓港之王</p>
     <p class="sub">夜裡的港口城市，一台車、一條街、一路警笛。原創俯視角開放城市｜可玩原型</p>
     <div id="daily"></div>
     <button class="go" id="tutBtn">🎓 新手教學課程</button>
     <p id="tutHint"></p>
     <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button></div>
-    <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button><button class="go alt" id="garageBtn">🚗 車庫</button></div>
+    <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button><button class="go alt" id="garageBtn">🚗 車庫</button><button class="go alt" id="terrBtn">🗺️ 地盤</button></div>
     <div class="row"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button></div>
     <p id="audioState" role="status">點「啟用聲音」測試；iPhone 若仍無聲，請關閉側邊靜音開關並調高音量。</p>
     <div class="keys">
@@ -426,6 +459,14 @@ h1{font-size:34px}
     <div class="row"><button class="go alt" id="garBackBtn">返回</button></div>
   </div>
 </div>
+<div class="ov hide" id="terrOv" role="dialog" aria-label="地盤佔領地圖">
+  <div class="card">
+    <div id="terrHead"><h1>🗺️ 地<em>盤</em></h1><span id="terrProg"></span></div>
+    <p id="terrSub">在街區裡賺現金、完成跑腿、甩掉警察累積影響力（每區 100 點佔領，約 2–4 局一區）。每佔一區全域現金 +2%，在自己的地盤熱度累積慢 15%。九區全佔就是霓港之王！</p>
+    <div class="terrGrid" id="terrGrid"></div>
+    <div class="row"><button class="go alt" id="terrBackBtn">返回</button></div>
+  </div>
+</div>
 <div class="ov hide" id="pauseOv">
   <div class="card">
     <h1 style="font-size:34px">暫停中</h1>
@@ -460,9 +501,11 @@ h1{font-size:34px}
     <div class="stats" id="ovStats"></div>
     <div id="mpResults"></div>
     <div id="ovGarage"></div>
+    <div id="ovTerr"></div>
     <button class="go" id="againBtn">再玩一局</button>
     <div class="row" id="overNav">
       <button class="go alt" id="overGarageBtn">🚗 車庫合成</button>
+      <button class="go alt" id="overTerrBtn">🗺️ 地盤</button>
       <button class="go alt" id="overMenuBtn">回主選單</button>
     </div>
     <div class="row" id="mpOverBtns" style="display:none">
@@ -584,7 +627,7 @@ function dailyFor(key){
 let DAILY=dailyFor();
 let RUN=null;const UP={magnet:false,turbo:false,scanner:false,plate:false,armor:false};
 function comboMult(c){return Math.min(5,1+Math.floor(Math.max(0,(c==null?RUN.combo:c)-1)/3))}
-function freshRun(){return{left:DAILY.dur,bestTier:-1,earned:0,combo:0,comboT:0,bestCombo:0,near:0,driftPts:0,driftT:0,driftSfxT:0,upIdx:0,pendingUp:false,pendingWin:false,lastTick:99,started:false}}
+function freshRun(){return{left:DAILY.dur,bestTier:-1,earned:0,inf:[0,0,0,0,0,0,0,0,0],combo:0,comboT:0,bestCombo:0,near:0,driftPts:0,driftT:0,driftSfxT:0,upIdx:0,pendingUp:false,pendingWin:false,lastTick:99,started:false}}
 RUN=freshRun();
 /* ---------- multiplayer state (WebRTC room codes, no backend) ---------- */
 const MP_COLORS=['#1f6fd6','#ff4d8d','#3ddc5a','#ffb020'];
@@ -636,8 +679,69 @@ function spawnSeatCar(x,y){
   const c=makeCar(x,y,0,{perm:true,seat:true,tier:t,liv:t===4?'police':'civ',color:st.col,maxV:st.maxV,acc:st.acc});
   c.hb=true;return c;
 }
+/* ---------- territory: district capture (P1) ----------
+   City is a 3x3 grid of districts. Influence per run: cash $30 = 1,
+   job done +6, star dropped +5, escape settlement +15. Threshold 100
+   per district (~2 focused runs, 3-4 casual). Each owned district:
+   global cash +2%; heat builds 15% slower inside owned districts. */
+const DISTRICTS=[
+ {n:'碼頭區',col:'#2f9e8f'},{n:'夜市',col:'#ff7b00'},{n:'金融街',col:'#ffd60a'},
+ {n:'舊港',col:'#5b8def'},{n:'霓虹里',col:'#ff4fd8'},{n:'倉庫群',col:'#a97b50'},
+ {n:'學園區',col:'#3ddc5a'},{n:'富人丘',col:'#b388ff'},{n:'工業帶',col:'#ff5d5d'}];
+const TERR_GOAL=100;
+const TERR=(()=>{const d={prog:[0,0,0,0,0,0,0,0,0],owned:[false,false,false,false,false,false,false,false,false]};
+  try{const r=JSON.parse(localStorage.getItem('nh_territory')||'null');
+    if(r&&Array.isArray(r.prog))for(let i=0;i<9;i++)d.prog[i]=Math.max(0,Math.min(TERR_GOAL,+r.prog[i]||0));
+    if(r&&Array.isArray(r.owned))for(let i=0;i<9;i++)d.owned[i]=r.owned[i]===true||d.prog[i]>=TERR_GOAL;
+    for(let i=0;i<9;i++)if(d.owned[i])d.prog[i]=TERR_GOAL;
+  }catch(e){/* corrupted save: start fresh */}
+  return d})();
+function saveTerritory(){try{localStorage.setItem('nh_territory',JSON.stringify(TERR))}catch(e){}}
+const terrOwnedCount=()=>TERR.owned.filter(Boolean).length;
+const terrCashMul=()=>1+terrOwnedCount()*.02;
+function districtAt(x,y){
+  const cx=Math.min(2,Math.max(0,Math.floor(x/(WORLD/3)))),cy=Math.min(2,Math.max(0,Math.floor(y/(WORLD/3))));
+  return cy*3+cx;
+}
+let curDistrict=-1,distToastAt=0,lastDistToast=-9;
+function gainInf(amt,x,y){
+  if(mode!=='play'||TUT.active||!RUN||!RUN.started||amt<=0)return;
+  const F=focus(),i=districtAt(x==null?F.x:x,y==null?F.y:y);
+  if(TERR.owned[i])return;
+  RUN.inf[i]+=amt;
+}
+function districtUpdate(){
+  if(mode!=='play'||TUT.active)return;
+  const F=focus(),i=districtAt(F.x,F.y);
+  if(i===curDistrict)return;
+  if(curDistrict<0&&T<distToastAt)return; // let the opening banner show first
+  if(T-lastDistToast<4)return; // throttle: delay the toast, don't drop it
+  curDistrict=i;lastDistToast=T;
+  const d=DISTRICTS[i];
+  toast('📍 '+d.n+(TERR.owned[i]?'（你的地盤）':'｜影響力 '+Math.floor(TERR.prog[i])+'%'));
+}
+function heatMulAt(x,y){return TERR.owned[districtAt(x,y)]?.85:1}
+function settleTerritory(kind){
+  if(kind==='escape'){const F=focus(),i=districtAt(F.x,F.y);if(!TERR.owned[i])RUN.inf[i]+=15}
+  const gains=[],captured=[];
+  for(let i=0;i<9;i++){
+    const amt=RUN.inf[i]||0;if(amt<.5||TERR.owned[i])continue;
+    TERR.prog[i]=Math.min(TERR_GOAL,TERR.prog[i]+amt);
+    const now=TERR.prog[i]>=TERR_GOAL;
+    if(now){TERR.owned[i]=true;captured.push(i)}
+    gains.push({i,amt:Math.round(amt),prog:Math.floor(TERR.prog[i]),now});
+  }
+  RUN.inf=[0,0,0,0,0,0,0,0,0];
+  if(gains.length)saveTerritory();
+  gains.sort((a,b)=>b.amt-a.amt);
+  return{gains,captured,owned:terrOwnedCount()};
+}
+function syncTerrTitle(){
+  const el=$('kingTitle');if(!el)return;
+  el.classList.toggle('hide',terrOwnedCount()<9);
+}
 function resetRun(countPlay){
-  DAILY=dailyFor();RUN=freshRun();RUN.started=true;
+  DAILY=dailyFor();RUN=freshRun();RUN.started=true;curDistrict=-1;distToastAt=T+2.6;
   for(const k in UP)UP[k]=false;
   if(countPlay){const r=dailyRecord();r.plays=(r.plays||0)+1;saveDaily(r)}
   updateDailyCard();
@@ -649,8 +753,8 @@ function pop(m,col){
 }
 function addCash(base,useCombo){
   const seatMul=(P.car&&P.car.seat)?seatBonus(P.car.tier).cash:1;
-  const amt=Math.max(5,Math.round(base*(useCombo?comboMult():1)*DAILY.mult*seatMul/5)*5);
-  P.cash+=amt;RUN.earned+=amt;
+  const amt=Math.max(5,Math.round(base*(useCombo?comboMult():1)*DAILY.mult*seatMul*terrCashMul()/5)*5);
+  P.cash+=amt;RUN.earned+=amt;gainInf(amt/30);
   if(!TUT.active){const marks=[.35,.7];
   if(RUN.upIdx<marks.length&&P.cash>=DAILY.target*marks[RUN.upIdx])RUN.pendingUp=true;
   if(P.cash>=DAILY.target&&stars===0)RUN.pendingWin=true}
@@ -1148,19 +1252,20 @@ function crime(kind,x,y){
   if(mode!=='play'||TUT.active)return;
   const k=CRIME[kind],w=witnessAt(x,y),before=stars;
   crimes++;
-  heat=Math.min(599,heat+k.v+(w?100:0));
+  const hv=Math.round((k.v+(w?100:0))*heatMulAt(x,y));
+  heat=Math.min(599,heat+hv);
   stars=Math.max(stars,Math.min(5,Math.floor(heat/100)));
   if(stars>0)unseen=0;
   maxStars=Math.max(maxStars,stars);
   const up=stars-before;
-  const main=k.n+'！熱度 +'+(k.v+(w?100:0))+(up>0?'，通緝 +'+up+' 星':stars>=5?'，通緝已滿':'');
+  const main=k.n+'！熱度 +'+hv+(up>0?'，通緝 +'+up+' 星':stars>=5?'，通緝已滿':'');
   const sub=w?'被警察看到了，多 +1 星':up>0?'沒被警察看到，但已被通報':`熱度 ${Math.round(heat%100)}/100，滿了升 1 星`;
   lastCrime={kind,up,w,stars};
   showCrime(main,sub);if(up>0)sfx('alarm');
 }
 function showCrime(m,s){H.crimeM.textContent=m;H.crimeS.textContent=s;H.crime.classList.add('on');clearTimeout(crimeTimer);crimeTimer=setTimeout(()=>H.crime.classList.remove('on'),2400)}
 function addHeat(v,msg){
-  heat=Math.min(599,heat+v);const s=Math.min(5,Math.floor(heat/100));
+  const F=focus();heat=Math.min(599,heat+v*heatMulAt(F.x,F.y));const s=Math.min(5,Math.floor(heat/100));
   if(s>stars){stars=s;toast(msg||'通緝等級上升')}
   if(stars>0)unseen=0;
   maxStars=Math.max(maxStars,stars);
@@ -1173,8 +1278,8 @@ function wantedUpdate(dt){
     return;
   }
   if(stars===0){heat=Math.max(0,heat-dt*4);bust=0;return}
-  if(seen){unseen=0;heat=Math.min(599,heat+dt*4);const s=Math.min(5,Math.floor(heat/100));if(s>stars){stars=s;maxStars=Math.max(maxStars,stars);toast('警力增援！');sfx('alarm')}}
-  else{const need=UP.plate?5:8;unseen+=dt;if(unseen>need){stars--;heat=stars*100;unseen=Math.max(0,need-5);
+  if(seen){unseen=0;heat=Math.min(599,heat+dt*4*heatMulAt(focus().x,focus().y));const s=Math.min(5,Math.floor(heat/100));if(s>stars){stars=s;maxStars=Math.max(maxStars,stars);toast('警力增援！');sfx('alarm')}}
+  else{const need=UP.plate?5:8;unseen+=dt;if(unseen>need){stars--;heat=stars*100;unseen=Math.max(0,need-5);gainInf(5);
     if(!stars){heat=0;unseen=0;toast('甩掉警察了！');sfx('escape');if(P.cash>=DAILY.target)RUN.pendingWin=true}
     else{toast('通緝等級下降');sfx('starDown')}}}
   const F=focus(),sp=Math.hypot(F.vx,F.vy);let near=false;
@@ -1217,7 +1322,7 @@ function missionUpdate(dt){
     if(Math.hypot(F.x-M.tx,F.y-M.ty)<70){
       const got=addCash(M.reward,false);pop('任務 +$'+got);sfx('done');
       if(M.step===3){tutDone=true;try{localStorage.setItem('nh_tut','1')}catch(e){}toast(`教學完成！+$${got}，接下來接跑腿任務`)}
-      else{jobs++;toast(`任務完成！+$${got}`)}
+      else{jobs++;gainInf(6,M.tx,M.ty);toast(`任務完成！+$${got}`)}
       nextJob();
     }
   }
@@ -1748,6 +1853,12 @@ function drawMinimap(){
   ctx.save();ctx.translate(x0,y0);
   rr(0,0,S,S,14);ctx.fillStyle=C.water;ctx.fill();ctx.save();ctx.clip();
   const mx=S/2-F.x*MS,my=S/2-F.y*MS;ctx.drawImage(mini,mx,my);
+  const dw=WORLD/3*MS;
+  for(let i=0;i<9;i++){if(!TERR.owned[i])continue;const dx=mx+(i%3)*dw,dy=my+Math.floor(i/3)*dw;
+    ctx.globalAlpha=.34;ctx.fillStyle=DISTRICTS[i].col;ctx.fillRect(dx,dy,dw,dw);ctx.globalAlpha=1}
+  ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=1;ctx.beginPath();
+  for(let k=1;k<3;k++){ctx.moveTo(mx+k*dw,my);ctx.lineTo(mx+k*dw,my+3*dw);ctx.moveTo(mx,my+k*dw);ctx.lineTo(mx+3*dw,my+k*dw)}
+  ctx.stroke();
   ctx.fillStyle='#ffd15a';for(const p of picks){const x=mx+p.x*MS,y=my+p.y*MS;if(x>-4&&x<S+4&&y>-4&&y<S+4){ctx.beginPath();ctx.arc(x,y,2.6,0,TAU);ctx.fill()}}
   const ph=(T*4)%1<.5;
   const t=objTarget();if(t&&mode==='play'){const x=clamp(mx+t.x*MS,6,S-6),y=clamp(my+t.y*MS,6,S-6);ctx.fillStyle='#ffc23d';ctx.strokeStyle='#141821';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y-6);ctx.lineTo(x+6,y);ctx.lineTo(x,y+6);ctx.lineTo(x-6,y);ctx.closePath();ctx.fill();ctx.stroke()}
@@ -2499,8 +2610,41 @@ function closeGarage(){
 $('garageBtn').addEventListener('click',()=>openGarage('menu'));
 $('overGarageBtn').addEventListener('click',()=>openGarage('over'));
 $('garBackBtn').addEventListener('click',closeGarage);
+/* ---------- territory UI ---------- */
+let terrReturn='menu';
+function renderTerritory(){
+  const owned=terrOwnedCount();
+  $('terrProg').textContent='已佔領 '+owned+' / 9｜全域現金 +'+(owned*2)+'%'+(owned>=9?'｜👑 霓港之王':'');
+  const grid=$('terrGrid');grid.textContent='';
+  DISTRICTS.forEach((d,i)=>{
+    const pct=Math.floor(TERR.prog[i]),own=TERR.owned[i];
+    const cell=document.createElement('div');
+    cell.className='terrCell'+(own?' owned':'');
+    cell.style.background='linear-gradient(160deg,'+d.col+(own?'55':'22')+',rgba(238,242,250,.05))';
+    const nm=document.createElement('b');nm.textContent=(own?'👑 ':'')+d.n;cell.append(nm);
+    const pc=document.createElement('span');pc.className='pct';pc.style.color=d.col;pc.textContent=own?'已佔領':pct+'%';cell.append(pc);
+    const bar=document.createElement('div');bar.className='bar';
+    const fill=document.createElement('i');fill.style.width=pct+'%';fill.style.background=d.col;bar.append(fill);cell.append(bar);
+    const sm=document.createElement('small');
+    sm.textContent=own?'熱度累積 -15%':'影響力 '+pct+' / '+TERR_GOAL;
+    cell.append(sm);grid.append(cell);
+  });
+}
+function openTerritory(from){
+  terrReturn=from||'menu';
+  hide('menu');hide('overOv');renderTerritory();show('terrOv');
+}
+function closeTerritory(){
+  hide('terrOv');
+  if(terrReturn==='over')show('overOv');else{show('menu');syncMenuTut();syncTerrTitle()}
+  cv.focus();
+}
+$('terrBtn').addEventListener('click',()=>openTerritory('menu'));
+$('overTerrBtn').addEventListener('click',()=>openTerritory('over'));
+$('terrBackBtn').addEventListener('click',closeTerritory);
+syncTerrTitle();
 $('overMenuBtn').addEventListener('click',()=>{
-  hide('overOv');mode='menu';document.body.classList.remove('playing','mp');show('menu');syncMenuTut();cv.focus();
+  hide('overOv');mode='menu';document.body.classList.remove('playing','mp');show('menu');syncMenuTut();syncTerrTitle();cv.focus();
 });
 
 /* ---------- flow ---------- */
@@ -2529,6 +2673,14 @@ function gameOver(kind){
   og.textContent=got?('🚗 新車入庫：'+CAR_TIERS[got.tier].n+' ×'+got.got+(kind==='escape'?'（成功甩掉額外一台）':'')+'｜車庫共 '+got.total+' 台，兩台同級可合成')
     :'🚗 本局沒開到新車：開一台車結算就能收進車庫合成升級';
   if(got)setTimeout(()=>sfx('pick'),450);
+  const terr=settleTerritory(kind),ot=$('ovTerr');
+  if(terr.captured.length){
+    ot.textContent='🎉 佔領成功：'+terr.captured.map(i=>DISTRICTS[i].n).join('、')+'！地盤 '+terr.owned+'/9，全域現金 +'+(terr.owned*2)+'%'+(terr.owned>=9?'｜👑 你是霓港之王！':'');
+    setTimeout(()=>sfx('merge'),750);
+  }else if(terr.gains.length){
+    ot.textContent='🗺️ 地盤推進：'+terr.gains.slice(0,3).map(g=>DISTRICTS[g.i].n+' +'+g.amt+'（'+g.prog+'%）').join('、')+'｜已佔 '+terr.owned+'/9';
+  }else ot.textContent='🗺️ 在街區裡賺錢、跑腿、甩警察累積影響力，佔領九大街區！';
+  syncTerrTitle();
   $('againBtn').style.display=MP.active?'none':'block';
   $('overNav').style.display=MP.active?'none':'flex';
   $('mpOverBtns').style.display=MP.active?'flex':'none';
@@ -2645,7 +2797,7 @@ function update(dt){
   for(const c of cars){if(c.ai==='traffic')laneFollow(c,dt,c.cruise);else if(c.ai==='police')policeAI(c,dt);carPhysics(c,dt)}
   collideCars();
   pedsUpdate(dt);
-  if(mode==='play'){runT+=dt;wantedUpdate(dt);pickupsUpdate(dt);missionUpdate(dt);if(mode==='play')runUpdate(dt)}
+  if(mode==='play'){runT+=dt;districtUpdate();wantedUpdate(dt);pickupsUpdate(dt);missionUpdate(dt);if(mode==='play')runUpdate(dt)}
   hurtT-=dt;
   if(MP.active)mpUpdate(dt);
   managers(dt);particles(dt);audioUpdate(dt);
@@ -2672,7 +2824,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__game={GAR,CAR_TIERS,seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
+window.__game={GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
 }
 </script>
 </body>
