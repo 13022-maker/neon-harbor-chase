@@ -514,6 +514,73 @@ h1{font-size:34px}
 #mpRank{top:calc(env(safe-area-inset-top) + 122px);padding:4px 8px 5px;font-size:11px;line-height:1.3}
 #mpRank h3{margin-bottom:1px}
 }
+/* ---------- tank arena (advanced mode) ---------- */
+#tankBtn{flex:1.05;font-size:15px;line-height:1.25;padding:4px 2px}
+#tankHud{position:fixed;inset:0;pointer-events:none;display:none;z-index:20;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 10px)}
+body.tanking #tankHud{display:block}
+body.tanking #hud{display:none}
+body.tanking.touch #touch{display:block}
+body.tanking #touch .tb,body.tanking #bTilt,body.tanking #bCal{display:none!important}
+.tkRow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.tkRow2{margin-top:6px}
+.tkPanel{background:rgba(8,14,28,.78);border:1px solid rgba(57,208,255,.45);border-radius:12px;padding:6px 10px;font-size:12px;line-height:1.35;color:#c9d3e6;white-space:nowrap}
+.tkPanel b{color:#fff;font-size:15px}
+#tkHpPanel{width:min(168px,38vw)}
+#tkHpBar{display:block;height:9px;border-radius:5px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:3px}
+#tkHpFill{display:block;height:100%;width:100%;background:linear-gradient(90deg,#39d0ff,#5ee08a);transition:width .15s}
+#tkHpFill.low{background:linear-gradient(90deg,#ff5d5d,#ffc23d)}
+#tkWavePanel{text-align:center;border-color:rgba(255,194,61,.55)}
+#tkWavePanel b{color:var(--amber);font-size:17px}
+#tkScorePanel{text-align:right;border-color:rgba(255,93,93,.5);min-width:92px}
+#tkScorePanel b{color:#ffd15a}
+#tkBuff{color:#aee3ff;font-weight:800}
+#tkStreak{color:#ffb3ec;font-weight:800;text-align:right}
+#tankBanner{position:absolute;left:50%;top:26%;transform:translate(-50%,-8px);background:rgba(8,14,28,.88);border:1px solid rgba(255,194,61,.6);padding:10px 22px;border-radius:16px;font-weight:900;font-size:clamp(17px,4.6vw,24px);color:#ffd15a;text-align:center;opacity:0;transition:opacity .25s,transform .25s;max-width:92vw;pointer-events:none}
+#tankBanner.on{opacity:1;transform:translate(-50%,0)}
+#tankBanner small{display:block;font-size:13px;color:#c9d3e6;font-weight:700;margin-top:2px}
+.tkRow2{align-items:center}
+#tkBuff{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#tkStreak{flex:0 0 auto}
+#tkPauseBtn{pointer-events:auto;flex:0 0 auto;width:44px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(8,14,28,.85);color:var(--ink);font:700 14px/1 inherit;cursor:pointer;padding:0}
+#bFire{position:fixed;right:calc(env(safe-area-inset-right) + 18px);bottom:calc(env(safe-area-inset-bottom) + 22px);width:96px;height:96px;border-radius:50%;border:3px solid rgba(255,255,255,.5);background:radial-gradient(circle at 35% 30%,#ff9a7a,#e83a3a 65%,#a01622);color:#fff;font:900 20px/1.15 "PingFang TC","Noto Sans TC",system-ui,sans-serif;box-shadow:0 6px 24px rgba(232,58,58,.5);display:none;z-index:21;touch-action:none;cursor:pointer}
+body.tanking #bFire{display:block}
+body.tankover #bFire,body.tankover #tkPauseBtn{display:none}
+#bFire.on{filter:brightness(.78);transform:scale(.94)}
+#bFire small{display:block;font-size:11px;font-weight:700;opacity:.9}
+#tankOv,#tankOverOv,#tankPauseOv{z-index:58}
+#tankOv .card{max-width:500px}
+.tkDiff{display:grid;gap:9px;margin:14px 0 4px}
+.tkDiff button{display:block;width:100%;text-align:left;border:1px solid rgba(255,255,255,.16);background:rgba(238,242,250,.07);color:var(--ink);border-radius:14px;padding:12px 15px;cursor:pointer;font:inherit}
+.tkDiff button b{font-size:18px;color:#7dd7ff}
+.tkDiff button small{display:block;color:#c9d3e6;margin-top:2px;font-size:13px;line-height:1.45}
+.tkDiff button.sel{border-color:var(--amber);background:rgba(255,194,61,.14);box-shadow:0 0 0 1px var(--amber)}
+.tkDiff button.sel b{color:var(--amber)}
+#tkBest{color:#ffd15a;font-weight:800;font-size:14px;margin:10px 2px 0;line-height:1.5}
+#tkOverBest{margin:0 0 10px;border:1px solid rgba(255,194,61,.65);background:rgba(255,194,61,.14);border-radius:12px;padding:9px 12px;font-weight:900;color:#ffd15a;font-size:16px}
+#tkOverBest:empty{display:none}
+@media(max-width:640px){
+#tkHpPanel{width:min(138px,36vw);padding:5px 8px}
+.tkPanel{font-size:11px;padding:5px 8px}
+#tkWavePanel b{font-size:15px}
+#tkScorePanel{min-width:78px}
+#bFire{width:88px;height:88px;right:calc(env(safe-area-inset-right) + 14px);bottom:calc(env(safe-area-inset-bottom) + 18px);font-size:18px}
+#tankBanner{top:30%}
+}
+@media(max-width:380px){#tkHpPanel{width:112px}#tkScorePanel{min-width:66px}#tkWavePanel b{font-size:13.5px}.tkPanel{padding:5px 6px}}
+@media(orientation:landscape) and (max-height:500px){
+#tankHud{padding-top:calc(env(safe-area-inset-top) + 6px)}
+.tkPanel{padding:4px 9px;font-size:11.5px}
+.tkRow2{margin-top:4px}
+#tkHpPanel{width:150px}
+#tkWavePanel b{font-size:15px}
+#bFire{width:80px;height:80px;bottom:calc(env(safe-area-inset-bottom) + 14px);font-size:17px}
+#tkPauseBtn{height:34px;width:42px}
+#tankBanner{top:37%;padding:7px 18px}
+#tankOv .card{padding:12px 18px}
+.tkDiff{gap:6px;margin:9px 0 2px}
+.tkDiff button{padding:8px 12px}
+.tkDiff button b{font-size:16px}
+}
 @media(prefers-reduced-motion:reduce){#stars.flash b.on{animation:none}#toast{transition:none}}
 </style>
 </head>
@@ -572,7 +639,7 @@ h1{font-size:34px}
     <button class="go" id="tutBtn">🎓 新手教學課程</button>
     <p id="tutHint"></p>
     <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button><button class="go alt" id="arBtn">📷 AR 實景：關</button></div>
-    <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button><button class="go alt" id="garageBtn">🚗 車庫</button><button class="go alt" id="terrBtn">🗺️ 地盤</button></div>
+    <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button><button class="go alt" id="garageBtn">🚗 車庫</button><button class="go alt" id="terrBtn">🗺️ 地盤</button><button class="go alt" id="tankBtn">🪖 坦克競技場</button></div>
     <div class="row" id="menuRow2"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button><button class="go alt" id="rankBtn">🏆 戰績</button><button class="go alt" id="oneBtn">☝️ 一指操作：關</button><button class="go alt" id="qrBtn">📱 QR 入局</button><button class="go alt" id="camBtn">🎥 視角：俯視</button></div>
     <p id="arNote">📷 AR 實景：用後鏡頭當背景，城市半透明疊在真實世界。影像只在本機顯示、不上傳；每次開啟遊戲預設關閉，要用再自己打開。</p>
     <p id="audioState" role="status">點「啟用聲音」測試；iPhone 若仍無聲，請關閉側邊靜音開關並調高音量。</p>
@@ -740,6 +807,47 @@ h1{font-size:34px}
     <p id="mpStatus" role="status"></p>
     <div class="row"><button class="go alt" id="mpCloseBtn">返回主選單</button></div>
     <p class="note">連線走 WebRTC 點對點（PeerJS 公開配對），不用帳號、不傳個資。房主離開房間就會結束；網路太嚴格時可能連不上，換個網路再試。</p>
+  </div>
+</div>
+<div id="tankHud" aria-label="坦克競技場狀態">
+  <div class="tkRow">
+    <div class="tkPanel" id="tkHpPanel">🔵 藍軍血量 <b id="tkHpNum">100</b><i id="tkHpBar"><s id="tkHpFill"></s></i></div>
+    <div class="tkPanel" id="tkWavePanel"><b id="tkWave">第 1 波</b><br><span id="tkWaveSub">敵人 0・0:00</span></div>
+    <div class="tkPanel" id="tkScorePanel">分數 <b id="tkScore">0</b><br><span id="tkDiffName">新兵</span></div>
+  </div>
+  <div class="tkRow tkRow2">
+    <div class="tkPanel" id="tkBuff">炮塔自動瞄準</div>
+    <button id="tkPauseBtn" aria-label="暫停坦克競技場" title="暫停">❚❚</button>
+    <div class="tkPanel" id="tkStreak"></div>
+  </div>
+  <div id="tankBanner"></div>
+</div>
+<button id="bFire" aria-label="開炮">開炮<small>按住連發</small></button>
+<div class="ov hide" id="tankOv" role="dialog" aria-label="坦克競技場難度選擇">
+  <div class="card">
+    <h1 style="font-size:36px">🪖 坦克<em>競技場</em></h1>
+    <p class="sub" style="margin-bottom:0">進階模式：你開藍軍坦克，迎戰一波波紅軍 AI。左搖桿／WASD 移動，右下大鈕／空白鍵開炮，炮塔自動瞄準最近敵人。炮彈碰牆反彈一次，虛線是彈道預覽——利用掩體反彈打躲在牆後的敵人！場上會掉修復、雙炮、護盾、加速道具。</p>
+    <div class="tkDiff" id="tkDiffList"></div>
+    <p id="tkBest"></p>
+    <div class="row"><button class="go" id="tkStartBtn">進入競技場</button><button class="go alt" id="tkBackBtn">返回</button></div>
+  </div>
+</div>
+<div class="ov hide" id="tankPauseOv" role="dialog" aria-label="坦克競技場暫停">
+  <div class="card" style="max-width:420px;text-align:center">
+    <h1 style="font-size:34px">暫停中</h1>
+    <p class="sub" id="tkPauseSub"></p>
+    <div class="row"><button class="go" id="tkResumeBtn">繼續戰鬥</button><button class="go alt" id="tkRestartBtn">重新開始</button></div>
+    <div class="row"><button class="go alt" id="tkSoundBtn">音效：開</button><button class="go alt" id="tkPauseMenuBtn">回主選單</button></div>
+  </div>
+</div>
+<div class="ov hide" id="tankOverOv" role="dialog" aria-label="坦克競技場結算">
+  <div class="card" style="max-width:440px;text-align:center">
+    <h1 id="tkOverT" style="font-size:38px">坦克被擊毀</h1>
+    <p class="sub" id="tkOverP"></p>
+    <div id="tkOverBest"></div>
+    <div class="stats" id="tkOverStats"></div>
+    <div class="row"><button class="go" id="tkAgainBtn">再戰一場</button><button class="go alt" id="tkDiffBtn">換難度</button></div>
+    <div class="row"><button class="go alt" id="tkOverMenuBtn">回主選單</button></div>
   </div>
 </div>
 <div class="ov hide" id="upOv">
@@ -1538,13 +1646,14 @@ function audioInit(confirm){
 function setSound(v,init){sound=v;try{localStorage.setItem('nh_mute',v?'0':'1')}catch(e){}syncAudioUI();if(v&&!init)audioInit(true)}
 function audioUpdate(dt){
   if(!AC||!eng)return;
-  const now=AC.currentTime,on=sound&&(mode==='play'||mode==='over')&&!document.hidden;
+  const now=AC.currentTime,on=sound&&(mode==='play'||mode==='over'||mode==='tank')&&!document.hidden;
   const c=P.car,sp=c?Math.abs(vfOf(c)):0;
   let ev=0,ef=45;
-  if(on&&mode==='play'&&c&&c.hp>0){ev=.06+.08*Math.max(0,c.throttle)+.05*Math.min(1,sp/400);ef=42+sp*.32+Math.max(0,c.throttle)*14}
+  if(on&&mode==='tank'&&TANK.p){const ts=Math.hypot(TANK.p.vx,TANK.p.vy);ev=.045+.06*Math.min(1,ts/240);ef=46+ts*.28}
+  else if(on&&mode==='play'&&c&&c.hp>0){ev=.06+.08*Math.max(0,c.throttle)+.05*Math.min(1,sp/400);ef=42+sp*.32+Math.max(0,c.throttle)*14}
   eng.g.gain.setTargetAtTime(ev,now,.08);eng.o1.frequency.setTargetAtTime(ef,now,.06);eng.o2.frequency.setTargetAtTime(ef*1.012,now,.06);eng.f.frequency.setTargetAtTime(300+sp*2.2,now,.1);
   let sv=0;
-  if(on&&stars>0){const F=focus();let d=1e9;for(const o of cars)if(o.siren)d=Math.min(d,Math.hypot(o.x-F.x,o.y-F.y));if(d<1000)sv=.1*(1-d/1000)*(.6+stars*.1)}
+  if(on&&stars>0&&mode!=='tank'){const F=focus();let d=1e9;for(const o of cars)if(o.siren)d=Math.min(d,Math.hypot(o.x-F.x,o.y-F.y));if(d<1000)sv=.1*(1-d/1000)*(.6+stars*.1)}
   const rate=.55+stars*.3,ph=(T*rate)%1,sf=680+460*(ph<.5?ph*2:2-ph*2);
   sir.g.gain.setTargetAtTime(sv,now,.1);sir.o.frequency.setTargetAtTime(sf,now,.03);
   if(on&&mode==='play'&&!c&&P.down<=0){const s=Math.hypot(P.vx,P.vy);if(s>40){stepT-=dt;if(stepT<=0){stepT=s>180?.22:.33;try{noise(.04,.13,1600)}catch(e){}}}}
@@ -1573,6 +1682,10 @@ function playSfx(k,v){
     else if(k==='click'){tone(660,.05,'square',.14)}
     else if(k==='door'){noise(.12,.3,700);tone(180,.1,'sine',.24,90)}
     else if(k==='ding'){const b=1180+Math.min(12,v)*55;tone(b,.07,'sine',.12);tone(b*1.5,.1,'sine',.09,0,.05)}
+    else if(k==='cannon'){noise(.28,.5,420);tone(160,.22,'sine',.55,45)}
+    else if(k==='boom'){noise(.6,.65,300);tone(85,.5,'sine',.6,30);noise(.3,.3,1400,'bandpass',300)}
+    else if(k==='tankHit'){tone(880,.07,'square',.18,520);noise(.12,.28,1800,'bandpass',900)}
+    else if(k==='shieldHit'){tone(1240,.12,'sine',.22,880)}
     else if(k==='slowmo'){noise(.55,.34,2600,'bandpass',220);tone(420,.55,'sine',.2,90)}
   }catch(e){}
 }
@@ -1798,7 +1911,7 @@ function triggerSlowmo(){
    the menu background also stays top-down. Choice is remembered. */
 const CAMVIEW={mode:'top',yaw:0,yawVel:0,hRate:0,prevTarget:null};
 try{if(localStorage.getItem('nh_camview')==='chase')CAMVIEW.mode='chase'}catch(e){}
-function chaseOn(){return CAMVIEW.mode==='chase'&&mode!=='menu'&&!TUT.active}
+function chaseOn(){return CAMVIEW.mode==='chase'&&mode!=='menu'&&!mode.startsWith('tank')&&!TUT.active}
 function syncCamBtn(){
   for(const id of['camBtn','pauseCamBtn']){const b=$(id);if(!b)continue;
     b.textContent='🎥 視角：'+(CAMVIEW.mode==='chase'?'追尾':'俯視');
@@ -3232,6 +3345,7 @@ function renderChase(){
   screenFx();
 }
 function render(){
+  if(mode.startsWith('tank')){renderTank();return}
   if(chaseOn()){renderChase();return}
   ctx.setTransform(1,0,0,1,0,0);if(AR.on)ctx.clearRect(0,0,cv.width,cv.height);else{ctx.fillStyle=C.water;ctx.fillRect(0,0,cv.width,cv.height)}
   const z=cam.z,sx=(Math.random()-.5)*cam.shake,sy=(Math.random()-.5)*cam.shake;
@@ -3284,6 +3398,7 @@ function setP(k,v,f){if(lastV[k]!==v){lastV[k]=v;f(v)}}
 let toastTimer=0;
 function toast(m){H.toast.textContent=m;H.toast.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>H.toast.classList.remove('on'),1900)}
 function hud(){
+  if(mode.startsWith('tank')){tankHudUpdate();return}
   if(mode==='menu')return;
   tutHiUpdate();
   H.starB.forEach((b,k)=>setP('s'+k,k<stars,v=>b.className=v?'on':''));
@@ -4331,6 +4446,660 @@ $('overMenuBtn').addEventListener('click',()=>{
   hide('overOv');mode='menu';document.body.classList.remove('playing','mp');show('menu');syncMenuTut();syncTerrTitle();syncChalBanner();cv.focus();
 });
 
+/* ---------- tank arena (advanced mode) ----------
+   Independent mode: blue player tank vs waves of red AI tanks in a
+   walled grid arena (red/blue, ricochet shells, like a bot arena).
+   Turret auto-aims the nearest enemy; shells bounce once off walls,
+   with a dashed trajectory preview so cover ricochets are playable.
+   Does not touch the wanted-order run, multiplayer, tutorial or records. */
+const TK_DIFFS=[
+ {id:'recruit',n:'🟢 新兵',d:'AI 反應慢、瞄準誤差大、同時最多 3 台。先熟悉反彈與掩體。',ehp:60,espd:96,fireCd:2.3,aimErr:.13,lead:.35,dmg:10,cap:3,extra:0,mul:1,react:1.15},
+ {id:'veteran',n:'🟡 老練',d:'AI 會預判走位、找掩護、閃炮彈，同時最多 4 台。',ehp:85,espd:122,fireCd:1.75,aimErr:.09,lead:.7,dmg:14,cap:4,extra:1,mul:1.5,react:.8},
+ {id:'ace',n:'🔴 霓港王牌',d:'AI 快速包抄、精準預判、血厚攻高，同時最多 5 台。撐住就是王牌。',ehp:125,espd:148,fireCd:1.35,aimErr:.045,lead:1,dmg:18,cap:5,extra:2,mul:2.2,react:.55}];
+const TK_WALLS=[ // normalised rects [x,y,w,h]; spawn lanes top/bottom centre stay clear
+ [[.08,.16,.05,.30],[.87,.16,.05,.30],[.08,.56,.05,.26],[.87,.56,.05,.26],[.30,.38,.40,.07],[.30,.62,.13,.06],[.57,.62,.13,.06],[.46,.14,.08,.16]],
+ [[.22,.12,.06,.34],[.72,.12,.06,.34],[.22,.58,.06,.28],[.72,.58,.06,.28],[.40,.44,.20,.09],[.08,.44,.14,.06],[.78,.44,.14,.06]],
+ [[.14,.24,.24,.06],[.62,.24,.24,.06],[.14,.70,.24,.06],[.62,.70,.24,.06],[.45,.34,.10,.30],[.08,.46,.06,.18],[.86,.46,.06,.18]],
+ [[.30,.10,.06,.26],[.64,.10,.06,.26],[.30,.64,.06,.26],[.64,.64,.06,.26],[.12,.44,.20,.07],[.68,.44,.20,.07],[.44,.46,.12,.08]]];
+const TK_PICKUPS={
+ repair:{n:'修復',icon:'✚',col:'#5ee08a'},
+ dual:{n:'雙炮',icon:'⫯',col:'#ffc23d'},
+ shield:{n:'護盾',icon:'🛡',col:'#39d0ff'},
+ speed:{n:'加速',icon:'⚡',col:'#ff4fd8'}};
+const TANK={diff:0,aw:800,ah:560,walls:[],p:null,enemies:[],bullets:[],parts:[],floats:[],pickups:[],
+ wave:0,queue:0,spawnT:0,waveT:0,score:0,kills:0,streak:0,bestStreak:0,streakT:0,time:0,shots:0,hits:0,
+ shake:0,bannerT:0,overT:-1,between:true,pickT:8,fireHeld:false,started:false,newBest:false};
+try{const d=localStorage.getItem('nh_tank_diff');const i=TK_DIFFS.findIndex(x=>x.id===d);if(i>=0)TANK.diff=i}catch(e){}
+function tkCfg(){return TK_DIFFS[TANK.diff]}
+function tankBest(diffId){try{const all=JSON.parse(localStorage.getItem('nh_tank_best')||'{}');const b=all[diffId||tkCfg().id];return b&&typeof b.score==='number'?b:null}catch(e){return null}}
+function tankSaveBest(){
+  const cur={score:TANK.score,kills:TANK.kills,wave:TANK.wave,time:Math.round(TANK.time),date:dateKey()};
+  const prev=tankBest();TANK.newBest=!prev||cur.score>prev.score;
+  if(TANK.newBest){try{const all=JSON.parse(localStorage.getItem('nh_tank_best')||'{}');all[tkCfg().id]=cur;localStorage.setItem('nh_tank_best',JSON.stringify(all))}catch(e){}}
+  return prev;
+}
+function tankSetDiff(i){
+  TANK.diff=clamp(i,0,TK_DIFFS.length-1);
+  try{localStorage.setItem('nh_tank_diff',tkCfg().id)}catch(e){}
+  renderTankSetup();
+}
+function renderTankSetup(){
+  const list=$('tkDiffList');list.textContent='';
+  TK_DIFFS.forEach((d,i)=>{
+    const b=document.createElement('button');if(i===TANK.diff)b.className='sel';
+    const t=document.createElement('b');t.textContent=d.n;b.append(t);
+    const sm=document.createElement('small');sm.textContent=d.d;b.append(sm);
+    b.addEventListener('click',()=>{tankSetDiff(i);sfx('click')});
+    list.append(b);
+  });
+  const best=tankBest();
+  $('tkBest').textContent=best?('🏆 '+tkCfg().n.replace(/^\S+ /,'')+'最佳：'+best.score.toLocaleString()+' 分・擊毀 '+best.kills+' 台・撐到第 '+best.wave+' 波・'+fmtT(best.time))
+    :'🏆 '+tkCfg().n.replace(/^\S+ /,'')+'尚無紀錄，來打第一場！';
+  $('tkStartBtn').textContent='進入競技場（'+tkCfg().n.replace(/^\S+ /,'')+'）';
+}
+function openTankSetup(){
+  if(MP.active)mpLeave(true);
+  hide('menu');hide('tankOverOv');hide('tankPauseOv');renderTankSetup();show('tankOv');
+}
+function tkBanner(main,sub){
+  const el=$('tankBanner');el.textContent=main;
+  if(sub){const s=document.createElement('small');s.textContent=sub;el.append(s)}
+  el.classList.add('on');TANK.bannerT=2.1;
+}
+function tkMakeTank(x,y,enemy){
+  const c=tkCfg();
+  return{x,y,vx:0,vy:0,a:enemy?Math.PI/2:-Math.PI/2,tur:enemy?Math.PI/2:-Math.PI/2,r:26,
+    hp:enemy?Math.round(c.ehp*(1+(TANK.wave-1)*.06)):100,maxhp:enemy?Math.round(c.ehp*(1+(TANK.wave-1)*.06)):100,
+    cool:enemy?rand(.8,1.6)*c.react:.0,spawnT:enemy?.8:0,enemy:!!enemy,
+    shieldT:0,dualT:0,speedT:0,invuln:0,strafe:Math.random()<.5?-1:1,strafeT:rand(1,2.4),
+    path:null,pathT:rand(0,.6),coverT:0,coverPt:null,flash:0,dead:false};
+}
+function startTank(){
+  if(sound)audioInit(true);
+  hide('menu');hide('tankOv');hide('tankOverOv');hide('tankPauseOv');hide('overOv');hide('pauseOv');
+  document.body.classList.remove('playing','mp','tutorial','tut-keys');
+  document.body.classList.add('tanking');document.body.classList.remove('tankover');
+  const port=VH>VW*1.05;
+  TANK.aw=port?700:800;TANK.ah=port?1040:460;
+  const tpl=pick(TK_WALLS),mirror=Math.random()<.5;
+  TANK.walls=tpl.map(w=>{const x=mirror?1-w[0]-w[2]:w[0];return{x:x*TANK.aw,y:w[1]*TANK.ah,w:w[2]*TANK.aw,h:w[3]*TANK.ah}});
+  TANK.p=tkMakeTank(TANK.aw/2,TANK.ah-86,false);
+  TANK.enemies=[];TANK.bullets=[];TANK.parts=[];TANK.floats=[];TANK.pickups=[];
+  TANK.wave=0;TANK.queue=0;TANK.spawnT=0;TANK.waveT=1.0;TANK.score=0;TANK.kills=0;
+  TANK.streak=0;TANK.bestStreak=0;TANK.streakT=0;TANK.time=0;TANK.shots=0;TANK.hits=0;
+  TANK.shake=0;TANK.overT=-1;TANK.between=true;TANK.pickT=7;TANK.fireHeld=false;TANK.started=true;TANK.newBest=false;
+  mode='tank';cv.focus();
+  tkBanner('🪖 坦克競技場・'+tkCfg().n.replace(/^\S+ /,''),'左搖桿移動・右下開炮・炮塔自動瞄準');
+  tankHudUpdate(true);
+}
+function exitTank(dest){
+  mode='menu';TANK.fireHeld=false;$('bFire').classList.remove('on');
+  document.body.classList.remove('tanking','tankover');
+  hide('tankPauseOv');hide('tankOverOv');
+  if(dest==='setup'){renderTankSetup();show('tankOv')}
+  else{hide('tankOv');show('menu');syncMenuTut();syncTerrTitle();syncChalBanner()}
+  cv.focus();
+}
+function tankPauseToggle(){
+  if(mode==='tank'){
+    mode='tankpause';TANK.fireHeld=false;$('bFire').classList.remove('on');
+    $('tkPauseSub').textContent='第 '+TANK.wave+' 波・分數 '+TANK.score.toLocaleString()+'・擊毀 '+TANK.kills+' 台';
+    $('tkSoundBtn').textContent='音效：'+(sound?'開':'關');
+    show('tankPauseOv');
+  }else if(mode==='tankpause'){mode='tank';hide('tankPauseOv');cv.focus()}
+}
+function tkWaveStart(){
+  TANK.wave++;
+  const c=tkCfg();
+  TANK.queue=Math.min(14,3+TANK.wave+c.extra);
+  TANK.spawnT=0;
+  tkBanner('第 '+TANK.wave+' 波','紅軍 '+TANK.queue+' 台・'+c.n.replace(/^\S+ /,''));
+  sfx('alarm');
+}
+function tkSpawnPoint(){
+  const p=TANK.p;
+  for(let k=0;k<24;k++){
+    const side=ri(0,2);let x,y;
+    if(side===0){x=rand(70,TANK.aw-70);y=64}
+    else if(side===1){x=64;y=rand(70,TANK.ah*.55)}
+    else{x=TANK.aw-64;y=rand(70,TANK.ah*.55)}
+    if(Math.hypot(x-p.x,y-p.y)<300)continue;
+    if(tkInWall(x,y,34))continue;
+    if(TANK.enemies.some(e=>Math.hypot(e.x-x,e.y-y)<70))continue;
+    return{x,y};
+  }
+  return{x:TANK.aw/2,y:70};
+}
+function spawnTankEnemy(x,y){
+  const pt=(x!=null)?{x,y}:tkSpawnPoint();
+  const e=tkMakeTank(pt.x,pt.y,true);
+  TANK.enemies.push(e);return e;
+}
+function tkInWall(x,y,pad){
+  pad=pad||0;
+  for(const w of TANK.walls)if(x>w.x-pad&&x<w.x+w.w+pad&&y>w.y-pad&&y<w.y+w.h+pad)return w;
+  return null;
+}
+function tkLOS(x0,y0,x1,y1){
+  const d=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(d/16));
+  for(let k=1;k<n;k++){const t=k/n;if(tkInWall(x0+(x1-x0)*t,y0+(y1-y0)*t,2))return false}
+  return true;
+}
+function tkCollide(t){
+  t.x=clamp(t.x,t.r+6,TANK.aw-t.r-6);t.y=clamp(t.y,t.r+6,TANK.ah-t.r-6);
+  for(let iter=0;iter<2;iter++)for(const w of TANK.walls){
+    const cx=clamp(t.x,w.x,w.x+w.w),cy=clamp(t.y,w.y,w.y+w.h);
+    let dx=t.x-cx,dy=t.y-cy;const d2=dx*dx+dy*dy;
+    if(d2>=t.r*t.r)continue;
+    if(d2<.01){ // centre inside: push out along smallest exit
+      const exits=[[t.x-w.x,-1,0],[w.x+w.w-t.x,1,0],[t.y-w.y,0,-1],[w.y+w.h-t.y,0,1]].sort((a,b)=>a[0]-b[0]);
+      t.x+=exits[0][1]*(exits[0][0]+t.r);t.y+=exits[0][2]*(exits[0][0]+t.r);
+    }else{const d=Math.sqrt(d2);t.x=cx+dx/d*t.r;t.y=cy+dy/d*t.r}
+  }
+}
+function tkPath(sx,sy,tx,ty){
+  const cell=40,cols=Math.ceil(TANK.aw/cell),rows=Math.ceil(TANK.ah/cell);
+  const blocked=(i,j)=>{if(i<0||j<0||i>=cols||j>=rows)return true;return!!tkInWall(i*cell+cell/2,j*cell+cell/2,20)};
+  const si=clamp(Math.floor(sx/cell),0,cols-1),sj=clamp(Math.floor(sy/cell),0,rows-1);
+  const ti=clamp(Math.floor(tx/cell),0,cols-1),tj=clamp(Math.floor(ty/cell),0,rows-1);
+  const key=(i,j)=>j*cols+i,prev=new Map(),seen=new Set([key(si,sj)]),q=[[si,sj]];
+  while(q.length){
+    const[i,j]=q.shift();
+    if(i===ti&&j===tj){
+      const pts=[];let cur=[i,j];
+      while(cur){pts.push({x:cur[0]*cell+cell/2,y:cur[1]*cell+cell/2});cur=prev.get(key(cur[0],cur[1]))}
+      pts.reverse();pts.push({x:tx,y:ty});return pts;
+    }
+    for(const[di,dj]of DIRS){const ni=i+di,nj=j+dj,k=key(ni,nj);
+      if(seen.has(k)||blocked(ni,nj))continue;seen.add(k);prev.set(k,[i,j]);q.push([ni,nj])}
+  }
+  return null;
+}
+function tkFloat(x,y,txt,col){TANK.floats.push({x,y,txt,col:col||'#ffd15a',t:1.15})}
+function tkExplode(x,y,big){
+  const n=big?46:26;
+  for(let k=0;k<n;k++){const a=Math.random()*TAU,s=rand(40,big?340:240);
+    TANK.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.35,.85),r:rand(2.5,big?7:5),
+      col:pick(['#ffd15a','#ff8a3d','#ff5d5d','#eef2fa','#8a93a6'])})}
+  TANK.parts.push({x,y,vx:0,vy:0,life:.32,r:8,ring:true,col:'#ffd15a'});
+}
+function tkSparks(x,y,col){
+  for(let k=0;k<9;k++){const a=Math.random()*TAU,s=rand(70,230);
+    TANK.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.15,.35),r:rand(1.6,3.2),col:col||'#ffe9a8'})}
+}
+function tankFire(t){
+  const dual=!t.enemy&&t.dualT>0;
+  const offs=dual?[-11,11]:[0];
+  for(const off of offs){
+    const px=-Math.sin(t.tur)*off,py=Math.cos(t.tur)*off;
+    TANK.bullets.push({x:t.x+Math.cos(t.tur)*36+px,y:t.y+Math.sin(t.tur)*36+py,
+      vx:Math.cos(t.tur)*580,vy:Math.sin(t.tur)*580,from:t.enemy?'e':'p',bounces:0,life:2.6,
+      dmg:t.enemy?tkCfg().dmg:45});
+  }
+  if(!t.enemy){TANK.shots+=offs.length;sfx('cannon');TANK.shake=Math.min(6,TANK.shake+1.6)}
+  else sfx('cannon',.55);
+  tkSparks(t.x+Math.cos(t.tur)*40,t.y+Math.sin(t.tur)*40,'#ffd15a');
+}
+function tkDamage(t,dmg,byPlayer){
+  if(t.dead||t.spawnT>0)return;
+  if(!t.enemy&&t.invuln>0)return;
+  if(t.shieldT>0){sfx('shieldHit');tkSparks(t.x,t.y,'#39d0ff');tkFloat(t.x,t.y-40,'護盾擋下','#7dd7ff');return}
+  t.hp-=dmg;t.flash=.14;
+  if(!t.enemy){t.invuln=.35;TANK.shake=Math.min(12,TANK.shake+6);H.hurt.classList.add('on');setTimeout(()=>H.hurt.classList.remove('on'),180);sfx('tankHit')}
+  else if(byPlayer){TANK.hits++;sfx('tankHit');tkFloat(t.x,t.y-40,'-'+dmg,'#ffb0b0')}
+  if(t.hp<=0){
+    t.dead=true;tkExplode(t.x,t.y,!t.enemy);sfx('boom');
+    if(t.enemy){
+      TANK.kills++;
+      TANK.streak=TANK.streakT>0?TANK.streak+1:1;TANK.streakT=4;
+      TANK.bestStreak=Math.max(TANK.bestStreak,TANK.streak);
+      const gain=Math.round((100+25*(TANK.streak-1))*tkCfg().mul);
+      TANK.score+=gain;
+      tkFloat(t.x,t.y-52,'+'+gain+(TANK.streak>1?' 連殺×'+TANK.streak:''),'#ffd15a');
+      if(Math.random()<.34&&TANK.pickups.length<3)tkDropPickup(t.x,t.y);
+    }else{
+      TANK.shake=14;TANK.overT=1.15;
+      tkBanner('💥 坦克被擊毀','撐到第 '+TANK.wave+' 波');
+    }
+  }
+}
+function tkDropPickup(x,y){
+  const type=pick(Object.keys(TK_PICKUPS));
+  const px=clamp(x,44,TANK.aw-44),py=clamp(y,44,TANK.ah-44);
+  if(tkInWall(px,py,20))return;
+  TANK.pickups.push({x:px,y:py,type,t:14});
+}
+function tkApplyPickup(pk){
+  const p=TANK.p,info=TK_PICKUPS[pk.type];
+  if(pk.type==='repair')p.hp=Math.min(p.maxhp,p.hp+35);
+  else if(pk.type==='dual')p.dualT=12;
+  else if(pk.type==='shield')p.shieldT=8;
+  else if(pk.type==='speed')p.speedT=8;
+  tkFloat(p.x,p.y-48,info.icon+' '+info.n,info.col);
+  tkBanner(info.icon+' '+info.n+'！',pk.type==='repair'?'血量 +35':pk.type==='dual'?'12 秒雙炮齊射':pk.type==='shield'?'8 秒護盾':'8 秒加速');
+  sfx('pick');
+}
+function tkInput(){
+  const k=c=>keys[c]?1:0;
+  let mx=(k('KeyD')||k('ArrowRight'))-(k('KeyA')||k('ArrowLeft'));
+  let my=(k('KeyS')||k('ArrowDown'))-(k('KeyW')||k('ArrowUp'));
+  if(joy.active&&joy.m>.12){mx=joy.dx*joy.m;my=joy.dy*joy.m}
+  const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
+  return{mx,my,fire:!!keys.Space||TANK.fireHeld};
+}
+function tkNearestEnemy(){
+  const p=TANK.p;let best=null,bd=1e12,bestLos=null,bld=1e12;
+  for(const e of TANK.enemies){if(e.dead)continue;
+    const d=Math.hypot(e.x-p.x,e.y-p.y);
+    if(d<bd){bd=d;best=e}
+    if(d<bld&&tkLOS(p.x,p.y,e.x,e.y)){bld=d;bestLos=e}}
+  return bestLos||best;
+}
+function tkTurnToward(cur,target,maxStep){
+  const d=angDiff(cur,target);
+  return cur+clamp(d,-maxStep,maxStep);
+}
+function tkEnemyAI(e,dt){
+  const p=TANK.p,c=tkCfg();
+  if(e.spawnT>0){e.spawnT-=dt;e.vx=e.vy=0;return}
+  const dx=p.x-e.x,dy=p.y-e.y,dist=Math.hypot(dx,dy)||1,los=tkLOS(e.x,e.y,p.x,p.y);
+  // turret: lead the player, error shrinks with difficulty
+  const leadT=dist/580*c.lead;
+  const aimA=Math.atan2(p.y+p.vy*leadT-e.y,p.x+p.vx*leadT-e.x);
+  e.tur=tkTurnToward(e.tur,aimA,dt*(2.6/c.react));
+  e.cool-=dt;
+  if(los&&dist<620&&e.cool<=0&&Math.abs(angDiff(e.tur,aimA))<.14&&TANK.overT<0){
+    const err=rand(-c.aimErr,c.aimErr),save=e.tur;e.tur+=err;tankFire(e);e.tur=save;
+    e.cool=c.fireCd*rand(.85,1.2);
+  }
+  // movement brain
+  e.strafeT-=dt;if(e.strafeT<=0){e.strafe*=-1;e.strafeT=rand(1.1,2.6)}
+  let mx=0,my=0;
+  // dodge incoming player shells (veteran+)
+  let dodging=false;
+  if(TANK.diff>0)for(const b of TANK.bullets){
+    if(b.from!=='p')continue;
+    const bx=e.x-b.x,by=e.y-b.y,bd=Math.hypot(bx,by);
+    if(bd<170&&bd>10&&(b.vx*bx+b.vy*by)/(580*bd)>.86){
+      const s=(b.vx*by-b.vy*bx)>0?1:-1;
+      mx=-b.vy/580*s;my=b.vx/580*s;dodging=true;break;
+    }
+  }
+  if(!dodging){
+    const wantCover=(e.hp<e.maxhp*.38&&TANK.diff>0)||(e.coverT>0);
+    if(wantCover){
+      e.coverT-=dt;
+      if(e.coverPt&&Math.hypot(e.coverPt.x-e.x,e.coverPt.y-e.y)<26&&e.coverT>0){mx=0;my=0}
+      else if(!e.coverPt||Math.hypot(e.coverPt.x-e.x,e.coverPt.y-e.y)<26){
+        // point behind the nearest wall, opposite the player
+        let bw=null,bd=1e12;
+        for(const w of TANK.walls){const cx=w.x+w.w/2,cy=w.y+w.h/2,d=Math.hypot(cx-e.x,cy-e.y);if(d<bd){bd=d;bw={x:cx,y:cy}}}
+        if(bw){const ax=bw.x-p.x,ay=bw.y-p.y,al=Math.hypot(ax,ay)||1;
+          e.coverPt={x:clamp(bw.x+ax/al*70,40,TANK.aw-40),y:clamp(bw.y+ay/al*70,40,TANK.ah-40)};
+          if(tkInWall(e.coverPt.x,e.coverPt.y,30))e.coverPt=null;
+        }
+        if(e.coverT<=0)e.coverT=rand(1.6,3);
+      }
+      if(e.coverPt&&!(mx===0&&my===0&&e.coverT>0&&Math.hypot(e.coverPt.x-e.x,e.coverPt.y-e.y)<26)){const gx=e.coverPt.x-e.x,gy=e.coverPt.y-e.y,gl=Math.hypot(gx,gy)||1;mx=gx/gl;my=gy/gl}
+    }
+    if(!mx&&!my){
+      if(los){
+        const pref=300;
+        const radial=dist>pref+50?1:dist<pref-70?-.8:0;
+        mx=dx/dist*radial+(-dy/dist)*e.strafe*.85;
+        my=dy/dist*radial+(dx/dist)*e.strafe*.85;
+      }else{
+        e.pathT-=dt;
+        if(e.pathT<=0||!e.path||!e.path.length){e.path=tkPath(e.x,e.y,p.x,p.y);e.pathT=.7}
+        let wp=null;
+        if(e.path)for(const pt of e.path){if(Math.hypot(pt.x-e.x,pt.y-e.y)>34){wp=pt;break}}
+        const gx=(wp?wp.x:p.x)-e.x,gy=(wp?wp.y:p.y)-e.y,gl=Math.hypot(gx,gy)||1;
+        mx=gx/gl;my=gy/gl;
+      }
+    }
+  }
+  const ml=Math.hypot(mx,my);
+  const spd=c.espd*(dodging?1.45:1);
+  if(ml>.05){mx/=Math.max(1,ml);my/=Math.max(1,ml);
+    e.vx+=(mx*spd-e.vx)*Math.min(1,dt*5);e.vy+=(my*spd-e.vy)*Math.min(1,dt*5);
+    e.a=tkTurnToward(e.a,Math.atan2(my,mx),dt*4.2);
+  }else{e.vx*=Math.exp(-dt*5);e.vy*=Math.exp(-dt*5)}
+  e.x+=e.vx*dt;e.y+=e.vy*dt;tkCollide(e);
+}
+function tkBulletStep(b,dt){
+  let remain=dt;
+  while(remain>0&&!b.dead){
+    const step=Math.min(remain,8/580);remain-=step;
+    const px=b.x,py=b.y;
+    b.x+=b.vx*step;b.y+=b.vy*step;
+    // walls / bounds: reflect once, despawn on second impact
+    let nx=0,ny=0,hit=false;
+    if(b.x<8){b.x=8;nx=1;hit=true}else if(b.x>TANK.aw-8){b.x=TANK.aw-8;nx=-1;hit=true}
+    if(b.y<8){b.y=8;ny=1;hit=true}else if(b.y>TANK.ah-8){b.y=TANK.ah-8;ny=-1;hit=true}
+    if(!hit){
+      const w=tkInWall(b.x,b.y,3);
+      if(w){
+        hit=true;
+        if(px<=w.x-2)nx=-1;else if(px>=w.x+w.w+2)nx=1;
+        else if(py<=w.y-2)ny=-1;else if(py>=w.y+w.h+2)ny=1;
+        else{ // corner-ish: reflect the dominant axis
+          const dl=Math.min(Math.abs(b.x-w.x),Math.abs(b.x-(w.x+w.w)));
+          const dtp=Math.min(Math.abs(b.y-w.y),Math.abs(b.y-(w.y+w.h)));
+          if(dl<dtp)nx=b.x<w.x+w.w/2?-1:1;else ny=b.y<w.y+w.h/2?-1:1;
+        }
+        if(nx)b.x=nx<0?w.x-4:w.x+w.w+4;
+        if(ny)b.y=ny<0?w.y-4:w.y+w.h+4;
+      }
+    }
+    if(hit){
+      if(b.bounces>=1){b.dead=true;tkSparks(b.x,b.y);return}
+      b.bounces++;
+      if(nx)b.vx=Math.abs(b.vx)*nx;
+      if(ny)b.vy=Math.abs(b.vy)*ny;
+      tkSparks(b.x,b.y,'#aee3ff');sfx('shieldHit',.5);
+      continue;
+    }
+    // tank hits (opposing side only)
+    const targets=b.from==='p'?TANK.enemies:(TANK.p&&!TANK.p.dead?[TANK.p]:[]);
+    for(const t of targets){
+      if(t.dead||t.spawnT>0)continue;
+      if(Math.hypot(t.x-b.x,t.y-b.y)<t.r+4){
+        b.dead=true;tkDamage(t,b.dmg,b.from==='p');tkSparks(b.x,b.y,'#ffb0b0');return;
+      }
+    }
+  }
+}
+function tankUpdate(dt){
+  T+=dt;TANK.time+=dt;
+  if(TANK.bannerT>0){TANK.bannerT-=dt;if(TANK.bannerT<=0)$('tankBanner').classList.remove('on')}
+  TANK.shake*=Math.exp(-dt*5);
+  if(TANK.streakT>0){TANK.streakT-=dt;if(TANK.streakT<=0)TANK.streak=0}
+  const p=TANK.p;
+  // waves
+  if(TANK.overT<0){
+    if(TANK.queue>0){
+      TANK.spawnT-=dt;
+      const alive=TANK.enemies.filter(e=>!e.dead).length;
+      if(TANK.spawnT<=0&&alive<tkCfg().cap){spawnTankEnemy();TANK.queue--;TANK.spawnT=1.1}
+    }else if(!TANK.enemies.some(e=>!e.dead)){
+      if(!TANK.between){ // wave just cleared: bonus once, then breather
+        TANK.between=true;TANK.waveT=2.4;
+        const bonus=Math.round(150*tkCfg().mul);TANK.score+=bonus;
+        p.hp=Math.min(p.maxhp,p.hp+12);
+        tkBanner('🎉 第 '+TANK.wave+' 波清除！','獎勵 +'+bonus+' 分・修復 +12・下一波即將來襲');
+        sfx('win');
+      }else{
+        TANK.waveT-=dt;
+        if(TANK.waveT<=0){TANK.between=false;tkWaveStart()}
+      }
+    }
+  }
+  // player
+  if(p&&!p.dead){
+    const inp=tkInput();
+    const spd=238*(p.speedT>0?1.45:1);
+    p.vx+=(inp.mx*spd-p.vx)*Math.min(1,dt*7);
+    p.vy+=(inp.my*spd-p.vy)*Math.min(1,dt*7);
+    if(Math.hypot(inp.mx,inp.my)>.12)p.a=tkTurnToward(p.a,Math.atan2(inp.my,inp.mx),dt*6.5);
+    p.x+=p.vx*dt;p.y+=p.vy*dt;tkCollide(p);
+    const target=tkNearestEnemy();
+    // auto-aim leads a moving target a little, or strafing AI is unhittable
+    const aim=target?Math.atan2(target.y+target.vy*Math.hypot(target.x-p.x,target.y-p.y)/580*.85-p.y,
+      target.x+target.vx*Math.hypot(target.x-p.x,target.y-p.y)/580*.85-p.x):p.a;
+    p.tur=tkTurnToward(p.tur,aim,dt*9);
+    p.cool-=dt;
+    if(inp.fire&&p.cool<=0&&TANK.overT<0){tankFire(p);p.cool=p.dualT>0?.46:.38}
+    for(const k of['shieldT','dualT','speedT','invuln'])if(p[k]>0)p[k]-=dt;
+    if(p.flash>0)p.flash-=dt;
+  }
+  for(const e of TANK.enemies){if(e.flash>0)e.flash-=dt;if(!e.dead)tkEnemyAI(e,dt)}
+  // tank-tank separation
+  const all=[p,...TANK.enemies].filter(t=>t&&!t.dead&&t.spawnT<=0);
+  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){
+    const a=all[i],b=all[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=a.r+b.r;
+    if(d>0&&d<min){const push=(min-d)/2,ux=dx/d,uy=dy/d;
+      a.x-=ux*push;a.y-=uy*push;b.x+=ux*push;b.y+=uy*push;tkCollide(a);tkCollide(b)}
+  }
+  for(const b of TANK.bullets){b.life-=dt;if(b.life<=0)b.dead=true;else tkBulletStep(b,dt)}
+  TANK.bullets=TANK.bullets.filter(b=>!b.dead);
+  TANK.enemies=TANK.enemies.filter(e=>!e.dead);
+  // pickups
+  TANK.pickT-=dt;
+  if(TANK.pickT<=0){TANK.pickT=rand(8,12);
+    if(TANK.pickups.length<2&&p&&!p.dead){
+      for(let k=0;k<16;k++){const x=rand(60,TANK.aw-60),y=rand(60,TANK.ah-60);
+        if(!tkInWall(x,y,24)&&Math.hypot(x-p.x,y-p.y)>120){tkDropPickup(x,y);break}}
+    }}
+  for(const pk of TANK.pickups){
+    pk.t-=dt;
+    if(p&&!p.dead&&Math.hypot(pk.x-p.x,pk.y-p.y)<p.r+18){pk.t=0;pk.got=true;tkApplyPickup(pk)}
+  }
+  TANK.pickups=TANK.pickups.filter(pk=>pk.t>0&&!pk.got);
+  for(const pt of TANK.parts){pt.life-=dt;pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.vx*=Math.exp(-dt*2.4);pt.vy*=Math.exp(-dt*2.4);if(pt.ring)pt.r+=260*dt}
+  TANK.parts=TANK.parts.filter(pt=>pt.life>0);
+  for(const f of TANK.floats){f.t-=dt;f.y-=34*dt}
+  TANK.floats=TANK.floats.filter(f=>f.t>0);
+  audioUpdate(dt);
+  if(TANK.overT>0){
+    TANK.overT-=dt;
+    if(TANK.overT<=0)tankGameOver();
+  }
+}
+function tankGameOver(){
+  mode='tankover';document.body.classList.add('tankover');
+  const prev=tankSaveBest();
+  $('tkOverT').textContent='坦克被擊毀';
+  $('tkOverP').textContent=tkCfg().n.replace(/^\S+ /,'')+'難度・撐到第 '+TANK.wave+' 波・存活 '+fmtT(TANK.time);
+  $('tkOverBest').textContent=TANK.newBest?('🏆 新紀錄！'+TANK.score.toLocaleString()+' 分')
+    :(prev?'最佳紀錄 '+prev.score.toLocaleString()+' 分（第 '+prev.wave+' 波）':'');
+  const acc=TANK.shots?Math.round(TANK.hits/TANK.shots*100):0;
+  const st=[['最終分數',TANK.score.toLocaleString()],['擊毀紅軍',TANK.kills+' 台'],['撐到波次','第 '+TANK.wave+' 波'],
+    ['最高連殺',TANK.bestStreak+' 連殺'],['存活時間',fmtT(TANK.time)],['命中率',acc+'%（'+TANK.hits+'/'+TANK.shots+'）']];
+  const box=$('tkOverStats');box.textContent='';
+  for(const[k,v]of st){const d=document.createElement('div');d.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(b);box.append(d)}
+  sfx('lose');show('tankOverOv');
+}
+const tkLast={};
+function tankHudUpdate(force){
+  const p=TANK.p;if(!p)return;
+  const set=(id,v)=>{if(force||tkLast[id]!==v){tkLast[id]=v;$(id).textContent=v}};
+  set('tkHpNum',String(Math.max(0,Math.ceil(p.hp))));
+  const hpPct=Math.round(clamp(p.hp/p.maxhp,0,1)*100);
+  if(force||tkLast.hpPct!==hpPct){tkLast.hpPct=hpPct;const f=$('tkHpFill');f.style.width=hpPct+'%';f.classList.toggle('low',hpPct<30)}
+  set('tkWave','第 '+Math.max(1,TANK.wave)+' 波');
+  const left=TANK.queue+TANK.enemies.filter(e=>!e.dead).length;
+  set('tkWaveSub','敵人 '+left+'・'+fmtT(TANK.time));
+  set('tkScore',TANK.score.toLocaleString());
+  set('tkDiffName',tkCfg().n);
+  const buffs=[];
+  if(p.dualT>0)buffs.push('⫯ 雙炮 '+Math.ceil(p.dualT)+'s');
+  if(p.shieldT>0)buffs.push('🛡 護盾 '+Math.ceil(p.shieldT)+'s');
+  if(p.speedT>0)buffs.push('⚡ 加速 '+Math.ceil(p.speedT)+'s');
+  set('tkBuff',buffs.length?buffs.join('・'):'炮塔自動瞄準・虛線彈道');
+  set('tkStreak',TANK.streak>1?('🔥 連殺 ×'+TANK.streak):('擊毀 '+TANK.kills+' 台'));
+}
+
+function tkAdaptArena(){
+  const port=VH>VW*1.05,naw=port?700:800,nah=port?1040:460;
+  if(naw===TANK.aw&&nah===TANK.ah)return;
+  const fx=naw/TANK.aw,fy=nah/TANK.ah;
+  for(const w of TANK.walls){w.x*=fx;w.w*=fx;w.y*=fy;w.h*=fy}
+  const mv=t=>{if(t){t.x*=fx;t.y*=fy}};
+  mv(TANK.p);TANK.enemies.forEach(mv);TANK.pickups.forEach(mv);TANK.parts.forEach(mv);TANK.floats.forEach(mv);
+  for(const b of TANK.bullets){b.x*=fx;b.y*=fy;b.vx*=fx;b.vy*=fy;
+    const l=Math.hypot(b.vx,b.vy)||1;b.vx=b.vx/l*580;b.vy=b.vy/l*580}
+  TANK.aw=naw;TANK.ah=nah;
+  if(TANK.p)tkCollide(TANK.p);TANK.enemies.forEach(tkCollide);
+}
+function tkView(){
+  const topReserve=(VW>VH&&VH<500)?92:114;
+  const scale=Math.min((VW-16)/TANK.aw,(VH-topReserve-10)/TANK.ah);
+  const w=TANK.aw*scale,h=TANK.ah*scale;
+  return{scale,x:(VW-w)/2,y:topReserve+(VH-topReserve-h)/2,w,h};
+}
+function tkDrawTank(t){
+  const enemy=t.enemy;
+  ctx.save();ctx.translate(t.x,t.y);
+  if(t.spawnT>0){ctx.globalAlpha=.55+.3*Math.sin(T*14);ctx.strokeStyle='rgba(255,93,93,.9)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,t.r+12+Math.sin(T*10)*3,0,TAU);ctx.stroke()}
+  if(!enemy){ctx.strokeStyle='rgba(57,208,255,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,t.r+9+Math.sin(T*4)*2,0,TAU);ctx.stroke()}
+  if(t.shieldT>0){ctx.strokeStyle='rgba(57,208,255,.85)';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(0,0,t.r+13,0,TAU);ctx.stroke();
+    ctx.fillStyle='rgba(57,208,255,.12)';ctx.fill()}
+  // hull + tracks
+  ctx.save();ctx.rotate(t.a);
+  ctx.fillStyle='rgba(0,0,0,.35)';rr(-27,-21+4,54,42,9);ctx.fill();
+  ctx.fillStyle='#232a38';rr(-28,-24,56,13,6);ctx.fill();rr(-28,11,56,13,6);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.22)';
+  for(let k=-3;k<=3;k++){ctx.fillRect(k*8-2,-23,4,11);ctx.fillRect(k*8-2,12,4,11)}
+  const hull=t.flash>0?'#ffffff':enemy?'#c93a3a':'#2f7fe0';
+  ctx.fillStyle=hull;rr(-26,-17,52,34,8);ctx.fill();
+  ctx.fillStyle=enemy?'#8f2424':'#1d5aa8';rr(-26,-17,14,34,8);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='900 13px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(enemy?'紅':'藍',-14,1);
+  ctx.restore();
+  // turret + barrel(s)
+  ctx.save();ctx.rotate(t.tur);
+  const dual=!enemy&&t.dualT>0;
+  ctx.fillStyle='#aeb9cc';
+  if(dual){rr(8,-15,34,9,4);ctx.fill();rr(8,6,34,9,4);ctx.fill()}
+  else{rr(8,-5.5,36,11,5);ctx.fill()}
+  ctx.fillStyle=enemy?'#e05252':'#39a7ff';ctx.beginPath();ctx.arc(0,0,16,0,TAU);ctx.fill();
+  ctx.fillStyle=enemy?'#a52c2c':'#1d6fc4';ctx.beginPath();ctx.arc(-3,-3,10,0,TAU);ctx.fill();
+  ctx.fillStyle='#ffd23d';ctx.fillRect(-6,-6,12,12); // blocky driver hatch, house style
+  ctx.fillStyle='#141821';ctx.fillRect(-3,-2,2.6,3.4);ctx.fillRect(1.4,-2,2.6,3.4);
+  ctx.restore();
+  ctx.restore();
+  // hp bar
+  const w=52,pct=clamp(t.hp/t.maxhp,0,1);
+  ctx.fillStyle='rgba(0,0,0,.55)';rr(t.x-w/2,t.y-t.r-16,w,7,3.5);ctx.fill();
+  ctx.fillStyle=enemy?'#ff5d5d':'#5ee08a';if(pct>0){rr(t.x-w/2+1,t.y-t.r-15,(w-2)*pct,5,2.5);ctx.fill()}
+}
+function tkPreview(){
+  const p=TANK.p;if(!p||p.dead||TANK.overT>=0)return;
+  let x=p.x+Math.cos(p.tur)*42,y=p.y+Math.sin(p.tur)*42;
+  let vx=Math.cos(p.tur),vy=Math.sin(p.tur),bounces=0;
+  const pts=[{x,y}];let travelled=0;
+  while(travelled<620){
+    const px=x,py=y;x+=vx*7;y+=vy*7;travelled+=7;
+    let nx=0,ny=0,hit=false;
+    if(x<8){x=8;nx=1;hit=true}else if(x>TANK.aw-8){x=TANK.aw-8;nx=-1;hit=true}
+    if(y<8){y=8;ny=1;hit=true}else if(y>TANK.ah-8){y=TANK.ah-8;ny=-1;hit=true}
+    if(!hit){const w=tkInWall(x,y,3);
+      if(w){hit=true;
+        if(px<=w.x-2)nx=-1;else if(px>=w.x+w.w+2)nx=1;
+        else if(py<=w.y-2)ny=-1;else if(py>=w.y+w.h+2)ny=1;
+        else if(Math.min(Math.abs(x-w.x),Math.abs(x-w.x-w.w))<Math.min(Math.abs(y-w.y),Math.abs(y-w.y-w.h)))nx=x<w.x+w.w/2?-1:1;
+        else ny=y<w.y+w.h/2?-1:1;
+        if(nx)x=nx<0?w.x-4:w.x+w.w+4;if(ny)y=ny<0?w.y-4:w.y+w.h+4;
+      }}
+    if(hit){
+      pts.push({x,y});
+      if(bounces>=1)break;
+      bounces++;if(nx)vx=Math.abs(vx)*nx;if(ny)vy=Math.abs(vy)*ny;
+      continue;
+    }
+    let stop=false;
+    for(const e of TANK.enemies){if(!e.dead&&e.spawnT<=0&&Math.hypot(e.x-x,e.y-y)<e.r+4){stop=true;break}}
+    if(stop){pts.push({x,y});break}
+  }
+  pts.push({x,y});
+  ctx.save();ctx.strokeStyle='rgba(125,215,255,.55)';ctx.lineWidth=2.4;ctx.setLineDash([7,8]);
+  ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+  for(let k=1;k<pts.length;k++)ctx.lineTo(pts[k].x,pts[k].y);
+  ctx.stroke();ctx.setLineDash([]);
+  const end=pts[pts.length-1];
+  ctx.strokeStyle='rgba(125,215,255,.8)';ctx.beginPath();ctx.arc(end.x,end.y,7,0,TAU);ctx.stroke();
+  ctx.restore();
+}
+function renderTank(){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.fillStyle='#06101f';ctx.fillRect(0,0,VW,VH);
+  const v=tkView();
+  const sx=(Math.random()-.5)*TANK.shake,sy=(Math.random()-.5)*TANK.shake;
+  ctx.save();ctx.translate(v.x+sx,v.y+sy);ctx.scale(v.scale,v.scale);
+  // arena floor: dark grid, red half / blue half tint
+  ctx.fillStyle='#101c2e';ctx.fillRect(0,0,TANK.aw,TANK.ah);
+  ctx.fillStyle='rgba(255,60,60,.05)';ctx.fillRect(0,0,TANK.aw,TANK.ah/2);
+  ctx.fillStyle='rgba(57,160,255,.06)';ctx.fillRect(0,TANK.ah/2,TANK.aw,TANK.ah/2);
+  ctx.strokeStyle='rgba(140,190,230,.13)';ctx.lineWidth=1;ctx.beginPath();
+  for(let x=40;x<TANK.aw;x+=40){ctx.moveTo(x,0);ctx.lineTo(x,TANK.ah)}
+  for(let y=40;y<TANK.ah;y+=40){ctx.moveTo(0,y);ctx.lineTo(TANK.aw,y)}
+  ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.2)';ctx.setLineDash([10,10]);ctx.beginPath();
+  ctx.moveTo(0,TANK.ah/2);ctx.lineTo(TANK.aw,TANK.ah/2);ctx.stroke();ctx.setLineDash([]);
+  // walls
+  for(const w of TANK.walls){
+    ctx.fillStyle='rgba(0,0,0,.45)';rr(w.x+4,w.y+6,w.w,w.h,7);ctx.fill();
+    ctx.fillStyle='#46536b';rr(w.x,w.y,w.w,w.h,7);ctx.fill();
+    ctx.fillStyle='#5b6b88';rr(w.x+3,w.y+3,w.w-6,Math.max(4,w.h*.32),5);ctx.fill();
+    ctx.strokeStyle='rgba(125,215,255,.4)';ctx.lineWidth=2;rr(w.x,w.y,w.w,w.h,7);ctx.stroke();
+  }
+  // pickups
+  for(const pk of TANK.pickups){
+    const info=TK_PICKUPS[pk.type],bob=Math.sin(T*4+pk.x)*3;
+    if(pk.t<3&&(T*4)%1<.45)continue;
+    ctx.save();ctx.translate(pk.x,pk.y+bob);
+    ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(0,16-bob,17,6,0,0,TAU);ctx.fill();
+    ctx.fillStyle=info.col;ctx.beginPath();ctx.arc(0,0,18,0,TAU);ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
+    ctx.font='17px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(info.icon,0,1);
+    ctx.font='800 12px system-ui,sans-serif';ctx.fillStyle='#fff';
+    ctx.strokeStyle='rgba(0,0,0,.7)';ctx.lineWidth=3;ctx.strokeText(info.n,0,28);ctx.fillText(info.n,0,28);
+    ctx.restore();
+  }
+  tkPreview();
+  for(const e of TANK.enemies)if(!e.dead)tkDrawTank(e);
+  if(TANK.p&&!TANK.p.dead)tkDrawTank(TANK.p);
+  // shells with tracers
+  for(const b of TANK.bullets){
+    ctx.strokeStyle=b.from==='p'?'rgba(125,215,255,.75)':'rgba(255,110,110,.8)';
+    ctx.lineWidth=3.4;ctx.beginPath();
+    ctx.moveTo(b.x-b.vx*.045,b.y-b.vy*.045);ctx.lineTo(b.x,b.y);ctx.stroke();
+    ctx.fillStyle=b.bounces?'#aee3ff':'#fff3c0';
+    ctx.beginPath();ctx.arc(b.x,b.y,5,0,TAU);ctx.fill();
+  }
+  for(const pt of TANK.parts){
+    ctx.globalAlpha=clamp(pt.life*1.8,0,1);
+    if(pt.ring){ctx.strokeStyle=pt.col;ctx.lineWidth=4;ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,TAU);ctx.stroke()}
+    else{ctx.fillStyle=pt.col;ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,TAU);ctx.fill()}
+  }
+  ctx.globalAlpha=1;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const f of TANK.floats){
+    ctx.globalAlpha=clamp(f.t,0,1);ctx.font='900 19px system-ui,sans-serif';
+    ctx.strokeStyle='rgba(0,0,0,.75)';ctx.lineWidth=4;ctx.strokeText(f.txt,f.x,f.y);
+    ctx.fillStyle=f.col;ctx.fillText(f.txt,f.x,f.y);
+  }
+  ctx.globalAlpha=1;
+  // border
+  ctx.strokeStyle='rgba(125,215,255,.65)';ctx.lineWidth=4;ctx.strokeRect(2,2,TANK.aw-4,TANK.ah-4);
+  ctx.restore();
+  // vignette
+  const g=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.38,VW/2,VH/2,Math.hypot(VW,VH)*.62);
+  g.addColorStop(0,'rgba(0,0,10,0)');g.addColorStop(1,'rgba(0,0,12,.45)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
+}
+$('tankBtn').addEventListener('click',openTankSetup);
+$('tkBackBtn').addEventListener('click',()=>exitTank('menu'));
+$('tkStartBtn').addEventListener('click',startTank);
+$('tkAgainBtn').addEventListener('click',startTank);
+$('tkDiffBtn').addEventListener('click',()=>exitTank('setup'));
+$('tkOverMenuBtn').addEventListener('click',()=>exitTank('menu'));
+$('tkPauseMenuBtn').addEventListener('click',()=>exitTank('menu'));
+$('tkResumeBtn').addEventListener('click',tankPauseToggle);
+$('tkRestartBtn').addEventListener('click',startTank);
+$('tkPauseBtn').addEventListener('click',tankPauseToggle);
+$('tkSoundBtn').addEventListener('click',()=>{setSound(!sound);$('tkSoundBtn').textContent='音效：'+(sound?'開':'關')});
+{
+  const bf=$('bFire');
+  const on=e=>{e.preventDefault();setTouch();TANK.fireHeld=true;bf.classList.add('on');try{bf.setPointerCapture(e.pointerId)}catch(_){}};
+  const off=()=>{TANK.fireHeld=false;bf.classList.remove('on')};
+  bf.addEventListener('pointerdown',on);
+  for(const t of['pointerup','pointercancel','lostpointercapture'])bf.addEventListener(t,off);
+  window.addEventListener('blur',off);
+}
+
+
 /* ---------- flow ---------- */
 function show(id){$(id).classList.remove('hide')}
 function hide(id){$(id).classList.add('hide')}
@@ -4406,6 +5175,7 @@ function respawn(){
   toast('每日通緝令・90 秒賺 $'+DAILY.target.toLocaleString()+'・賞金 ×'+DAILY.mult);
 }
 function togglePause(){
+  if(mode==='tank'||mode==='tankpause'){tankPauseToggle();return}
   if(MP.active&&(mode==='play'||mode==='pause')){toast('多人對戰不能暫停，倒數不會等你');return}
   if(mode==='play'){mode='pause';show('pauseOv')}
   else if(mode==='pause'){mode='play';hide('pauseOv');cv.focus()}
@@ -4457,13 +5227,13 @@ $('audioBtn').addEventListener('click',()=>{if(!sound)setSound(true);else audioI
 $('soundBtn').addEventListener('click',()=>setSound(!sound));
 $('muteBtn').addEventListener('click',()=>{setSound(!sound);cv.focus()});
 setSound(sound,true);updateDailyCard();syncMenuTut();
-document.querySelectorAll('button').forEach(b=>{if(!['audioBtn','soundBtn','muteBtn','startBtn','againBtn','tutBtn','tutNext','tutSkip'].includes(b.id))b.addEventListener('click',()=>sfx('click'))});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play'&&!MP.active)togglePause()});
+document.querySelectorAll('button').forEach(b=>{if(!['audioBtn','soundBtn','muteBtn','startBtn','againBtn','tutBtn','tutNext','tutSkip','bFire','tkStartBtn','tkAgainBtn'].includes(b.id))b.addEventListener('click',()=>sfx('click'))});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play'&&!MP.active)togglePause();else if(document.hidden&&mode==='tank')tankPauseToggle()});
 
 /* ---------- input ---------- */
 window.addEventListener('keydown',e=>{
   if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')){if(e.code==='Escape')e.target.blur();return}
-  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)&&mode==='play')e.preventDefault();
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)&&(mode==='play'||mode==='tank'))e.preventDefault();
   if(e.repeat)return;keys[e.code]=true;
   if(mode==='play'&&(e.code==='KeyE'||e.code==='KeyF'))usePressed=true;
   if(e.code==='KeyP'||e.code==='Escape')togglePause();
@@ -4476,14 +5246,14 @@ if((window.matchMedia&&matchMedia('(pointer: coarse)').matches)||'ontouchstart' 
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse')return;setTouch();
-  if(mode!=='play')return;
-  if(ONE.on&&P.car&&!tilt.on){ // one-finger swipe steering (anywhere on canvas)
+  if(mode!=='play'&&mode!=='tank')return;
+  if(mode==='play'&&ONE.on&&P.car&&!tilt.on){ // one-finger swipe steering (anywhere on canvas)
     if(ONE.active)return;
     ONE.active=true;ONE.id=e.pointerId;ONE.lx=e.clientX;$('joyTip').style.opacity=0;
     try{cv.setPointerCapture(e.pointerId)}catch(_){}
     return;
   }
-  if(joy.active||e.clientX>VW*.6||(tilt.on&&P.car))return;
+  if(joy.active||e.clientX>VW*.6||(mode==='play'&&tilt.on&&P.car))return;
   joy.active=true;joy.id=e.pointerId;joy.bx=e.clientX;joy.by=e.clientY;joy.dx=joy.dy=joy.m=0;
   const el=$('joy');el.style.left=joy.bx+'px';el.style.top=joy.by+'px';el.style.display='block';$('knob').style.transform='';$('joyTip').style.opacity=0;
   try{cv.setPointerCapture(e.pointerId)}catch(_){}
@@ -4529,6 +5299,7 @@ function resize(){
   miniSize=Math.round(land?clamp(VH*.24,76,96):VW<640?Math.round(clamp(VW*.23,72,90)):Math.max(104,Math.min(170,Math.min(VW,VH)*.3)));
   $('pauseBtn').style.top=$('muteBtn').style.top=(SAFE.t+(land?8:12)+miniSize+(land?8:10))+'px';
   $('bTilt').style.top=$('bCal').style.top=(SAFE.t+(land?8:12)+miniSize+(land?52:62))+'px';
+  if(mode.startsWith('tank')&&TANK.started)tkAdaptArena();
 }
 window.addEventListener('resize',resize);resize();
 cam.x=P.x;cam.y=P.y;cam.z=clamp(Math.min(VW,VH)/600,.6,1.4)*1.2;
@@ -4540,15 +5311,16 @@ function frame(now){
   SLOW.scale=SLOW.t>0?.35:1;
   if(SLOW.t>0)SLOW.t-=raw;
   const dt=raw*SLOW.scale;
-  if(mode==='play'||mode==='menu'||mode==='over'){update(dt)}
+  if(mode==='tank'){tankUpdate(raw)}
+  else if(mode==='play'||mode==='menu'||mode==='over'){update(dt)}
   if(mode==='pause'||mode==='upgrade')audioUpdate(0);
   if(mode==='play'||mode==='upgrade'||mode==='over')flyUpdate(raw);
-  cameraUpdate(mode==='pause'?0:dt);arApplyParallax();
+  if(!mode.startsWith('tank')){cameraUpdate(mode==='pause'?0:dt);arApplyParallax()}
   render();hud();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__game={isNewbie,get giftClaimed(){return giftClaimed},qrMatrix,drawQr,drawQrPoster,shareQrPoster,openQr,closeQr,entryUrl,ENTRY_URL,get lastQrMode(){return lastQrMode},STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},ONE,setOneFinger,syncOneBtn,CAMVIEW,setCamView,syncCamBtn,chaseOn,chaseProject,chaseSetup,CH,renderChase,EQ,EQUIP,equipBonus,equipUnlocked,equipReqText,equipSummary,setEquip,cleanEquipCode,dexCount,SHOW,openShowroom,closeShowroom,renderShowroom,drawShowroom,drawShowCar,showPhoto,AR,toggleAR,enableAR,disableAR,arPhoto,arOrient,syncArBtn,SLOW,triggerSlowmo,flyCash,spawnCashFly,toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
+window.__game={isNewbie,get giftClaimed(){return giftClaimed},qrMatrix,drawQr,drawQrPoster,shareQrPoster,openQr,closeQr,entryUrl,ENTRY_URL,get lastQrMode(){return lastQrMode},STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},ONE,setOneFinger,syncOneBtn,CAMVIEW,setCamView,syncCamBtn,chaseOn,chaseProject,chaseSetup,CH,renderChase,EQ,EQUIP,equipBonus,equipUnlocked,equipReqText,equipSummary,setEquip,cleanEquipCode,dexCount,SHOW,openShowroom,closeShowroom,renderShowroom,drawShowroom,drawShowCar,showPhoto,AR,toggleAR,enableAR,disableAR,arPhoto,arOrient,syncArBtn,SLOW,triggerSlowmo,flyCash,spawnCashFly,toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen},TANK,TK_DIFFS,openTankSetup,startTank,exitTank,tankPauseToggle,tankFire,spawnTankEnemy,tankBest,tankSetDiff,renderTank,tkAdaptArena};
 }
 </script>
 </body>
