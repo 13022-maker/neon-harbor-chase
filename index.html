@@ -1796,7 +1796,7 @@ function triggerSlowmo(){
    heading; walking/driving input becomes camera-relative (up =
    forward). Tutorial forces top-down so its steps stay readable;
    the menu background also stays top-down. Choice is remembered. */
-const CAMVIEW={mode:'top',yaw:0};
+const CAMVIEW={mode:'top',yaw:0,yawVel:0,hRate:0,prevTarget:null};
 try{if(localStorage.getItem('nh_camview')==='chase')CAMVIEW.mode='chase'}catch(e){}
 function chaseOn(){return CAMVIEW.mode==='chase'&&mode!=='menu'&&!TUT.active}
 function syncCamBtn(){
@@ -1807,7 +1807,7 @@ function syncCamBtn(){
 }
 function setCamView(v,quiet){
   CAMVIEW.mode=v==='chase'?'chase':'top';
-  if(CAMVIEW.mode==='chase')CAMVIEW.yaw=P.car?P.car.a:P.a; // snap: no swing on switch
+  if(CAMVIEW.mode==='chase'){CAMVIEW.yaw=P.car?P.car.a:P.a;CAMVIEW.yawVel=0;CAMVIEW.hRate=0;CAMVIEW.prevTarget=null} // snap: no swing on switch
   try{localStorage.setItem('nh_camview',CAMVIEW.mode)}catch(e){}
   syncCamBtn();
   if(!quiet)toast(CAMVIEW.mode==='chase'
@@ -2469,12 +2469,30 @@ function tutCamShiftPx(){
   return Math.max(0,VH/2-want);
 }
 function cameraUpdate(dt){
-  if(chaseOn()&&dt>0){ // yaw eases behind the heading (slower on foot: less motion sickness)
+  if(chaseOn()&&dt>0){ // yaw follows the heading on a critically damped spring:
+    // no initial whip (the old exponential ease peaked at ~300deg/s driving),
+    // no overshoot oscillation, and a small deadband so straight-line
+    // heading wobble never moves the camera. 90deg still settles in ~1.2-1.6s.
     const sp=Math.hypot(P.car?P.car.vx:P.vx,P.car?P.car.vy:P.vy);
     if(P.car||sp>35){
-      const target=P.car?P.car.a:P.a,rate=P.car?3.4:2.1;
-      CAMVIEW.yaw+=angDiff(CAMVIEW.yaw,target)*(1-Math.exp(-dt*rate));
-    }
+      const target=P.car?P.car.a:P.a,w=P.car?3.3:2.6,dz=P.car?.03:.04;
+      // heading-rate feedforward: in a sustained turn the spring goal
+      // leads the heading so the camera does not lag sideways; gated
+      // down for large step changes so it cannot add whip/overshoot.
+      if(CAMVIEW.prevTarget!=null&&dt>0){
+        const raw=clamp(angDiff(CAMVIEW.prevTarget,target)/dt,-2.2,2.2);
+        CAMVIEW.hRate+=(raw-CAMVIEW.hRate)*(1-Math.exp(-dt*8));
+      }
+      CAMVIEW.prevTarget=target;
+      const diff=angDiff(CAMVIEW.yaw,target);
+      const eff=Math.sign(diff)*Math.max(0,Math.abs(diff)-dz);
+      const lead=CAMVIEW.hRate*(2/w)*.85*clamp(1-Math.abs(diff)/1.2,.25,1)*clamp(Math.abs(eff)/.25,0,1);
+      const goal=CAMVIEW.yaw+eff+lead,h=Math.min(dt,.05);
+      const A=CAMVIEW.yaw-goal,B=CAMVIEW.yawVel+w*A,e=Math.exp(-w*h);
+      CAMVIEW.yaw=goal+(A+B*h)*e;
+      const vmax=P.car?1.9:1.5;
+      CAMVIEW.yawVel=clamp((B-w*(A+B*h))*e,-vmax,vmax);
+    }else CAMVIEW.yawVel*=Math.exp(-dt*6);
   }
   const F=focus(),vx=P.car?P.car.vx:P.vx,vy=P.car?P.car.vy:P.vy;
   let tx=F.x+vx*.45,ty=F.y+vy*.45;
@@ -2817,17 +2835,26 @@ function drawMinimap(){
    behind the heading. Ground/buildings are projected polygons,
    people are billboards, cars are oriented boxes; everything is
    painter-sorted by depth and culled to the view cone. */
-const CH={ready:false,yaw:0,fx:1,fy:0,rx:0,ry:1,cx:0,cy:0,h:50,focal:500,horizon:200,centerX:0,back:112,groundY:0};
+const CH={ready:false,yaw:0,fx:1,fy:0,rx:0,ry:1,cx:0,cy:0,h:50,focal:500,horizon:200,centerX:0,back:112,groundY:0,sfS:0,backS:112,focalS:0,lastT:0};
 function chaseSetup(){
   const F=focus(),port=VH>VW,driving=!!P.car;
-  const sf=driving?Math.min(1,Math.hypot(P.car.vx,P.car.vy)/430):0;
+  // speed factor, camera distance and focal length are low-passed so
+  // acceleration/braking does not make the frame breathe; the speed
+  // FOV widening itself is gentler than before (.13 -> .055).
+  const now=performance.now()/1000,sdt=CH.lastT?Math.min(.1,Math.max(0,now-CH.lastT)):0;CH.lastT=now;
+  const sfT=driving?Math.min(1,Math.hypot(P.car.vx,P.car.vy)/430):0;
+  CH.sfS+=(sfT-CH.sfS)*(sdt?1-Math.exp(-sdt*1.8):1);
+  const sf=CH.sfS;
   CH.yaw=CAMVIEW.yaw;CH.fx=Math.cos(CH.yaw);CH.fy=Math.sin(CH.yaw);CH.rx=-CH.fy;CH.ry=CH.fx;
-  CH.back=driving?148+38*sf:112;
-  CH.focal=Math.max(VH*.88,VW*.52)*(1+.13*sf); // speed widens the FOV
-  CH.horizon=VH*(port?.35:.33)+(Math.random()-.5)*cam.shake+(AR.on?AR.py*.5:0);
+  const backT=driving?148+22*sf:112;
+  CH.backS+=(backT-CH.backS)*(sdt?1-Math.exp(-sdt*2.2):1);CH.back=CH.backS;
+  const focalT=Math.max(VH*.88,VW*.52)*(1+.055*sf);
+  if(!CH.focalS)CH.focalS=focalT;
+  CH.focalS+=(focalT-CH.focalS)*(sdt?1-Math.exp(-sdt*2.2):1);CH.focal=CH.focalS;
+  CH.horizon=VH*(port?.35:.33)+(Math.random()-.5)*cam.shake*.45+(AR.on?AR.py*.5:0);
   CH.groundY=VH*(port?.765:.80);
   CH.h=(CH.groundY-CH.horizon)*CH.back/CH.focal; // player feet land on groundY
-  CH.centerX=VW/2+(Math.random()-.5)*cam.shake+(AR.on?AR.px*.5:0);
+  CH.centerX=VW/2+(Math.random()-.5)*cam.shake*.45+(AR.on?AR.px*.5:0);
   CH.cx=F.x-CH.fx*CH.back;CH.cy=F.y-CH.fy*CH.back;CH.ready=true;
   return CH;
 }
@@ -3673,7 +3700,7 @@ function mpStartRun(){
   if(P.car){P.car.hb=true;P.car=null}
   P.x=b.x+70+MP.slot*58;P.y=b.y+9;P.a=0;P.vx=P.vy=0;P.cash=0;P.hp=100;P.down=0;
   spawnSeatCar(P.x,P.y-21);
-  cam.x=P.x;cam.y=P.y;CAMVIEW.yaw=0;
+  cam.x=P.x;cam.y=P.y;CAMVIEW.yaw=0;CAMVIEW.yawVel=0;CAMVIEW.hRate=0;CAMVIEW.prevTarget=null;
   MP.phase='play';MP.sendT=0;MP.hitCd=0;MP.hitRecvCd=0;
   toast('👥 多人對戰開始！90 秒賺 $'+DAILY.target.toLocaleString()+'，撞對手搶現金');
   sfx('alarm');mpRenderRank();cv.focus();
@@ -4370,7 +4397,7 @@ function respawn(){
   P.cash=0;jobs=0;maxStars=0;crimes=0;runT=0;lastHitT=-9;hurtT=0;
   let b=pick(blocks);for(let k=0;k<20&&Math.hypot(b.x-P.x,b.y-P.y)<900;k++)b=pick(blocks);
   P.x=b.x+B/2;P.y=b.y+9;P.a=0;P.vx=P.vy=0;P.hp=100;P.down=0;
-  cam.x=P.x;cam.y=P.y;CAMVIEW.yaw=0;
+  cam.x=P.x;cam.y=P.y;CAMVIEW.yaw=0;CAMVIEW.yawVel=0;CAMVIEW.hRate=0;CAMVIEW.prevTarget=null;
   fillWorld();
   spawnSeatCar(P.x,P.y-21); // seat car waits on the road beside the player
   hide('overOv');hide('pauseOv');hide('upOv');mode='play';
