@@ -94,6 +94,7 @@ body.tilt.incar #bGas,body.tilt.incar #bBrake{display:block}
 body.onefinger.incar #bBrake{display:block}
 body.onefinger.incar #joyTip{display:none}
 #oneBtn.on{background:var(--amber);color:#141821}
+#camBtn.on,#pauseCamBtn.on{background:#39d0ff;color:#0a2238}
 #arBtn.on{background:#39d0ff;color:#0a2238}
 #startRow #startBtn{flex:1.7}
 #startRow #arBtn{flex:1;font-size:16px;line-height:1.25;padding:4px 2px}
@@ -572,7 +573,7 @@ h1{font-size:34px}
     <p id="tutHint"></p>
     <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button><button class="go alt" id="arBtn">📷 AR 實景：關</button></div>
     <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button><button class="go alt" id="garageBtn">🚗 車庫</button><button class="go alt" id="terrBtn">🗺️ 地盤</button></div>
-    <div class="row" id="menuRow2"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button><button class="go alt" id="rankBtn">🏆 戰績</button><button class="go alt" id="oneBtn">☝️ 一指操作：關</button><button class="go alt" id="qrBtn">📱 QR 入局</button></div>
+    <div class="row" id="menuRow2"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button><button class="go alt" id="rankBtn">🏆 戰績</button><button class="go alt" id="oneBtn">☝️ 一指操作：關</button><button class="go alt" id="qrBtn">📱 QR 入局</button><button class="go alt" id="camBtn">🎥 視角：俯視</button></div>
     <p id="arNote">📷 AR 實景：用後鏡頭當背景，城市半透明疊在真實世界。影像只在本機顯示、不上傳；每次開啟遊戲預設關閉，要用再自己打開。</p>
     <p id="audioState" role="status">點「啟用聲音」測試；iPhone 若仍無聲，請關閉側邊靜音開關並調高音量。</p>
     <div class="keys">
@@ -658,7 +659,7 @@ h1{font-size:34px}
   <div class="card">
     <h1 style="font-size:34px">暫停中</h1>
     <div class="row"><button class="go" id="resumeBtn">繼續</button><button class="go alt" id="restartBtn">重新開始</button></div>
-    <div class="row"><button class="go alt" id="soundBtn">音效：開</button></div>
+    <div class="row"><button class="go alt" id="soundBtn">音效：開</button><button class="go alt" id="pauseCamBtn">🎥 視角：俯視</button></div>
     <div class="row arOnly"><button class="go alt" id="arPhotoBtnP">📸 AR 拍照（實景＋遊戲）</button></div>
     <div class="keys">
       <div><h2>電腦</h2>
@@ -1788,6 +1789,31 @@ function triggerSlowmo(){
   if(MP.active||mode!=='play'||SLOW.cd>0)return false;
   SLOW.t=.6;SLOW.cd=4;sfx('slowmo');return true;
 }
+/* ---------- camera view: top-down / third-person chase ----------
+   Chase is a 2.5D perspective projection of the same world (pure
+   rendering: gameplay, collision and spawning are untouched). The
+   camera sits behind/above the player and its yaw eases toward the
+   heading; walking/driving input becomes camera-relative (up =
+   forward). Tutorial forces top-down so its steps stay readable;
+   the menu background also stays top-down. Choice is remembered. */
+const CAMVIEW={mode:'top',yaw:0};
+try{if(localStorage.getItem('nh_camview')==='chase')CAMVIEW.mode='chase'}catch(e){}
+function chaseOn(){return CAMVIEW.mode==='chase'&&mode!=='menu'&&!TUT.active}
+function syncCamBtn(){
+  for(const id of['camBtn','pauseCamBtn']){const b=$(id);if(!b)continue;
+    b.textContent='🎥 視角：'+(CAMVIEW.mode==='chase'?'追尾':'俯視');
+    b.classList.toggle('on',CAMVIEW.mode==='chase')}
+  document.body.classList.toggle('chasecam',CAMVIEW.mode==='chase');
+}
+function setCamView(v,quiet){
+  CAMVIEW.mode=v==='chase'?'chase':'top';
+  if(CAMVIEW.mode==='chase')CAMVIEW.yaw=P.car?P.car.a:P.a; // snap: no swing on switch
+  try{localStorage.setItem('nh_camview',CAMVIEW.mode)}catch(e){}
+  syncCamBtn();
+  if(!quiet)toast(CAMVIEW.mode==='chase'
+    ?(TUT.active?'🎥 追尾視角：教學先用俯視，正式局自動切回追尾':'🎥 追尾視角：鏡頭在你背後，往上推就是往前')
+    :'🎥 俯視視角');
+}
 /* ---------- AR camera overlay (not WebXR) ----------
    Rear-camera video as background, game canvas semi-transparent on top.
    Video stays on-device (never uploaded). AR defaults OFF every load so
@@ -1949,13 +1975,17 @@ function readInput(dt){
       if(!y)o.th=tilt.brake?-1:1; // auto-throttle; brake button stops/reverses
     }
     else if(joy.active&&joy.m>.2){
-      const c=P.car,des=Math.atan2(joy.dy,joy.dx),d=angDiff(c.a,des);
+      const c=P.car,des=chaseOn()?CAMVIEW.yaw+Math.atan2(joy.dx,-joy.dy):Math.atan2(joy.dy,joy.dx),d=angDiff(c.a,des);
       if(Math.abs(d)<2.1){o.th=joy.m;o.st=clamp(d*2.2,-1,1)}
       else{o.th=-joy.m;o.st=clamp(-angDiff(c.a+Math.PI,des)*2.2,-1,1)}
     }
   }else{
     if(x||y){const l=Math.hypot(x,y);o.mx=x/l;o.my=y/l}
     if(joy.active&&joy.m>.12){o.mx=joy.dx*joy.m;o.my=joy.dy*joy.m;if(joy.m>.95)o.run=true}
+    if(chaseOn()&&(o.mx||o.my)){ // camera-relative: screen up = camera forward
+      const f={x:Math.cos(CAMVIEW.yaw),y:Math.sin(CAMVIEW.yaw)},r={x:-f.y,y:f.x};
+      const mx=r.x*o.mx-f.x*o.my,my=r.y*o.mx-f.y*o.my;o.mx=mx;o.my=my;
+    }
   }
   return o;
 }
@@ -2261,6 +2291,7 @@ function startTutorial(){
   document.body.classList.add('playing','tutorial');
   mode='play';cam.x=P.x;cam.y=P.y;cv.focus();
   tutGo(1);cam.y=P.y+tutCamShiftPx()/Math.max(.4,cam.z);
+  if(CAMVIEW.mode==='chase')toast('🎓 教學先用俯視看清楚，正式局自動切回追尾視角');
 }
 function exitTutorial(to){
   TUT.active=false;TUT.target=null;TUT.pick=null;TUT.skipArm=false;
@@ -2380,7 +2411,8 @@ function managers(dt){
 function spawnCashFly(wx,wy,amt){
   if(mode!=='play')return;
   const F=focus();if(wx==null){wx=F.x;wy=F.y}
-  const sx=VW/2+(wx-cam.x)*cam.z,sy=VH/2+(wy-cam.y)*cam.z;
+  let sx=VW/2+(wx-cam.x)*cam.z,sy=VH/2+(wy-cam.y)*cam.z;
+  if(chaseOn()){const pr=chaseProject(wx,wy,6);if(pr&&pr.d>10){sx=pr.x;sy=pr.y}else{sx=VW/2;sy=VH*.72}}
   const n=Math.min(14,Math.max(3,Math.round(amt/60)));
   for(let i=0;i<n&&flyCash.length<60;i++){
     flyCash.push({sx:sx+rand(-14,14),sy:sy+rand(-10,10),
@@ -2437,6 +2469,13 @@ function tutCamShiftPx(){
   return Math.max(0,VH/2-want);
 }
 function cameraUpdate(dt){
+  if(chaseOn()&&dt>0){ // yaw eases behind the heading (slower on foot: less motion sickness)
+    const sp=Math.hypot(P.car?P.car.vx:P.vx,P.car?P.car.vy:P.vy);
+    if(P.car||sp>35){
+      const target=P.car?P.car.a:P.a,rate=P.car?3.4:2.1;
+      CAMVIEW.yaw+=angDiff(CAMVIEW.yaw,target)*(1-Math.exp(-dt*rate));
+    }
+  }
   const F=focus(),vx=P.car?P.car.vx:P.vx,vy=P.car?P.car.vy:P.vy;
   let tx=F.x+vx*.45,ty=F.y+vy*.45;
   if(TUT.active&&mode!=='menu')ty+=tutCamShiftPx()/Math.max(.4,cam.z);
@@ -2680,7 +2719,13 @@ function drawObjective(){
 let arrowPos=null; /* last distance-badge centre, for layout tests */
 function drawArrow(){
   const t=objTarget();if(!t){arrowPos=null;return}
-  const z=cam.z,sx=VW/2+(t.x-cam.x)*z,sy=VH/2+(t.y-cam.y)*z,m=56;
+  const z=cam.z,m=56;let sx=VW/2+(t.x-cam.x)*z,sy=VH/2+(t.y-cam.y)*z;
+  if(chaseOn()){ // badge direction is camera-relative (up = ahead)
+    const F=focus(),rel=angDiff(CAMVIEW.yaw,Math.atan2(t.y-F.y,t.x-F.x));
+    const pr=chaseProject(t.x,t.y,10);
+    if(pr&&pr.d>30){sx=pr.x;sy=pr.y}
+    else{sx=VW/2+Math.sin(rel)*Math.max(VW,VH);sy=VH/2-Math.cos(rel)*Math.max(VW,VH)}
+  }
   if(sx>m&&sx<VW-m&&sy>m&&sy<VH-m){arrowPos=null;return}
   const dx=sx-VW/2,dy=sy-VH/2,k=Math.min((VW/2-m)/Math.abs(dx||1e-6),(VH/2-m)/Math.abs(dy||1e-6));
   let ax=VW/2+dx*k,ay=VH/2+dy*k;const a=Math.atan2(dy,dx);
@@ -2697,14 +2742,20 @@ function drawArrow(){
      at all, so a due-north target put the badge under the countdown
      panel. Search push-out candidates (4 directions per obstacle) for
      the nearest spot whose badge box overlaps nothing. */
-  const obs=[{left:SAFE.l+12,top:SAFE.t+12,right:SAFE.l+12+miniSize,bottom:SAFE.t+12+miniSize}];
+  const nowMs=performance.now();
+  if(drawArrow._obs&&nowMs-drawArrow._obsT<200&&drawArrow._obsW===VW&&drawArrow._obsH===VH){
+    var obs=drawArrow._obs;
+  }else{
+  var obs=[{left:SAFE.l+12,top:SAFE.t+12,right:SAFE.l+12+miniSize,bottom:SAFE.t+12+miniSize}];
   for(const id of['runHud','panel','obj','mpRank','combo','crime','toast','hint','bust','pauseBtn','muteBtn','bTilt','bCal','bUse','bAlt','bGas','bBrake','joyTip','tutCard']){
     const el=$(id);if(!el)continue;
     if(['combo','crime','toast','hint'].includes(id)&&!el.classList.contains('on'))continue;
     const cs=getComputedStyle(el);
     if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)continue;
     const r=el.getBoundingClientRect();
-    if(r.width>0&&r.height>0)obs.push(r);
+    if(r.width>0&&r.height>0)obs.push({left:r.left,top:r.top,right:r.right,bottom:r.bottom});
+  }
+  drawArrow._obs=obs;drawArrow._obsT=nowMs;drawArrow._obsW=VW;drawArrow._obsH=VH;
   }
   const PAD=26; /* badge radius 24 + 2px gap */
   const hits=(x,y)=>obs.filter(r=>x>r.left-PAD&&x<r.right+PAD&&y>r.top-PAD&&y<r.bottom+PAD);
@@ -2761,7 +2812,400 @@ function drawMinimap(){
   rr(0,0,S,S,14);ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=1.5;ctx.stroke();
   ctx.restore();
 }
+/* ---------- chase view renderer (2.5D perspective) ----------
+   Pinhole projection: camera behind/above the player, yaw eased
+   behind the heading. Ground/buildings are projected polygons,
+   people are billboards, cars are oriented boxes; everything is
+   painter-sorted by depth and culled to the view cone. */
+const CH={ready:false,yaw:0,fx:1,fy:0,rx:0,ry:1,cx:0,cy:0,h:50,focal:500,horizon:200,centerX:0,back:112,groundY:0};
+function chaseSetup(){
+  const F=focus(),port=VH>VW,driving=!!P.car;
+  const sf=driving?Math.min(1,Math.hypot(P.car.vx,P.car.vy)/430):0;
+  CH.yaw=CAMVIEW.yaw;CH.fx=Math.cos(CH.yaw);CH.fy=Math.sin(CH.yaw);CH.rx=-CH.fy;CH.ry=CH.fx;
+  CH.back=driving?148+38*sf:112;
+  CH.focal=Math.max(VH*.88,VW*.52)*(1+.13*sf); // speed widens the FOV
+  CH.horizon=VH*(port?.35:.33)+(Math.random()-.5)*cam.shake+(AR.on?AR.py*.5:0);
+  CH.groundY=VH*(port?.765:.80);
+  CH.h=(CH.groundY-CH.horizon)*CH.back/CH.focal; // player feet land on groundY
+  CH.centerX=VW/2+(Math.random()-.5)*cam.shake+(AR.on?AR.px*.5:0);
+  CH.cx=F.x-CH.fx*CH.back;CH.cy=F.y-CH.fy*CH.back;CH.ready=true;
+  return CH;
+}
+function camSpace(x,y,z){
+  const dx=x-CH.cx,dy=y-CH.cy;
+  return{d:dx*CH.fx+dy*CH.fy,s:dx*CH.rx+dy*CH.ry,z:z||0};
+}
+function chaseProject(x,y,z){
+  if(!CH.ready)chaseSetup();
+  const p=camSpace(x,y,z);
+  if(p.d<=1)return{x:CH.centerX,y:CH.horizon,d:p.d,s:p.s,scale:0};
+  return{x:CH.centerX+CH.focal*p.s/p.d,y:CH.horizon+CH.focal*(CH.h-p.z)/p.d,d:p.d,s:p.s,scale:CH.focal/p.d};
+}
+function polyCam(pts,fill,stroke,lw){ // pts: cam-space {d,s,z}; clipped at near plane
+  let cur=pts;const NEAR=14;
+  for(let pass=0;pass<1;pass++){
+    const out=[];
+    for(let i=0;i<cur.length;i++){
+      const a=cur[i],b=cur[(i+1)%cur.length],ain=a.d>=NEAR,bin=b.d>=NEAR;
+      if(ain)out.push(a);
+      if(ain!==bin){const t=(NEAR-a.d)/(b.d-a.d);out.push({d:NEAR,s:a.s+(b.s-a.s)*t,z:a.z+(b.z-a.z)*t})}
+    }
+    cur=out;if(cur.length<3)return;
+  }
+  ctx.beginPath();
+  cur.forEach((p,i)=>{const sx=CH.centerX+CH.focal*p.s/p.d,sy=CH.horizon+CH.focal*(CH.h-p.z)/p.d;i?ctx.lineTo(sx,sy):ctx.moveTo(sx,sy)});
+  ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.stroke()}
+}
+const poly3=(pts,fill,stroke,lw)=>polyCam(pts.map(p=>camSpace(p[0],p[1],p[2]||0)),fill,stroke,lw);
+function rect3(x,y,w,h,z,fill,stroke){poly3([[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]],fill,stroke)}
+function strip3(x0,y0,x1,y1,w,fill){ // ground strip along a segment
+  const dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy)||1,nx=-dy/l*w/2,ny=dx/l*w/2;
+  poly3([[x0+nx,y0+ny,0],[x1+nx,y1+ny,0],[x1-nx,y1-ny,0],[x0-nx,y0-ny,0]],fill);
+}
+function ellipse3(x,y,rx,ry,a,fill,stroke,lw){
+  const pts=[],ca=Math.cos(a||0),sa=Math.sin(a||0);
+  for(let i=0;i<22;i++){const t=i/22*TAU,lx=Math.cos(t)*rx,ly=Math.sin(t)*ry;pts.push([x+lx*ca-ly*sa,y+lx*sa+ly*ca,0])}
+  poly3(pts,fill,stroke,lw);
+}
+function box3(cx,cy,a,hl,hw,z0,z1,col,topCol){
+  const ca=Math.cos(a),sa=Math.sin(a);
+  const L=(lx,ly,z)=>[cx+lx*ca-ly*sa,cy+lx*sa+ly*ca,z];
+  const corn=[[hl,hw],[hl,-hw],[-hl,-hw],[-hl,hw]];
+  const norms=[[1,0],[0,-1],[-1,0],[0,1]];
+  for(let i=0;i<4;i++){
+    const n=norms[i],nx=n[0]*ca-n[1]*sa,ny=n[0]*sa+n[1]*ca;
+    if(nx*(CH.cx-cx)+ny*(CH.cy-cy)<=0)continue; // back face
+    const c0=corn[i],c1=corn[(i+1)%4];
+    const light=.72+.28*Math.max(0,-(nx*.45+ny*.75));
+    poly3([L(c0[0],c0[1],z0),L(c1[0],c1[1],z0),L(c1[0],c1[1],z1),L(c0[0],c0[1],z1)],shade(col,light-1));
+  }
+  poly3(corn.map(c=>L(c[0],c[1],z1)),topCol||shade(col,.14));
+  return L;
+}
+function chaseSky(){
+  if(AR.on)return; // real world is the sky
+  const hk=Math.round(CH.horizon);
+  if(CH._skyK!==hk){CH._skyK=hk;const g=ctx.createLinearGradient(0,0,0,CH.horizon+2);
+    g.addColorStop(0,'#060d24');g.addColorStop(.55,'#0d2440');g.addColorStop(.88,'#274b6e');g.addColorStop(1,'#7a4a72');CH._sky=g}
+  const g=CH._sky;
+  ctx.fillStyle=g;ctx.fillRect(0,0,VW,CH.horizon+2);
+  ctx.fillStyle='rgba(255,255,255,.8)';
+  for(let i=0;i<30;i++){const x=((i*73.7)%97)/97*VW,y=((i*41.3)%89)/89*CH.horizon*.82;ctx.globalAlpha=.25+((i*37)%10)/16;ctx.fillRect(x,y,1.6,1.6)}
+  ctx.globalAlpha=1;
+  ctx.fillStyle='#f4ecd2';ctx.beginPath();ctx.arc(VW*.4,CH.horizon*.58,14,0,TAU);ctx.fill();
+  ctx.fillStyle='rgba(13,36,64,.9)';ctx.beginPath();ctx.arc(VW*.4+7,CH.horizon*.58-4,11.5,0,TAU);ctx.fill();
+  // distant skyline silhouettes, parallax with yaw
+  const off=-((CH.yaw*240)%92+92)%92;
+  ctx.fillStyle='#10233d';
+  for(let x=off-92;x<VW+92;x+=46){
+    const idx=Math.round((x-off)/46),hh=26+((idx*53)%47+47)%47;
+    ctx.fillRect(x,CH.horizon-hh,40,hh+2);
+    ctx.fillStyle='rgba(255,214,120,.75)';
+    for(let wI=0;wI<4;wI++)if((idx*7+wI*13)%3)ctx.fillRect(x+6+((idx+wI*11)%28),CH.horizon-hh+8+wI*13,3,4);
+    ctx.fillStyle='#10233d';
+  }
+  const hg=ctx.createLinearGradient(0,CH.horizon-26,0,CH.horizon+30);
+  hg.addColorStop(0,'rgba(255,79,139,0)');hg.addColorStop(.55,'rgba(255,79,139,.20)');hg.addColorStop(1,'rgba(57,208,255,.10)');
+  ctx.fillStyle=hg;ctx.fillRect(0,CH.horizon-26,VW,56);
+}
+function chaseGround(blocksVis){
+  ctx.globalAlpha=AR.on?.55:1;
+  // water plane to the horizon, then the city slab
+  polyCam([{d:12,s:-900,z:0},{d:12,s:900,z:0},{d:2600,s:2600,z:0},{d:2600,s:-2600,z:0}],C.water);
+  ctx.strokeStyle='rgba(140,190,230,.16)';ctx.lineWidth=1.6;ctx.beginPath();
+  for(let i=0;i<26;i++){const d=180+i*80,s=((i*331)%1400)-700,p1={d,s,z:0},p2={d:d+8,s:s+60,z:0};
+    const a={x:CH.centerX+CH.focal*p1.s/p1.d,y:CH.horizon+CH.focal*CH.h/p1.d},b={x:CH.centerX+CH.focal*p2.s/p2.d,y:CH.horizon+CH.focal*CH.h/p2.d};
+    ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}
+  ctx.stroke();
+  rect3(-14,-14,WORLD+28,WORLD+28,0,'#6c7a90');
+  rect3(0,0,WORLD,WORLD,0,C.road);
+  for(const b of blocksVis){
+    rect3(b.x,b.y,B,B,0,C.walk,'rgba(92,101,119,.8)');
+    const ix=b.x+SIDE,iy=b.y+SIDE,iw=B-2*SIDE,di=districtAt(b.x+B/2,b.y+B/2);
+    if(b.type==='park'){
+      rect3(ix,iy,iw,iw,0,C.park);
+      rect3(b.x+B/2-10,iy,20,iw,0,C.path);rect3(ix,b.y+B/2-10,iw,20,0,C.path);
+      ellipse3(b.x+B/2,b.y+B/2,28,28,0,'#24597a','rgba(143,185,214,.8)',2);
+    }else if(b.type==='lot'){
+      rect3(ix,iy,iw,iw,0,C.lot);
+      ctx.globalAlpha*=.5;
+      for(let k=0;k<=11;k++){const x=ix+12+k*30;strip3(x,iy+6,x,iy+64,2,'rgba(230,235,245,.8)');strip3(x,iy+iw-64,x,iy+iw-6,2,'rgba(230,235,245,.8)')}
+      ctx.globalAlpha=AR.on?.55:1;
+    }else rect3(ix,iy,iw,iw,0,C.alley);
+    if(TERR.owned[di]){ctx.globalAlpha=.16;rect3(b.x,b.y,B,B,0,DISTRICTS[di].col);ctx.globalAlpha=AR.on?.55:1}
+  }
+  // amber centre lines + crosswalks near intersections
+  const F=focus();
+  for(let j=0;j<=N;j++)for(let i=0;i<N;i++){
+    const y=nodeX(j),x0=nodeX(i)+R/2+14,x1=nodeX(i+1)-R/2-14,mx=(x0+x1)/2;
+    if(Math.hypot(mx-F.x,y-F.y)<1250){strip3(x0,y-2.6,x1,y-2.6,2.2,'rgba(217,162,58,.85)');strip3(x0,y+2.6,x1,y+2.6,2.2,'rgba(217,162,58,.85)')}
+    const x=nodeX(j),y0=nodeX(i)+R/2+14,y1=nodeX(i+1)-R/2-14,my=(y0+y1)/2;
+    if(Math.hypot(x-F.x,my-F.y)<1250){strip3(x-2.6,y0,x-2.6,y1,2.2,'rgba(217,162,58,.85)');strip3(x+2.6,y0,x+2.6,y1,2.2,'rgba(217,162,58,.85)')}
+  }
+  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){
+    const cx=nodeX(i),cy=nodeX(j);if(Math.hypot(cx-F.x,cy-F.y)>560)continue;
+    for(let k=-R/2+8;k<R/2-8;k+=15){
+      if(i>0)rect3(cx-R/2-14,cy+k,12,6,0,'rgba(225,232,244,.30)');
+      if(i<N)rect3(cx+R/2+2,cy+k,12,6,0,'rgba(225,232,244,.30)');
+      if(j>0)rect3(cx+k,cy-R/2-14,6,12,0,'rgba(225,232,244,.30)');
+      if(j<N)rect3(cx+k,cy+R/2+2,6,12,0,'rgba(225,232,244,.30)');
+    }
+  }
+  for(let k=0;k<skidN;k++){const o=k*4;if(Math.hypot(skid[o]-F.x,skid[o+1]-F.y)<900)strip3(skid[o],skid[o+1],skid[o+2],skid[o+3],3,'rgba(8,8,12,.45)')}
+  ctx.globalAlpha=1;
+}
+function chaseBuilding(k){
+  const hg=k.hg*.82,cx=k.x+k.w/2,cy=k.y+k.h/2;
+  ctx.globalAlpha=AR.on?.78:1;
+  ellipse3(cx+8,cy+10,k.w*.58,k.h*.58,0,'rgba(2,4,12,.35)');
+  const L=box3(cx,cy,0,k.w/2,k.h/2,0,hg,k.c,shade(k.c,.16));
+  const pr=chaseProject(cx,cy,hg);
+  if(pr.d<620){ // lit windows on the two camera-facing walls
+    const faces=[];
+    if(CH.cx>cx)faces.push({fixed:'x',v:k.x+k.w,from:k.y,to:k.y+k.h});
+    else faces.push({fixed:'x',v:k.x,from:k.y,to:k.y+k.h});
+    if(CH.cy>cy)faces.push({fixed:'y',v:k.y+k.h,from:k.x,to:k.x+k.w});
+    else faces.push({fixed:'y',v:k.y,from:k.x,to:k.x+k.w});
+    for(const f of faces){
+      const cols=Math.max(2,Math.min(5,Math.floor((f.to-f.from)/44))),rows=Math.max(2,Math.min(4,Math.floor(hg/19)));
+      for(let ci=0;ci<cols;ci++)for(let ri2=0;ri2<rows;ri2++){
+        if((hashCol(k.c)+ci*7+ri2*13)%3===0)continue;
+        const u=f.from+(ci+.5)/cols*(f.to-f.from),z=(ri2+.55)/rows*hg;
+        const p=f.fixed==='x'?chaseProject(f.v,u,z):chaseProject(u,f.v,z);
+        if(p.d<16)continue;
+        const w=Math.min(10,Math.max(1.2,p.scale*4.4)),h=Math.min(12,Math.max(1.6,p.scale*5.6));
+        ctx.fillStyle=(ci+ri2)%4?'rgba(255,214,120,.85)':'rgba(160,220,255,.8)';
+        ctx.fillRect(p.x-w/2,p.y-h/2,w,h);
+      }
+    }
+    if(k.neon){ // neon sign strip along the roof edge facing camera
+      ctx.save();ctx.globalCompositeOperation='lighter';
+      ctx.strokeStyle=k.neon;ctx.globalAlpha=.25;ctx.lineWidth=Math.max(3,pr.scale*7);
+      const s=neonSeg(k),a=chaseProject(s[0],s[1],hg+1),b=chaseProject(s[2],s[3],hg+1);
+      if(a.d>16&&b.d>16){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        ctx.globalAlpha=.95;ctx.lineWidth=Math.max(1.2,pr.scale*1.6);ctx.stroke()}
+      ctx.restore();
+    }
+  }
+  if(pr.d<520){
+    for(const a of k.ac)box3(k.x+a.x+a.w/2,k.y+a.y+a.h/2,0,a.w/2,a.h/2,hg,hg+5,'#8f99ab','#a7b0c0');
+    if(k.tank){const t=k.tank;box3(k.x+t.x,k.y+t.y,0,t.r,t.r,hg,hg+9,'#7d8798','#9aa5b8')}
+  }
+  ctx.globalAlpha=1;
+}
+function chasePerson(x,y,a,look,swing,down,ringCol,alpha){
+  const pr=chaseProject(x,y,0);if(pr.d<16)return;
+  const s=pr.scale,u=s; // px per world unit; person ~15 units tall
+  ctx.save();if(alpha!=null)ctx.globalAlpha=alpha;
+  ellipse3(x,y,10,7,a,'rgba(0,0,0,.38)');
+  if(ringCol)ellipse3(x,y,15,10.5,0,null,ringCol,Math.max(1.6,u*.55));
+  const rel=Math.abs(angDiff(CH.yaw,a)),front=rel>2.1,side=rel>.85&&rel<=2.1;
+  const gy=pr.y,cx=pr.x;
+  if(down){
+    ctx.fillStyle=look.torso;rr(cx-8*u,gy-3.4*u,16*u,3.4*u,1.2*u);ctx.fill();
+    ctx.fillStyle=look.head;rr(cx+8.4*u,gy-4.6*u,4.6*u,4.6*u,1*u);ctx.fill();
+    ctx.fillStyle=look.legs;rr(cx-13*u,gy-2.6*u,5*u,2.4*u,1*u);ctx.fill();rr(cx-12*u,gy-5*u,5*u,2.4*u,1*u);ctx.fill();
+    ctx.fillStyle='#ffe066';
+    for(let q=0;q<3;q++){const an=T*4+q*TAU/3;ctx.fillRect(cx+Math.cos(an)*7*u-1.1*u,gy-9*u+Math.sin(an)*2.4*u,2.2*u,2.2*u)}
+    ctx.restore();return;
+  }
+  const sw=swing*1.7*u,legH=5.6*u,torH=5.4*u,headS=4.4*u;
+  const hipY=gy-legH,shoY=hipY-torH;
+  ctx.fillStyle=look.legs;
+  rr(cx-2.5*u+sw,hipY,2.3*u,legH-Math.abs(sw)*.35,.7*u);ctx.fill();
+  rr(cx+.3*u-sw,hipY,2.3*u,legH-Math.abs(sw)*.35,.7*u);ctx.fill();
+  ctx.fillStyle=look.arms; // arms swing opposite the legs
+  rr(cx-4.3*u-sw*.8,shoY+.4*u,2*u,5*u,.8*u);ctx.fill();
+  rr(cx+2.4*u+sw*.8,shoY+.4*u,2*u,5*u,.8*u);ctx.fill();
+  ctx.fillStyle=look.torso;rr(cx-3.1*u,shoY,6.2*u,torH+.6*u,1*u);ctx.fill();
+  ctx.fillStyle=shade(look.torso,.2);ctx.fillRect(cx-3.1*u,shoY,1.5*u,torH+.6*u);
+  const hx=cx+(side?Math.sign(angDiff(CH.yaw,a))*1.1*u:0)-headS/2,hy=shoY-headS-.5*u;
+  ctx.fillStyle=look.head;rr(hx,hy,headS,headS,1*u);ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=Math.max(1,u*.3);rr(hx,hy,headS,headS,1*u);ctx.stroke();
+  if(front){ // facing the camera: eyes + smile
+    ctx.fillStyle='#1a1a1a';
+    ctx.fillRect(cx-1.5*u,hy+1.7*u,.95*u,.95*u);ctx.fillRect(cx+.6*u,hy+1.7*u,.95*u,.95*u);
+    ctx.strokeStyle='#1a1a1a';ctx.lineWidth=Math.max(1,u*.42);ctx.beginPath();
+    ctx.arc(cx,hy+2.7*u,1.25*u,.25,Math.PI-.25);ctx.stroke();
+  }else if(side){ctx.fillStyle='#1a1a1a';ctx.fillRect(cx+Math.sign(angDiff(CH.yaw,a))*1.3*u-.45*u,hy+1.7*u,.9*u,.9*u)}
+  ctx.restore();
+}
+function chaseCar(c,ringCol){
+  const pr=chaseProject(c.x,c.y,0);if(pr.d<16)return;
+  const eq=c.eq?cleanEquipCode(c.eq):(c===P.car||c.seat)?EQ:null;
+  const pol=c.liv==='police',col=c.hp<=0?shade(pol?'#eef1f6':c.color,-.45):pol?'#eef1f6':c.color;
+  const ca=Math.cos(c.a),sa=Math.sin(c.a),L=(lx,ly,z)=>[c.x+lx*ca-ly*sa,c.y+lx*sa+ly*ca,z];
+  ellipse3(c.x,c.y,25,14,c.a,'rgba(0,0,0,.42)');
+  if(eq&&eq[1]){ctx.save();ctx.globalCompositeOperation='lighter';
+    ellipse3(c.x,c.y,27,16,c.a,null,neonColOf(eq,T),Math.max(2,pr.scale*1.6));ctx.restore()}
+  if(c.tier===5)ellipse3(c.x,c.y,30+Math.sin(T*6+c.id)*2,19,c.a,null,'rgba(255,79,216,.85)',2.2);
+  if(ringCol)ellipse3(c.x,c.y,30,19,c.a,null,ringCol,2.2);
+  if(c.hp>0&&(c.ai||c===P.car)){ // headlight cone on the road
+    ctx.save();ctx.globalCompositeOperation='lighter';
+    poly3([L(21,-7,.4),L(21,7,.4),L(112,26,.4),L(112,-26,.4)],'rgba(255,240,190,.13)');
+    ctx.restore();
+  }
+  const far=pr.d>640;
+  if(!far)for(const[wx,wy]of[[13.5,-10.6],[13.5,10.6],[-13.5,-10.6],[-13.5,10.6]])
+    box3(c.x+wx*ca-wy*sa,c.y+wx*sa+wy*ca,c.a,4.6,1.9,0,4.4,'#14161c','#23262f');
+  box3(c.x,c.y,c.a,21,10,2.1,7.4,col,shade(col,.1));
+  if(pol){ // black nose + tail caps
+    box3(c.x+17.5*ca,c.y+17.5*sa,c.a,3.6,10.1,2.1,7.5,'#161c28','#232c40');
+    box3(c.x-17.5*ca,c.y-17.5*sa,c.a,3.6,10.1,2.1,7.5,'#161c28','#232c40');
+  }
+  if(eq&&eq[4]&&!far){const sc=['','#ffe066','#ff7b00','#ffd15a'][eq[4]];
+    for(const sy of[-10.15,10.15])poly3([L(12,sy,3),L(-8,sy,3),L(-4,sy,6.4),L(8,sy,6.4)],sc)}
+  // cabin: glass box + roof panel + square driver head
+  box3(c.x-2.5*ca,c.y-2.5*sa,c.a,10.5,8.3,7.4,12.2,'#16222f',shade(col,.16));
+  poly3([L(8,-7.6,7.6),L(8,7.6,7.6),L(4.6,7.6,12.1),L(4.6,-7.6,12.1)],'rgba(140,200,240,.75)');
+  const hasDriver=!far&&(c===P.car||c.ai==='traffic'||c.ai==='remote'||(pol&&c.ai));
+  if(hasDriver){
+    const dh=c===P.car?'#f5cd30':pol?'#e8b98a':HEAD_COL[c.id%HEAD_COL.length];
+    box3(c.x+1.5*ca+2.8*sa,c.y+1.5*sa-2.8*ca,c.a,2.5,2.5,8.6,13.4,dh,dh);
+    if(pol)box3(c.x+1.5*ca+2.8*sa,c.y+1.5*sa-2.8*ca,c.a,2.6,2.6,12.6,13.7,'#1c2f5e','#1c2f5e');
+  }
+  if(pol||(eq&&eq[3]===1)){ // flashing light bar
+    const ph=((T*5+c.id*.37)%1)<.5,on=pol?c.siren:true;
+    box3(c.x-5*ca+3.4*sa,c.y-5*sa-3.4*ca,c.a,2.6,3.2,12.2,14.4,on&&ph?'#ff3b30':'#7a2020',on&&ph?'#ff6b5d':'#7a2020');
+    box3(c.x-5*ca-3.4*sa,c.y-5*sa+3.4*ca,c.a,2.6,3.2,12.2,14.4,on&&!ph?'#2f7bff':'#1f2d6e',on&&!ph?'#5d9bff':'#1f2d6e');
+    if(on&&pr.d<700){ctx.save();ctx.globalCompositeOperation='lighter';
+      const lp=chaseProject(c.x,c.y,15),r=pr.scale*26;
+      ctx.drawImage(ph?SPR.red:SPR.blue,lp.x-r,lp.y-r,r*2,r*2);ctx.restore()}
+  }else if(eq&&eq[3]===2)box3(c.x-4*ca,c.y-4*sa,c.a,5.5,5.5,12.2,15.4,'#2b3a55','#46587a');
+  else if(eq&&eq[3]===3)box3(c.x,c.y,c.a,15,3.4,12.4,13.3,'#ff8fab','#ffb3c6');
+  if(eq&&eq[0]){ // rear wing
+    const ww=[0,8,10,11][eq[0]],wz=[0,10.5,12,13][eq[0]];
+    box3(c.x-20*ca,c.y-20*sa,c.a,1.6,ww,wz,wz+1.1,eq[0]===3?'#8338ec':shade(col,-.25));
+    for(const sy of[-ww+2,ww-2])box3(c.x-20*ca-sy*sa,c.y-20*sa+sy*ca,c.a,1.2,1.2,7.2,wz,'#14161c');
+    if(eq[0]===3&&(c.throttle>0||c===P.car))for(const fy of[-6,6]){
+      const a=L(-21.5,fy-2.2,4),b=L(-30-Math.sin(T*22+fy)*3,fy,4),d2=L(-21.5,fy+2.2,4);
+      poly3([a,b,d2],'rgba(255,123,0,.9)');
+    }
+  }
+  // square head / tail lights on the end faces
+  if(!far)for(const sy of[-6.4,6.4]){
+    poly3([L(21.1,sy-2.2,3.6),L(21.1,sy+2.2,3.6),L(21.1,sy+2.2,6),L(21.1,sy-2.2,6)],'#fff3c4');
+    poly3([L(-21.1,sy-2.2,3.6),L(-21.1,sy+2.2,3.6),L(-21.1,sy+2.2,6),L(-21.1,sy-2.2,6)],
+      (c.throttle<0||c.hb)&&(c.ai||c===P.car)?'#ff4747':'#9b2525');
+  }
+}
+function renderChase(){
+  chaseSetup();
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  if(AR.on)ctx.clearRect(0,0,VW,VH);else{ctx.fillStyle='#060d24';ctx.fillRect(0,0,VW,VH)}
+  chaseSky();
+  const F=focus(),ents=[];
+  const blocksVis=[];
+  for(const b of blocks){
+    const p=camSpace(b.x+B/2,b.y+B/2,0);
+    if(p.d>-520&&p.d<1600&&Math.abs(p.s)<p.d*1.6+720)blocksVis.push({b,d:p.d});
+  }
+  blocksVis.sort((a,b2)=>b2.d-a.d);
+  chaseGround(blocksVis.map(o=>o.b));
+  const t=objTarget();
+  if(t&&mode==='play'){ // objective ring + beacon
+    const pulse=(T*1.5)%1;
+    ellipse3(t.x,t.y,26+pulse*34,26+pulse*34,0,null,`rgba(255,194,61,${1-pulse})`,3);
+    ellipse3(t.x,t.y,26,26,0,'rgba(255,194,61,.14)','#ffc23d',3);
+    let pd=1e9,best=null;
+    for(const p of picks){const d=Math.hypot(p.x-F.x,p.y-F.y);if(d<pd){pd=d;best=p}}
+    if(best&&pd>140&&best!==t)ellipse3(best.x,best.y,15,15,0,null,'rgba(120,240,120,.75)',2.4);
+  }
+  const push=(x,y,fn)=>{const p=camSpace(x,y,0);if(p.d>14&&p.d<1550&&Math.abs(p.s)<p.d*1.5+420)ents.push({d:p.d,fn})};
+  for(const{b}of blocksVis){
+    for(const k of b.bld)push(k.x+k.w/2,k.y+k.h/2,()=>chaseBuilding(k));
+    for(const tr of b.trees)push(tr.x,tr.y,()=>{
+      const pr=chaseProject(tr.x,tr.y,0);if(pr.d<16)return;
+      ctx.strokeStyle='#4a3520';ctx.lineWidth=Math.max(1.4,pr.scale*2.2);
+      ctx.beginPath();ctx.moveTo(pr.x,pr.y);ctx.lineTo(pr.x,pr.y-pr.scale*9);ctx.stroke();
+      ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.ellipse(pr.x,pr.y,pr.scale*tr.r*.8,pr.scale*tr.r*.3,0,0,TAU);ctx.fill();
+      ctx.fillStyle=tr.c;ctx.beginPath();ctx.arc(pr.x,pr.y-pr.scale*(9+tr.r*.55),pr.scale*tr.r,0,TAU);ctx.fill();
+      ctx.fillStyle=shade(tr.c,.2);ctx.beginPath();ctx.arc(pr.x-pr.scale*tr.r*.32,pr.y-pr.scale*(9+tr.r*.85),pr.scale*tr.r*.55,0,TAU);ctx.fill();
+    });
+  }
+  for(const p of picks)push(p.x,p.y,()=>{
+    const bob=2.6+Math.sin(T*4+p.x)*1.1,pr=chaseProject(p.x,p.y,bob);if(pr.d<16)return;
+    ctx.save();ctx.globalCompositeOperation='lighter';
+    const r=pr.scale*17;ctx.drawImage(SPR.cash,pr.x-r,pr.y-r,r*2,r*2);ctx.restore();
+    ellipse3(p.x,p.y,10,10,0,'rgba(255,209,90,.20)');
+    ctx.fillStyle='#ffd15a';ctx.beginPath();ctx.arc(pr.x,pr.y,Math.max(2.4,pr.scale*5.4),0,TAU);ctx.fill();
+    ctx.strokeStyle='#fff3c0';ctx.lineWidth=Math.max(1,pr.scale*1.1);ctx.stroke();
+    if(pr.scale>1.1){ctx.fillStyle='#5a4200';ctx.font='bold '+Math.round(pr.scale*7)+'px system-ui,sans-serif';
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('$',pr.x,pr.y+.5)}
+  });
+  for(const p of peds)push(p.x,p.y,()=>{
+    const L=pedLook(p);
+    chasePerson(p.x,p.y,p.a,L,p.mode==='down'?0:Math.sin(p.ph*9),p.mode==='down',
+      null,p.mode==='run'&&p.life<1?Math.max(0,p.life):null);
+  });
+  if(MP.active)for(const r of MP.players.values()){
+    if(performance.now()-r.last>3500)continue;
+    push(r.x,r.y,()=>{
+      const age=performance.now()-r.last,al=age>2500?Math.max(0,1-(age-2500)/1000):null;
+      ctx.save();if(al!=null)ctx.globalAlpha=al;
+      if(r.car)chaseCar({id:900+r.slot,x:r.x,y:r.y,a:r.a,vx:r.vx,vy:r.vy,throttle:0,hb:false,hp:100,
+        liv:r.ct===4?'police':'civ',tier:r.ct>=0?r.ct:2,color:r.cc,ai:'remote',siren:false,eq:r.eq},r.color);
+      else{const sp=Math.hypot(r.vx,r.vy);
+        chasePerson(r.x,r.y,r.a,{torso:r.color,head:'#f5cd30',arms:'#f5cd30',legs:'#3a9e4d'},
+          sp>20?Math.sin(T*(sp>190?17:13)):0,r.down,r.color,null)}
+      ctx.restore();
+    });
+  }
+  for(const c of cars)push(c.x,c.y,()=>chaseCar(c,c===P.car?'rgba(255,194,61,.75)':null));
+  if(!P.car)ents.push({d:CH.back,fn:()=>{
+    const sp=Math.hypot(P.vx,P.vy);
+    chasePerson(P.x,P.y,P.a,{torso:MP.active?MP.color:'#1f6fd6',head:'#f5cd30',arms:'#f5cd30',legs:'#3a9e4d'},
+      sp>20?Math.sin(T*(sp>190?17:13)):0,P.down>0,'rgba(255,194,61,.95)',null);
+  }});
+  for(const s of smoke)push(s.x,s.y,()=>{
+    const pr=chaseProject(s.x,s.y,10);if(pr.d<16)return;
+    ctx.fillStyle=s.dark?`rgba(40,40,46,${s.life*.4})`:`rgba(150,155,165,${s.life*.3})`;
+    ctx.beginPath();ctx.arc(pr.x,pr.y,Math.max(2,pr.scale*s.r),0,TAU);ctx.fill();
+  });
+  ents.sort((a,b)=>b.d-a.d);
+  for(const e of ents)e.fn();
+  if(sparks.length){ctx.strokeStyle='#ffd27a';ctx.lineWidth=2;ctx.beginPath();
+    for(const s of sparks){const a=chaseProject(s.x,s.y,5),b=chaseProject(s.x-s.vx*.04,s.y-s.vy*.04,5);
+      if(a.d>16&&b.d>16){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}}ctx.stroke()}
+  if(t&&mode==='play'){ // beacon pillar + marker over the objective
+    const base=chaseProject(t.x,t.y,0),top=chaseProject(t.x,t.y,64);
+    if(base.d>16){
+      ctx.save();ctx.globalCompositeOperation='lighter';
+      const w=Math.max(3,base.scale*7),g=ctx.createLinearGradient(0,top.y,0,base.y);
+      g.addColorStop(0,'rgba(255,194,61,0)');g.addColorStop(1,'rgba(255,194,61,.4)');
+      ctx.fillStyle=g;ctx.fillRect(base.x-w/2,top.y,w,base.y-top.y);ctx.restore();
+      const by=top.y-Math.abs(Math.sin(T*4))*8*base.scale*.4;
+      ctx.fillStyle='#ffc23d';ctx.strokeStyle='#141821';ctx.lineWidth=2;
+      const mw=Math.max(7,base.scale*8),mh=Math.max(9,base.scale*11);
+      ctx.beginPath();ctx.moveTo(base.x,by+mh);ctx.lineTo(base.x-mw,by);ctx.lineTo(base.x+mw,by);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+  }
+  if(MP.active){ // remote nameplates
+    ctx.save();ctx.font='bold 12px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    for(const r of MP.players.values()){
+      if(performance.now()-r.last>3500)continue;
+      const pr=chaseProject(r.x,r.y,r.car?24:20);if(pr.d<20)continue;
+      const label=r.name+'  $'+Math.round(r.cash).toLocaleString()+(r.stars?'  '+'★'.repeat(r.stars):'');
+      const w=ctx.measureText(label).width+16;
+      ctx.fillStyle='rgba(10,16,32,.78)';rr(pr.x-w/2,pr.y-10,w,20,10);ctx.fill();
+      ctx.fillStyle=r.color;ctx.fillRect(pr.x-w/2+6,pr.y-4,8,8);
+      ctx.fillStyle='#eef2fa';ctx.fillText(label,pr.x+5,pr.y+.5);
+    }
+    ctx.restore();
+  }
+  if(!AR.on){ // distance haze toward the horizon
+    const fk=Math.round(CH.horizon)+'/'+Math.round(CH.groundY);
+    if(CH._fogK!==fk){CH._fogK=fk;const fg=ctx.createLinearGradient(0,CH.horizon,0,CH.groundY);
+      fg.addColorStop(0,'rgba(24,44,74,.42)');fg.addColorStop(1,'rgba(24,44,74,0)');CH._fog=fg}
+    const fg=CH._fog;
+    ctx.fillStyle=fg;ctx.fillRect(0,CH.horizon,VW,CH.groundY-CH.horizon);
+  }
+  screenFx();
+}
 function render(){
+  if(chaseOn()){renderChase();return}
   ctx.setTransform(1,0,0,1,0,0);if(AR.on)ctx.clearRect(0,0,cv.width,cv.height);else{ctx.fillStyle=C.water;ctx.fillRect(0,0,cv.width,cv.height)}
   const z=cam.z,sx=(Math.random()-.5)*cam.shake,sy=(Math.random()-.5)*cam.shake;
   ctx.setTransform(DPR*z,0,0,DPR*z,DPR*(VW/2-(cam.x+sx)*z+(AR.on?AR.px*.5:0)),DPR*(VH/2-(cam.y+sy)*z+(AR.on?AR.py*.5:0)));
@@ -2787,6 +3231,9 @@ function render(){
   for(const s of smoke){if(!inV(s.x,s.y))continue;ctx.fillStyle=s.dark?`rgba(40,40,46,${s.life*.4})`:`rgba(150,155,165,${s.life*.3})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,TAU);ctx.fill()}
   drawLights(list);
   if(mode==='play')drawObjective();
+  screenFx();
+}
+function screenFx(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   const g=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.35,VW/2,VH/2,Math.hypot(VW,VH)*.6);g.addColorStop(0,'rgba(0,0,10,0)');g.addColorStop(1,AR.on?'rgba(0,0,12,.16)':'rgba(0,0,12,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
   if(stars>0&&seen&&mode==='play'){ctx.fillStyle=(T*3)%1<.5?'rgba(255,40,60,.06)':'rgba(60,90,255,.06)';ctx.fillRect(0,0,VW,VH)}
@@ -3226,7 +3673,7 @@ function mpStartRun(){
   if(P.car){P.car.hb=true;P.car=null}
   P.x=b.x+70+MP.slot*58;P.y=b.y+9;P.a=0;P.vx=P.vy=0;P.cash=0;P.hp=100;P.down=0;
   spawnSeatCar(P.x,P.y-21);
-  cam.x=P.x;cam.y=P.y;
+  cam.x=P.x;cam.y=P.y;CAMVIEW.yaw=0;
   MP.phase='play';MP.sendT=0;MP.hitCd=0;MP.hitRecvCd=0;
   toast('👥 多人對戰開始！90 秒賺 $'+DAILY.target.toLocaleString()+'，撞對手搶現金');
   sfx('alarm');mpRenderRank();cv.focus();
@@ -3922,8 +4369,8 @@ function respawn(){
   stars=0;heat=0;unseen=0;bust=0;seen=false;
   P.cash=0;jobs=0;maxStars=0;crimes=0;runT=0;lastHitT=-9;hurtT=0;
   let b=pick(blocks);for(let k=0;k<20&&Math.hypot(b.x-P.x,b.y-P.y)<900;k++)b=pick(blocks);
-  P.x=b.x+B/2;P.y=b.y+9;P.vx=P.vy=0;P.hp=100;P.down=0;
-  cam.x=P.x;cam.y=P.y;
+  P.x=b.x+B/2;P.y=b.y+9;P.a=0;P.vx=P.vy=0;P.hp=100;P.down=0;
+  cam.x=P.x;cam.y=P.y;CAMVIEW.yaw=0;
   fillWorld();
   spawnSeatCar(P.x,P.y-21); // seat car waits on the road beside the player
   hide('overOv');hide('pauseOv');hide('upOv');mode='play';
@@ -3966,6 +4413,8 @@ document.addEventListener('fullscreenchange',syncFsBtn);
 document.addEventListener('webkitfullscreenchange',syncFsBtn);
 syncFsBtn();
 $('oneBtn').addEventListener('click',()=>setOneFinger(!ONE.on));syncOneBtn();
+for(const id of['camBtn','pauseCamBtn'])$(id).addEventListener('click',()=>setCamView(CAMVIEW.mode==='chase'?'top':'chase'));
+syncCamBtn();
 $('arBtn').addEventListener('click',()=>toggleAR());syncArBtn();
 $('arPhotoBtnP').addEventListener('click',()=>arPhoto());
 $('arPhotoBtnO').addEventListener('click',()=>arPhoto());
@@ -4072,7 +4521,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__game={isNewbie,get giftClaimed(){return giftClaimed},qrMatrix,drawQr,drawQrPoster,shareQrPoster,openQr,closeQr,entryUrl,ENTRY_URL,get lastQrMode(){return lastQrMode},STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},ONE,setOneFinger,syncOneBtn,EQ,EQUIP,equipBonus,equipUnlocked,equipReqText,equipSummary,setEquip,cleanEquipCode,dexCount,SHOW,openShowroom,closeShowroom,renderShowroom,drawShowroom,drawShowCar,showPhoto,AR,toggleAR,enableAR,disableAR,arPhoto,arOrient,syncArBtn,SLOW,triggerSlowmo,flyCash,spawnCashFly,toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
+window.__game={isNewbie,get giftClaimed(){return giftClaimed},qrMatrix,drawQr,drawQrPoster,shareQrPoster,openQr,closeQr,entryUrl,ENTRY_URL,get lastQrMode(){return lastQrMode},STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},ONE,setOneFinger,syncOneBtn,CAMVIEW,setCamView,syncCamBtn,chaseOn,chaseProject,chaseSetup,CH,renderChase,EQ,EQUIP,equipBonus,equipUnlocked,equipReqText,equipSummary,setEquip,cleanEquipCode,dexCount,SHOW,openShowroom,closeShowroom,renderShowroom,drawShowroom,drawShowCar,showPhoto,AR,toggleAR,enableAR,disableAR,arPhoto,arOrient,syncArBtn,SLOW,triggerSlowmo,flyCash,spawnCashFly,toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen}};
 }
 </script>
 </body>
