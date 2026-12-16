@@ -57,6 +57,9 @@ body.touch #hint{bottom:calc(env(safe-area-inset-bottom) + 138px)}
 #bust{position:absolute;left:50%;top:42%;transform:translateX(-50%);width:230px;text-align:center;font-weight:800;color:#ff7070;display:none;text-shadow:0 1px 6px #000}
 #bust i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:6px;overflow:hidden}
 #bust s{display:block;height:100%;width:0;background:#ff4d4d}
+#cashBtn{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 132px);transform:translateX(-50%);pointer-events:auto;border:0;border-radius:999px;padding:11px 22px;font:900 17px/1.1 "PingFang TC","Noto Sans TC",system-ui,sans-serif;color:#1a1200;background:linear-gradient(180deg,#ffe27a,#ffb020);box-shadow:0 0 0 3px rgba(255,214,90,.35),0 6px 22px rgba(0,0,0,.45);white-space:nowrap;animation:cashPulse 1.1s ease-in-out infinite;touch-action:manipulation;z-index:5}
+@keyframes cashPulse{50%{box-shadow:0 0 0 7px rgba(255,214,90,.12),0 6px 22px rgba(0,0,0,.45)}}
+body.ar #cashBtn{border:1px solid rgba(57,208,255,.65)}
 #muteBtn{pointer-events:auto;position:absolute;left:calc(env(safe-area-inset-left) + 64px);top:160px;width:44px;height:44px;border-radius:12px;border:0;background:var(--panel);color:var(--ink);font:700 18px/1 inherit;cursor:pointer}
 #radioBtn{pointer-events:auto;position:absolute;left:calc(env(safe-area-inset-left) + 116px);top:160px;width:44px;height:44px;border-radius:12px;border:0;background:var(--panel);color:var(--ink);font:700 18px/1 inherit;cursor:pointer}
 .mus{align-items:center;flex-wrap:wrap}.mus .go{flex:1 1 220px}
@@ -613,6 +616,7 @@ body.tankover #bFire,body.tankover #tkPauseBtn{display:none}
   <div id="toast"></div>
   <div id="hint"></div>
   <div id="bust">警察包圍中，快逃！<i><s id="bustf"></s></i></div>
+  <button id="cashBtn" class="hide" aria-label="兌現離場">💰 兌現</button>
   <button id="pauseBtn" aria-label="暫停">❚❚</button>
   <button id="muteBtn" aria-label="音效開關">🔊</button>
   <button id="radioBtn" aria-label="切換電台">📻</button>
@@ -668,9 +672,11 @@ body.tankover #bFire,body.tankover #tkPauseBtn{display:none}
         <p>被警察看到犯罪：再多 +1 星。</p>
         <p>躲出警察視線 8 秒降 1 星。警車貼著你、你又停下來 2 秒就會被逮捕。</p></div>
       <div><h2>目標</h2>
-        <p>90 秒內賺到通緝令目標金額，再甩掉所有通緝星等就能成功結算。</p>
-        <p>連續撿現金有 Combo 倍率，擦車與甩尾也有獎金；賺到里程碑會跳出三選一升級。</p>
-        <p>被逮捕只保留一半現金，時間到或倒下也會結算這一局。</p>
+        <p>90 秒內賺到通緝令目標金額、甩掉所有通緝星等，就能按「💰 兌現」（C 鍵）成功結算；也可以不兌現繼續賺，時間到時沒被通緝一樣算成功。</p>
+        <p>被通緝時賺的錢有賞金加成：每顆星 +25%，5 星 ×2.25。但時間到還在被通緝會被追回三成。</p>
+        <p>連續撿現金有 Combo 倍率，擦車、擦過警車（雙倍）、甩尾、撞毀警車都能延續 Combo；賺到目標 35%／70%／100% 會跳出三選一升級。</p>
+        <p>2 星起有警車直接衝撞你，3 星起會有警車繞到前面攔截、在路口設路障。路障是普通車，夠快就能撞開。</p>
+        <p>被逮捕只保留一半現金，倒下保留六成。</p>
         <p>撞車、撞牆會扣車況，車況 0 就要下車換一台。</p></div>
     </div>
     <p class="note">城市、角色和畫面都是原創的佔位美術，這是試玩用的原型。</p>
@@ -753,8 +759,8 @@ body.tankover #bFire,body.tankover #tkPauseBtn{display:none}
         <p>被警察看到犯罪：再多 +1 星。</p>
         <p>躲出警察視線 8 秒降 1 星。警車貼著你、你又停下來 2 秒就會被逮捕。</p></div>
       <div><h2>目標</h2>
-        <p>90 秒內賺到通緝令目標金額，再甩掉所有通緝星等就能成功結算。</p>
-        <p>被逮捕只保留一半現金，時間到或倒下也會結算這一局。</p>
+        <p>90 秒內賺到目標金額、甩掉所有通緝星等，就能按「💰 兌現」（C 鍵）結算；繼續賺也行，時間到時沒被通緝一樣算成功。</p>
+        <p>被通緝時賺錢每顆星 +25%，時間到還在被通緝會被追回三成；被逮捕只保留一半，倒下保留六成。</p>
         <p>撞車、撞牆會扣車況，車況 0 就要下車換一台。</p></div>
     </div>
   </div>
@@ -944,8 +950,15 @@ function dailyFor(key){
 }
 let DAILY=dailyFor();
 let RUN=null;const UP={magnet:false,turbo:false,scanner:false,plate:false,armor:false};
+/* wanted bounty: every star adds +25% to all cash earned while wanted (x2.25 at 5 stars) */
+const heatMult=s=>TUT.active?1:1+.25*Math.min(5,Math.max(0,s==null?stars:s));
+const UP_MARKS=[.35,.7,1];
+/* cash-out: hitting the target clean no longer ends the run on its own (single player);
+   the player banks whenever they like, or keeps pushing for more. */
+const canCashOut=()=>mode==='play'&&!TUT.active&&!MP.active&&RUN&&RUN.started&&stars===0&&P.cash>=DAILY.target;
+function bumpCombo(){RUN.combo=RUN.comboT>0?RUN.combo+1:1;RUN.comboT=4+equipBonus().combo;RUN.bestCombo=Math.max(RUN.bestCombo,RUN.combo)}
 function comboMult(c){return Math.min(5,1+Math.floor(Math.max(0,(c==null?RUN.combo:c)-1)/3))}
-function freshRun(){return{left:DAILY.dur,bestTier:-1,earned:0,inf:[0,0,0,0,0,0,0,0,0],combo:0,comboT:0,bestCombo:0,near:0,driftPts:0,driftT:0,driftSfxT:0,upIdx:0,pendingUp:false,pendingWin:false,lastTick:99,started:false}}
+function freshRun(){return{left:DAILY.dur,bestTier:-1,earned:0,inf:[0,0,0,0,0,0,0,0,0],combo:0,comboT:0,bestCombo:0,near:0,driftPts:0,driftT:0,driftSfxT:0,upIdx:0,pendingUp:false,pendingWin:false,lastTick:99,started:false,takedowns:0,cashHinted:false,blockT:8,rams:0}}
 RUN=freshRun();
 /* ---------- multiplayer state (WebRTC room codes, no backend) ---------- */
 const MP_COLORS=['#1f6fd6','#ff4d8d','#3ddc5a','#ffb020'];
@@ -957,7 +970,7 @@ function updateDailyCard(){
   el.innerHTML='';
   const b=document.createElement('b');b.textContent='📜 每日高賞金通緝令「'+DAILY.name+'」';el.append(b);
   const sm=document.createElement('small');
-  sm.textContent=DAILY.key+'｜90 秒內賺到 $'+DAILY.target.toLocaleString()+' 並甩掉通緝｜賞金 ×'+DAILY.mult+(r.done?'｜今日已完成 ✓':'')+(r.best?'｜今日最佳 $'+Number(r.best).toLocaleString():'');
+  sm.textContent=DAILY.key+'｜90 秒內賺到 $'+DAILY.target.toLocaleString()+'、甩掉通緝後兌現｜賞金 ×'+DAILY.mult+(r.done?'｜今日已完成 ✓':'')+(r.best?'｜今日最佳 $'+Number(r.best).toLocaleString():'');
   el.append(sm);
 }
 /* ---------- garage: merge collection (P1) ----------
@@ -1523,10 +1536,10 @@ function pop(m,col){
 }
 function addCash(base,useCombo,fx,fy){
   const seatMul=(P.car&&P.car.seat)?seatBonus(P.car.tier).cash:1;
-  const amt=Math.max(5,Math.round(base*(useCombo?comboMult():1)*DAILY.mult*seatMul*terrCashMul()*equipBonus().cash/5)*5);
+  const amt=Math.max(5,Math.round(base*(useCombo?comboMult():1)*DAILY.mult*seatMul*terrCashMul()*equipBonus().cash*heatMult()/5)*5);
   P.cash+=amt;RUN.earned+=amt;gainInf(amt/30);
   spawnCashFly(fx,fy,amt);
-  if(!TUT.active){const marks=[.35,.7];
+  if(!TUT.active){const marks=UP_MARKS;
   if(RUN.upIdx<marks.length&&P.cash>=DAILY.target*marks[RUN.upIdx])RUN.pendingUp=true;
   if(P.cash>=DAILY.target&&stars===0)RUN.pendingWin=true}
   return amt;
@@ -1589,7 +1602,44 @@ function spawnTraffic(init){
 function spawnPolice(init){
   const vr=viewR(),s=roadSpawn(stars?Math.max(560,vr+20):vr+40,stars?vr+800:1500,!init,stars>0);
   if(!s)return;const c=makeCar(s.x,s.y,s.a,{liv:'police',ai:'police',st:s.st,maxV:385+stars*12,acc:370,color:'#e9edf5'});
-  c.hb=false;c.vx=Math.cos(s.a)*120;c.vy=Math.sin(s.a)*120;
+  c.hb=false;c.vx=Math.cos(s.a)*120;c.vy=Math.sin(s.a)*120;c.role=policeRole();
+}
+/* police roles: 'chase' tails you; from 2 stars 'ram' cops floor it into
+   your car; from 3 stars 'cut' cops aim far ahead of you to cut you off. */
+function policeRole(){
+  if(TUT.active)return'chase';const r=Math.random();
+  if(stars>=3&&r<.3)return'cut';
+  if(stars>=2&&r<.65)return'ram';
+  return'chase';
+}
+/* roadblock: from 3 stars two cruisers park across the road ahead of a
+   fast-moving player; they hold until you get close, then give chase.
+   They are ordinary physics cars, so a hard enough hit punches through. */
+function spawnRoadblock(){
+  const c0=P.car;if(!c0)return false;
+  const sp=Math.hypot(c0.vx,c0.vy);if(sp<200)return false;
+  const hx=c0.vx/sp,hy=c0.vy/sp,vr=viewR();
+  // the intersection ahead closest to the screen edge: visible early enough to react
+  const want=clamp(vr*.95,600,1150);let best=null,bs=1e9;
+  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){
+    const nx=nodeX(i),ny=nodeX(j),dx=nx-c0.x,dy=ny-c0.y,d=Math.hypot(dx,dy);
+    if(d<560||d>1200)continue;
+    const cs=(dx*hx+dy*hy)/d;if(cs<.9)continue;
+    const sc=Math.abs(d-want)+(1-cs)*800;
+    if(sc<bs){bs=sc;best={nx,ny,dx,dy}}
+  }
+  if(!best)return false;
+  // approach axis: the dominant axis of travel toward the node
+  const ax=Math.abs(best.dx)>=Math.abs(best.dy)?Math.sign(best.dx):0,ay=ax?0:Math.sign(best.dy);
+  const bx=best.nx-ax*(R/2+30),by=best.ny-ay*(R/2+30),px=-ay,py=ax,ang=Math.atan2(py,px);
+  const spots=[[bx+px*28,by+py*28],[bx-px*28,by-py*28]];
+  for(const[x,y]of spots)if(inBld(x,y))return false;
+  for(let k=cars.length-1;k>=0;k--){const o=cars[k];if(o===P.car||o.seat)continue;if(spots.some(([x,y])=>Math.hypot(o.x-x,o.y-y)<56))cars.splice(k,1)}
+  for(const[x,y]of spots){
+    const c=makeCar(x,y,ang+(Math.random()<.5?0:Math.PI),{liv:'police',ai:'police',maxV:385+stars*12,acc:370,color:'#e9edf5'});
+    c.hb=true;c.block=9;c.role='chase';c.siren=true;
+  }
+  return true;
 }
 function pedPos(p){const w=B-18,x0=p.b.x+9,y0=p.b.y+9,L=4*w;p.t=((p.t%L)+L)%L;const s=Math.floor(p.t/w),u=p.t-s*w;let a;if(s===0){p.x=x0+u;p.y=y0;a=0}else if(s===1){p.x=x0+w;p.y=y0+u;a=Math.PI/2}else if(s===2){p.x=x0+w-u;p.y=y0+w;a=Math.PI}else{p.x=x0;p.y=y0+w-u;a=-Math.PI/2}p.a=p.dir>0?a:a+Math.PI}
 function spawnPed(init){
@@ -1918,9 +1968,21 @@ function sparkAt(x,y,n){for(let k=0;k<n&&sparks.length<160;k++){const a=Math.ran
 
 /* ---------- car physics ---------- */
 function addSkid(a,b,c,d){const o=skidI*4;skid[o]=a;skid[o+1]=b;skid[o+2]=c;skid[o+3]=d;skidI=(skidI+1)%700;skidN=Math.min(700,skidN+1)}
-function hurtCar(c,dmg){
-  if(c.dead)return;if(c===P.car&&UP.armor)dmg*=.5;if(c===P.car&&c.seat)dmg*=seatBonus(c.tier).dmg;c.hp-=dmg*(c.liv==='police'?.6:1);
-  if(c.hp<=0){c.hp=0;c.dead=true;if(c.ai==='traffic')ejectDriver(c);c.ai=null;c.siren=false;if(c===P.car)toast('車子報廢了，下車換一台')}
+function hurtCar(c,dmg,src){
+  if(c.dead)return;if(c===P.car&&UP.armor)dmg*=.5;if(c===P.car&&c.seat)dmg*=seatBonus(c.tier).dmg;
+  const byPlayer=!!src&&src===P.car&&c!==P.car;
+  c.hp-=dmg*(c.liv==='police'?(byPlayer?1.15:.6):1);
+  if(c.hp<=0){const wasCop=c.liv==='police'&&!!c.ai;c.hp=0;c.dead=true;if(c.ai==='traffic')ejectDriver(c);c.ai=null;c.siren=false;c.block=0;if(c===P.car)toast('車子報廢了，下車換一台');
+    if(wasCop&&byPlayer)takedown(c)}
+}
+/* police takedown: wreck a cruiser with your car for a combo-boosted bounty */
+function takedown(c){
+  if(mode!=='play'||TUT.active)return;
+  RUN.takedowns++;bumpCombo();
+  const got=addCash(150,true,c.x,c.y);
+  const slowed=triggerSlowmo();
+  pop('💥 撞毀警車 +$'+got+(slowed?'　慢動作！':''),'#ff9b5a');
+  sfx('boom');sparkAt(c.x,c.y,20);cam.shake=Math.min(16,cam.shake+8);
 }
 function carPhysics(c,dt){
   const driven=c===P.car||!!c.ai;
@@ -1981,7 +2043,7 @@ function wallCollide(c,dt){
 }
 function carHit(a,b,imp,px,py){
   if(imp<40)return;
-  const dmg=(imp-40)*.1;hurtCar(a,dmg);hurtCar(b,dmg);
+  const dmg=(imp-40)*.1;hurtCar(a,dmg,b);hurtCar(b,dmg,a);
   if(a===P.car||b===P.car){
     cam.shake=Math.min(14,cam.shake+imp*.03);
     sparkAt(px,py,Math.min(18,4+imp/25));sfx('crash',Math.min(1,imp/300));
@@ -2067,18 +2129,29 @@ function nextNode(x,y,tx,ty){
   return{x:nodeX(i),y:nodeX(j)};
 }
 function policeAI(c,dt){
+  if(c.block>0){ // roadblock: hold position, lights on, until the player is close
+    const F=focus();c.block-=dt;
+    if(stars>0&&mode==='play'&&c.block>0&&Math.hypot(F.x-c.x,F.y-c.y)>230){c.siren=true;c.throttle=0;c.steer=0;c.hb=true;return}
+    c.block=0;c.wp=null;
+  }
   c.siren=stars>0&&mode==='play';
   if(!c.siren){if(c.chase){c.chase=false;c.st=stFrom(c)}laneFollow(c,dt,130);return}
   if(!c.chase){c.chase=true;c.wp=null}
+  if((c.roleAt||0)<stars){c.roleAt=stars;c.role=policeRole()} // more stars, nastier tactics
   const F=focus(),tvx=P.car?P.car.vx:P.vx,tvy=P.car?P.car.vy:P.vy;
-  const px=F.x+tvx*.35,py=F.y+tvy*.35,dist=Math.hypot(F.x-c.x,F.y-c.y);
+  const dist=Math.hypot(F.x-c.x,F.y-c.y),lead=(c.role==='cut'&&dist>280)?1.15:.35;
+  const px=F.x+tvx*lead,py=F.y+tvy*lead,see=dist<330&&clearLine(c.x,c.y,F.x,F.y);
   let tx,ty;
-  if(dist<330&&clearLine(c.x,c.y,F.x,F.y)){tx=px;ty=py;c.wp=null}
-  else{c.wpT-=dt;if(!c.wp||c.wpT<=0||Math.hypot(c.wp.x-c.x,c.wp.y-c.y)<46){c.wp=nextNode(c.x,c.y,F.x,F.y);c.wpT=1.2}tx=c.wp.x;ty=c.wp.y}
+  if(see){tx=px;ty=py;c.wp=null}
+  else{c.wpT-=dt;const gx=c.role==='cut'?px:F.x,gy=c.role==='cut'?py:F.y;
+    if(!c.wp||c.wpT<=0||Math.hypot(c.wp.x-c.x,c.wp.y-c.y)<46){c.wp=nextNode(c.x,c.y,clamp(gx,R/2,WORLD-R/2),clamp(gy,R/2,WORLD-R/2));c.wpT=1.2}tx=c.wp.x;ty=c.wp.y}
+  const ramming=c.role==='ram'&&see&&dist>58&&dist<230&&P.car&&!TUT.active;
+  if(ramming){tx=F.x+tvx*.12;ty=F.y+tvy*.12}
   const d=angDiff(c.a,Math.atan2(ty-c.y,tx-c.x)),vf=vfOf(c);
   let want=TUT.active?Math.min(c.maxV,315):c.maxV;
   if(Math.abs(d)>1&&vf>170)want=90;
   if(dist<70)want=Math.hypot(tvx,tvy)+40;
+  if(ramming){want=c.maxV*1.08;if(!c.ramming){c.ramming=true;RUN.rams++}}else c.ramming=false;
   drive(c,dt,want,d*2.6,vf);
   if(Math.abs(d)>1&&vf>120)c.hb=true;
 }
@@ -2514,7 +2587,7 @@ function tutText(){
   if(TUT.step===5)return(touch?(ONE.on?'自動油門！左右滑動轉向，跟箭頭開到光圈。左下「煞車」停車，按住「手煞車」轉彎可甩尾（不強制）。':'往哪推就往哪開，跟箭頭開到光圈。按住「手煞車」轉彎可甩尾拿獎金（不強制）。'):'W／S 油門煞車、A／D 轉向，跟箭頭開到光圈。空白鍵轉彎可甩尾（不強制）。')+(TUT.drifted?' ✓ 已成功甩尾！':'');
   if(TUT.step===6)return'示範：你有 1 星通緝。開離警車、躲出視線，星星閃爍後下降。警察抓不到你。';
   if(TUT.step===7)return'正式局賺到目標 35%／70% 跳三選一升級。這次只在教學有效。';
-  if(TUT.step===8)return'正式目標：90 秒賺到目標金額，再甩掉所有星等。準備好就開始！';
+  if(TUT.step===8)return'正式目標：90 秒賺到目標金額、甩掉所有星等，再按「💰 兌現」帶走。被通緝時賺錢有加成，敢不敢多賺一點？';
   return'';
 }
 function tutRender(){
@@ -2673,16 +2746,17 @@ function stuntUpdate(dt){
       if(o===c||!o.ai||T-(o.nearT||-9)<2.5)continue;
       const dx=o.x-c.x,dy=o.y-c.y,lx=dx*ca+dy*sa,ly=-dx*sa+dy*ca;
       if(Math.abs(lx)<34&&Math.abs(ly)>23&&Math.abs(ly)<50){
-        o.nearT=T;RUN.near++;const got=addCash(25*equipBonus().near,false,c.x,c.y);
+        o.nearT=T;RUN.near++;bumpCombo();const cop=o.liv==='police';
+        const got=addCash(25*equipBonus().near*(cop?2:1),false,c.x,c.y);
         const slowed=triggerSlowmo();
-        pop('擦車 +$'+got+(slowed?'　慢動作！':''),'#7dd7ff');sfx('near');
+        pop((cop?'擦過警車 +$':'擦車 +$')+got+(slowed?'　慢動作！':''),cop?'#ff7dd0':'#7dd7ff');sfx('near');
       }
     }
   }
   if(c.hb&&sp>110&&Math.abs(c.vl)>70){
     RUN.driftT+=dt;RUN.driftSfxT-=dt;
     if(RUN.driftSfxT<=0){RUN.driftSfxT=.35;sfx('drift')}
-    if(RUN.driftT>=1){RUN.driftT-=1;RUN.driftPts+=Math.round(20*equipBonus().drift);const got=addCash(20*equipBonus().drift,false,c.x,c.y);pop('甩尾 +$'+got,'#ffb0ff')}
+    if(RUN.driftT>=1){RUN.driftT-=1;if(RUN.comboT>0)RUN.comboT=4+equipBonus().combo;RUN.driftPts+=Math.round(20*equipBonus().drift);const got=addCash(20*equipBonus().drift,false,c.x,c.y);pop('甩尾 +$'+got,'#ffb0ff')}
   }else RUN.driftT=Math.max(0,RUN.driftT-dt*2);
 }
 function runUpdate(dt){
@@ -2693,14 +2767,17 @@ function runUpdate(dt){
   stuntUpdate(dt);
   const sec=Math.ceil(RUN.left);
   if(sec<=5&&sec>=1&&sec!==RUN.lastTick){RUN.lastTick=sec;sfx('tick')}
-  if(RUN.pendingWin){RUN.pendingWin=false;gameOver('escape');return}
+  if(RUN.pendingWin){RUN.pendingWin=false;
+    if(MP.active){gameOver('escape');return} // multiplayer keeps the instant finish
+    if(!RUN.cashHinted&&canCashOut()){RUN.cashHinted=true;sfx('done');toast(isTouch?'達標！點「💰 兌現」帶走，或繼續賺更多':'達標！按 C 或「💰 兌現」帶走，或繼續賺更多')}}
   if(MP.active){RUN.pendingUp=false;if(RUN.left<=0){RUN.left=0;gameOver('time')}return} // no upgrade pause in multiplayer: the shared clock never stops
-  const marks=[.35,.7];
+  const marks=UP_MARKS;
   if(RUN.upIdx<marks.length&&P.cash>=DAILY.target*marks[RUN.upIdx])RUN.pendingUp=true;
   if(RUN.pendingUp&&mode==='play'){showUpgrade();return}
-  if(RUN.left<=0){RUN.left=0;gameOver('time')}
+  if(RUN.left<=0){RUN.left=0;gameOver(canCashOut()?'escape':'time')}
 }
 
+function cashOut(){if(canCashOut())gameOver('escape')}
 /* ---------- managers ---------- */
 let mgrT=0;
 function managers(dt){
@@ -2716,6 +2793,7 @@ function managers(dt){
   if(pol.length>want){pol.sort((a,b)=>b.d-a.d);for(const o of pol.slice(0,pol.length-want))if(o.d>vr+100){const i=cars.indexOf(o.c);if(i>=0)cars.splice(i,1)}}
   if(traffic<26){spawnTraffic(false);spawnTraffic(false)}
   if(pol.length<want){spawnPolice(false);if(stars>2)spawnPolice(false)}
+  if(mode==='play'&&!TUT.active&&stars>=3&&P.car){RUN.blockT-=.35;if(RUN.blockT<=0)RUN.blockT=spawnRoadblock()?14-stars*1.5:1.5}
   let side=0;
   for(let k=peds.length-1;k>=0;k--){const p=peds[k];if(Math.hypot(p.x-F.x,p.y-F.y)>1500){peds.splice(k,1);continue}if(p.mode==='side')side++}
   for(let k=0;k<3&&side+k<48;k++)spawnPed(false);
@@ -3595,7 +3673,7 @@ function screenFx(){
 }
 
 /* ---------- HUD ---------- */
-const H={runTime:$('runTime'),runGoal:$('runGoal'),runBarF:$('runBarF'),combo:$('combo'),comboT:$('comboT'),comboF:$('comboF'),heatf:$('heatf'),wstat:$('wstat'),obj:$('obj'),crime:$('crime'),crimeM:$('crimeM'),crimeS:$('crimeS'),hurt:$('hurt'),stars:$('stars'),starB:[...document.querySelectorAll('#stars b')],cash:$('cash'),spd:$('spd'),hpl:$('hpl'),hpf:$('hpf'),hint:$('hint'),bust:$('bust'),bustf:$('bustf'),use:$('bUse'),alt:$('bAlt'),toast:$('toast')};
+const H={runTime:$('runTime'),runGoal:$('runGoal'),runBarF:$('runBarF'),combo:$('combo'),comboT:$('comboT'),comboF:$('comboF'),heatf:$('heatf'),wstat:$('wstat'),obj:$('obj'),crime:$('crime'),crimeM:$('crimeM'),crimeS:$('crimeS'),hurt:$('hurt'),stars:$('stars'),starB:[...document.querySelectorAll('#stars b')],cash:$('cash'),spd:$('spd'),hpl:$('hpl'),hpf:$('hpf'),hint:$('hint'),bust:$('bust'),bustf:$('bustf'),use:$('bUse'),alt:$('bAlt'),toast:$('toast'),cashBtn:$('cashBtn')};
 const lastV={};
 function setT(el,k,v){if(lastV[k]!==v){lastV[k]=v;el.textContent=v}}
 function setP(k,v,f){if(lastV[k]!==v){lastV[k]=v;f(v)}}
@@ -3609,9 +3687,10 @@ function hud(){
   setP('flash',stars>0&&!seen&&unseen>.6,v=>H.stars.classList.toggle('flash',v));
   setP('heatW',stars>=5?100:Math.round(stars?heat-stars*100:heat),v=>H.heatf.style.width=clamp(v,0,100)+'%');
   let ws='';
+  const hm=stars>0&&!TUT.active?'賞金×'+heatMult()+' ':'';
   if(stars===0){if(heat>1)ws=`熱度 ${Math.round(heat)}/100`}
-  else if(seen)ws='警察看到你了';
-  else ws=VW<640?`躲藏中 ${Math.max(1,Math.ceil((UP.plate?5:8)-unseen))}秒降星`:`躲藏中，${Math.max(1,Math.ceil((UP.plate?5:8)-unseen))} 秒後降 1 星`;
+  else if(seen)ws=hm+'警察看到你了';
+  else ws=hm+(VW<640?`躲 ${Math.max(1,Math.ceil((UP.plate?5:8)-unseen))}秒降星`:`躲藏中，${Math.max(1,Math.ceil((UP.plate?5:8)-unseen))} 秒後降 1 星`);
   setT(H.wstat,'wstat',ws);
   const t=objTarget();
   setP('obj',M.step<0?'':M.label+'|'+M.sub+'|'+(t?Math.round(Math.hypot(t.x-focus().x,t.y-focus().y)/10):0),v=>{
@@ -3642,6 +3721,9 @@ function hud(){
     setT(H.runGoal,'runGoal',VW<640||(VW>VH&&VH<500)?'$'+P.cash.toLocaleString()+'/$'+DAILY.target.toLocaleString()+(P.cash>=DAILY.target?(stars?' 甩掉通緝！':' 達標！'):' ×'+DAILY.mult):'通緝令 $'+P.cash.toLocaleString()+' / $'+DAILY.target.toLocaleString()+(P.cash>=DAILY.target?(stars?'・甩掉通緝就成功':'・達標！'):'・賞金 ×'+DAILY.mult));
     setP('runBar',Math.round(clamp(P.cash/DAILY.target,0,1)*100),v=>H.runBarF.style.width=v+'%');
   }
+  const co=canCashOut();
+  setP('cashOn',co,v=>H.cashBtn.classList.toggle('hide',!v));
+  if(co)setT(H.cashBtn,'cashBtn','💰 兌現 $'+(P.cash+Math.round(200*DAILY.mult)).toLocaleString()+(isTouch?'':'（C）'));
   setP('comboOn',RUN.combo>1&&RUN.comboT>0,v=>H.combo.classList.toggle('on',v));
   if(RUN.combo>1)setT(H.comboT,'comboT','Combo '+RUN.combo+'　×'+comboMult());
   setP('comboBar',Math.round(clamp(RUN.comboT/(4+equipBonus().combo),0,1)*100),v=>H.comboF.style.width=v+'%');
@@ -5311,13 +5393,14 @@ function fmtT(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padSta
 function gameOver(kind){
   if(mode!=='play'||TUT.active)return;mode='over';
   const bonus=kind==='escape'?Math.round(200*DAILY.mult):0;
-  const kept=kind==='escape'?P.cash+bonus:kind==='busted'?Math.floor(P.cash*.5):kind==='wasted'?Math.floor(P.cash*.6):P.cash;
+  const hot=kind==='time'&&stars>0;
+  const kept=kind==='escape'?P.cash+bonus:kind==='busted'?Math.floor(P.cash*.5):kind==='wasted'?Math.floor(P.cash*.6):hot?Math.floor(P.cash*.7):P.cash;
   let best=0;try{best=+localStorage.getItem('nh_best')||0}catch(e){}
   const recSingle=!MP.active&&kept>best&&kept>0;if(recSingle){best=kept;try{localStorage.setItem('nh_best',String(best))}catch(e){}}
   const giftDue=isNewbie()&&!giftClaimed; // first formal run ever (tutorial never reaches gameOver)
   const recorded=recordRun(kind,kept),rec=recorded.isRecord;
   best=Math.max(best,statsBest());
-  lastResult={kind,kept,earned:RUN.earned,target:DAILY.target,maxStars,bestCombo:RUN.bestCombo,
+  lastResult={kind,kept,earned:RUN.earned,target:DAILY.target,maxStars,bestCombo:RUN.bestCombo,takedowns:RUN.takedowns,
     near:RUN.near,driftPts:RUN.driftPts,jobs,seatTier:GAR.seat,bestTier:RUN.bestTier,
     owned:terrOwnedCount(),dex:GAR.counts.filter(c=>c>0).length,date:dateKey()};
   const dr=dailyRecord();if(!MP.active){dr.best=Math.max(dr.best||0,kept);if(kind==='escape')dr.done=true;saveDaily(dr);updateDailyCard()}
@@ -5327,8 +5410,8 @@ function gameOver(kind){
   else if(kind==='time')hint=short>0?`只差 $${short.toLocaleString()} 就達標！`:`已達標，只差甩掉 ${stars} 星通緝！`;
   else if(kind==='wasted')hint=short>0?`只差 $${short.toLocaleString()} 就達標！`:'已經達標了，下次小心車流！';
   $('ovT').textContent=kind==='escape'?'成功甩掉！':kind==='busted'?'被逮捕了':kind==='time'?'時間到':'你倒下了';
-  $('ovP').textContent=(kind==='escape'?`通緝令完成，額外賞金 +$${bonus.toLocaleString()}！`:kind==='busted'?'警察把你攔下帶走了，只保留一半現金。':kind==='time'?'90 秒到了，這張通緝令先結算。':'被車撞得太重，只保留六成現金。')+(hint?' '+hint:'')+(rec?' 🏆 新紀錄！':'')+(dr.done?' 今日通緝令已完成 ✓':'');
-  const st=[['本局帶走','$'+kept.toLocaleString()],['本局賺到','$'+RUN.earned.toLocaleString()],['目標','$'+DAILY.target.toLocaleString()],['最佳紀錄','$'+best.toLocaleString()],['最高 Combo',RUN.bestCombo+'（×'+comboMult(RUN.bestCombo)+'）'],['擦車',RUN.near+' 次'],['甩尾分',RUN.driftPts+' 分'],['最高通緝',maxStars+' 星'],['完成跑腿',jobs+' 趟'],['用時',fmtT(runT)]];
+  $('ovP').textContent=(kind==='escape'?`通緝令完成，額外賞金 +$${bonus.toLocaleString()}！`:kind==='busted'?'警察把你攔下帶走了，只保留一半現金。':kind==='time'?(hot?'時間到時還在被通緝，被警方追回三成現金。':'90 秒到了，這張通緝令先結算。'):'被車撞得太重，只保留六成現金。')+(hint?' '+hint:'')+(rec?' 🏆 新紀錄！':'')+(dr.done?' 今日通緝令已完成 ✓':'');
+  const st=[['本局帶走','$'+kept.toLocaleString()],['本局賺到','$'+RUN.earned.toLocaleString()],['目標','$'+DAILY.target.toLocaleString()],['最佳紀錄','$'+best.toLocaleString()],['最高 Combo',RUN.bestCombo+'（×'+comboMult(RUN.bestCombo)+'）'],['擦車',RUN.near+' 次'],['甩尾分',RUN.driftPts+' 分'],['最高通緝',maxStars+' 星（賞金 ×'+heatMult(maxStars)+'）'],['撞毀警車',RUN.takedowns+' 台'],['完成跑腿',jobs+' 趟'],['用時',fmtT(runT)]];
   const box=$('ovStats');box.textContent='';
   for(const[k,v]of st){const d=document.createElement('div');d.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(b);box.append(d)}
   sfx(kind==='escape'?'win':'lose');
@@ -5447,7 +5530,9 @@ window.addEventListener('keydown',e=>{
   if(e.code==='KeyP'||e.code==='Escape')togglePause();
   if(e.code==='KeyM'){setSound(!sound)}
   if(e.code==='KeyR'){musSet(MUS.st+1,true)}
+  if(e.code==='KeyC')cashOut();
 });
+$('cashBtn').addEventListener('click',e=>{e.preventDefault();cashOut();cv.focus()});
 window.addEventListener('keyup',e=>{keys[e.code]=false});
 window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 function setTouch(){if(!isTouch){isTouch=true;document.body.classList.add('touch')}}
