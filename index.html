@@ -58,6 +58,10 @@ body.touch #hint{bottom:calc(env(safe-area-inset-bottom) + 138px)}
 #bust i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:6px;overflow:hidden}
 #bust s{display:block;height:100%;width:0;background:#ff4d4d}
 #muteBtn{pointer-events:auto;position:absolute;left:calc(env(safe-area-inset-left) + 64px);top:160px;width:44px;height:44px;border-radius:12px;border:0;background:var(--panel);color:var(--ink);font:700 18px/1 inherit;cursor:pointer}
+#radioBtn{pointer-events:auto;position:absolute;left:calc(env(safe-area-inset-left) + 116px);top:160px;width:44px;height:44px;border-radius:12px;border:0;background:var(--panel);color:var(--ink);font:700 18px/1 inherit;cursor:pointer}
+.mus{align-items:center;flex-wrap:wrap}.mus .go{flex:1 1 220px}
+.mus label{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);font-size:14px;white-space:nowrap}
+.mus input[type=range]{width:130px;accent-color:var(--amber)}
 #pauseBtn{pointer-events:auto;position:absolute;left:calc(env(safe-area-inset-left) + 12px);top:160px;width:44px;height:44px;border-radius:12px;border:0;background:var(--panel);color:var(--ink);font:700 15px/1 inherit;cursor:pointer}
 #pauseBtn:focus-visible,.go:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #touch{display:none;pointer-events:none}
@@ -414,8 +418,9 @@ body.mp #mpRank{display:block}
    column; single line, never拆字. */
 #obj{position:fixed;left:calc(50% + 42px);transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 134px);margin:0;padding:4px 12px;border:0;border-radius:999px;background:var(--panel);font-size:12px;max-width:calc(100vw - 116px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 #obj small{display:inline;margin-left:7px;font-size:11px}
-#pauseBtn,#muteBtn{width:38px;height:38px}
+#pauseBtn,#muteBtn,#radioBtn{width:38px;height:38px}
 #muteBtn{left:calc(env(safe-area-inset-left) + 56px)}
+#radioBtn{left:calc(env(safe-area-inset-left) + 100px)}
 /* Countdown is a compact top-centre pill (same language as landscape),
    sized to fit between minimap and stars panel at 320-430px wide;
    the progress bar wraps to its own row inside the pill. */
@@ -484,8 +489,9 @@ body.tutorial[data-tut-step="1"][data-tut-sub="2"] #runHud{display:flex}
    whose left:12px would otherwise win over right+width and dump the
    ranking on top of the tilt button. */
 #mpRank{left:auto;right:calc(env(safe-area-inset-right) + 10px);top:calc(env(safe-area-inset-top) + 130px);width:174px;padding:5px 9px 6px;font-size:11.5px;line-height:1.4}
-#pauseBtn,#muteBtn{width:36px;height:36px}
+#pauseBtn,#muteBtn,#radioBtn{width:36px;height:36px}
 #muteBtn{left:calc(env(safe-area-inset-left) + 54px)}
+#radioBtn{left:calc(env(safe-area-inset-left) + 96px)}
 #bTilt,#bCal{height:32px;padding:0 11px;font-size:12.5px}
 #bCal{left:calc(env(safe-area-inset-left) + 98px)}
 #bUse{width:68px;height:68px;right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 16px);font-size:15px}
@@ -609,6 +615,7 @@ body.tankover #bFire,body.tankover #tkPauseBtn{display:none}
   <div id="bust">警察包圍中，快逃！<i><s id="bustf"></s></i></div>
   <button id="pauseBtn" aria-label="暫停">❚❚</button>
   <button id="muteBtn" aria-label="音效開關">🔊</button>
+  <button id="radioBtn" aria-label="切換電台">📻</button>
   <div id="mpRank" title="點一下收合／展開排名"><h3>🏁 即時排名</h3><div id="mpRankRows"></div></div>
 </div>
 <div id="touch">
@@ -641,6 +648,7 @@ body.tankover #bFire,body.tankover #tkPauseBtn{display:none}
     <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button><button class="go alt" id="arBtn">📷 AR 實景：關</button></div>
     <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button><button class="go alt" id="garageBtn">🚗 車庫</button><button class="go alt" id="terrBtn">🗺️ 地盤</button><button class="go alt" id="tankBtn">🪖 坦克競技場</button></div>
     <div class="row" id="menuRow2"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button><button class="go alt" id="rankBtn">🏆 戰績</button><button class="go alt" id="oneBtn">☝️ 一指操作：關</button><button class="go alt" id="qrBtn">📱 QR 入局</button><button class="go alt" id="camBtn">🎥 視角：俯視</button></div>
+    <div class="row mus" id="musRow"><button class="go alt" id="radioMenuBtn">📻 霓虹電波 FM 98.7</button><label>🎵 音樂<input type="range" id="musVol" min="0" max="100" step="5" value="70" aria-label="音樂音量"><span id="musVolT">70%</span></label></div>
     <p id="arNote">📷 AR 實景：用後鏡頭當背景，城市半透明疊在真實世界。影像只在本機顯示、不上傳；每次開啟遊戲預設關閉，要用再自己打開。</p>
     <p id="audioState" role="status">點「啟用聲音」測試；iPhone 若仍無聲，請關閉側邊靜音開關並調高音量。</p>
     <div class="keys">
@@ -648,7 +656,7 @@ body.tankover #bFire,body.tankover #tkPauseBtn{display:none}
         <p><kbd>W A S D</kbd> 或方向鍵：走路、開車</p>
         <p><kbd>E</kbd> 或 <kbd>F</kbd>：上車／下車</p>
         <p><kbd>空白鍵</kbd> 手煞車甩尾，<kbd>Shift</kbd> 奔跑</p>
-        <p><kbd>P</kbd> 暫停，<kbd>M</kbd> 靜音</p></div>
+        <p><kbd>P</kbd> 暫停，<kbd>M</kbd> 靜音，<kbd>R</kbd> 換電台</p></div>
       <div><h2>手機</h2>
         <p>左半邊按住拖曳：搖桿（開車時往哪推就往哪開）</p>
         <p>右下「上車／下車」，旁邊「跑」或「手煞車」</p>
@@ -727,13 +735,14 @@ body.tankover #bFire,body.tankover #tkPauseBtn{display:none}
     <h1 style="font-size:34px">暫停中</h1>
     <div class="row"><button class="go" id="resumeBtn">繼續</button><button class="go alt" id="restartBtn">重新開始</button></div>
     <div class="row"><button class="go alt" id="soundBtn">音效：開</button><button class="go alt" id="pauseCamBtn">🎥 視角：俯視</button></div>
+    <div class="row mus"><button class="go alt" id="radioPauseBtn">📻 霓虹電波 FM 98.7</button><label>🎵 音樂<input type="range" id="musVolP" min="0" max="100" step="5" value="70" aria-label="音樂音量"><span id="musVolPT">70%</span></label></div>
     <div class="row arOnly"><button class="go alt" id="arPhotoBtnP">📸 AR 拍照（實景＋遊戲）</button></div>
     <div class="keys">
       <div><h2>電腦</h2>
         <p><kbd>W A S D</kbd> 或方向鍵：走路、開車</p>
         <p><kbd>E</kbd> 或 <kbd>F</kbd>：上車／下車</p>
         <p><kbd>空白鍵</kbd> 手煞車甩尾，<kbd>Shift</kbd> 奔跑</p>
-        <p><kbd>P</kbd> 暫停，<kbd>M</kbd> 靜音</p></div>
+        <p><kbd>P</kbd> 暫停，<kbd>M</kbd> 靜音，<kbd>R</kbd> 換電台</p></div>
       <div><h2>手機</h2>
         <p>左半邊按住拖曳：搖桿</p>
         <p>右下「上車／下車」，旁邊「跑」或「手煞車」</p>
@@ -1696,6 +1705,201 @@ function sfx(k,v){
   if(AC.state==='running'){playSfx(k,v);return}
   // suspended / interrupted (common on iOS): resume, then replay instead of dropping the sound
   try{const pr=AC.resume();if(pr&&pr.then)pr.then(()=>{syncAudioUI();if(sound)playSfx(k,v)}).catch(()=>syncAudioUI());else playSfx(k,v)}catch(e){syncAudioUI()}
+}
+/* ---------- music: original procedural car radio + chase score ----------
+   Every note here is composed in this file and synthesised live with Web Audio:
+   no samples, no audio files, no third-party or game tracks. Four made-up
+   stations (or radio off) plus a tension layer that grows with the wanted
+   level. Music follows the sound switch (M / 🔊) and has its own volume. */
+const MUS={st:0,vol:.7,bus:null,sBus:null,filt:null,cBus:null,cFilt:null,crk:null,nb:null,next:0,step:0,bar:0,lastLv:1};
+try{const s=localStorage.getItem('nh_station');if(s!==null&&+s>=0&&+s<=4)MUS.st=+s;const v=localStorage.getItem('nh_musvol');if(v!==null)MUS.vol=clamp(+v/100,0,1)}catch(e){}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function mRng(seed){let s=(seed*2654435761>>>0)||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+function mNote(type,f,t,dur,vol,d,o){
+  o=o||{};const osc=AC.createOscillator(),g=AC.createGain();osc.type=type;osc.frequency.setValueAtTime(f,t);
+  if(o.det)osc.detune.setValueAtTime(o.det,t);
+  if(o.glide)osc.frequency.exponentialRampToValueAtTime(o.glide,t+(o.gt||dur*.5));
+  let n=osc;
+  if(o.cut){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.Q.value=o.q||.8;fl.frequency.setValueAtTime(o.cut,t);if(o.cutEnd)fl.frequency.exponentialRampToValueAtTime(o.cutEnd,t+(o.ct||dur));osc.connect(fl);n=fl}
+  const a=o.a||.005,end=t+dur;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+a);
+  if(o.dec)g.gain.setTargetAtTime(0,t+a,o.dec);
+  else{const r=Math.min(o.r||.05,dur*.5);if(end-r>t+a)g.gain.setValueAtTime(vol,end-r);g.gain.linearRampToValueAtTime(0,end)}
+  n.connect(g);g.connect(d);osc.start(t);osc.stop(end+.03);
+}
+function mNoise(t,dur,vol,d,ft,f,f2,q,dec){
+  const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=MUS.nb;
+  fl.type=ft||'highpass';fl.frequency.setValueAtTime(f||1000,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);if(q)fl.Q.value=q;
+  g.gain.setValueAtTime(vol,t);if(dec)g.gain.setTargetAtTime(0,t+.002,dec);else g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  s.connect(fl);fl.connect(g);g.connect(d);s.start(t,Math.random()*.6);s.stop(t+dur+.02);
+}
+function mKick(t,v,d){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(48,t+.11);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.36);o.connect(g);g.connect(d);o.start(t);o.stop(t+.38);mNoise(t,.018,v*.22,d,'highpass',2800)}
+function mSnare(t,v,d,long){mNoise(t,long?.38:.2,v*.6,d,'bandpass',1800,0,.7,long?.12:.055);mNote('triangle',210,t,.12,v*.35,d,{glide:140,gt:.08,dec:.03})}
+function mClap(t,v,d){for(let i=0;i<3;i++)mNoise(t+i*.011,.025,v*.45,d,'bandpass',1250,0,1.1);mNoise(t+.033,.24,v*.5,d,'bandpass',1150,0,1,.07)}
+function mHat(t,v,d,open){mNoise(t,open?.26:.05,v,d,'highpass',7600,0,0,open?.07:.014)}
+function mPad(ns,t,dur,vol,d,cut,type){
+  const fl=AC.createBiquadFilter(),g=AC.createGain(),v=vol/ns.length;fl.type='lowpass';fl.frequency.value=cut||1400;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.35,dur*.25));g.gain.setValueAtTime(v,t+dur*.78);g.gain.linearRampToValueAtTime(0,t+dur);
+  fl.connect(g);g.connect(d);
+  for(const m of ns)for(const det of[-8,8]){const o=AC.createOscillator();o.type=type||'sawtooth';o.frequency.value=mf(m);o.detune.value=det;o.connect(fl);o.start(t);o.stop(t+dur+.05)}
+}
+function mKeys(m,t,dur,v,d){mNote('sine',mf(m),t,dur,v,d,{a:.006,dec:dur*.32});mNote('triangle',mf(m+12),t,dur*.5,v*.16,d,{a:.004,dec:.08})}
+/* melody: rhythm template + stepwise walk in the scale, strong beats land on chord tones */
+const RHY=[
+  [[0,3],[3,1],[4,2],[6,2],[8,4],[12,2],[14,2]],
+  [[0,2],[2,2],[4,4],[10,2],[12,4]],
+  [[0,6],[6,2],[8,2],[10,6]],
+  [[2,2],[4,2],[6,4],[11,1],[12,4]],
+  [[0,4],[4,4],[8,8]],
+  [[0,1],[2,1],[3,3],[8,1],[10,1],[11,5]]
+];
+function mPhrase(seed,ch,key,scale,lo,sparse){
+  const R=mRng(seed),pcs=ch.n.map(m=>((m%12)+12)%12),pool=[];
+  for(let m=lo;m<=lo+16;m++)if(scale.includes(((m-key)%12+12)%12))pool.push(m);
+  const pat=RHY[Math.floor(R()*RHY.length)],out=[];let i=2+Math.floor(R()*(pool.length-4));
+  for(const[s,l]of pat){
+    if(sparse&&R()<.35)continue;
+    i=clamp(i+Math.floor(R()*5)-2,0,pool.length-1);let m=pool[i];
+    const strong=s%4===0||l>=4;let best=m,bd=99;
+    for(let k=-3;k<=3;k++){const pc=((m+k)%12+12)%12;if(pcs.includes(pc)&&Math.abs(k)<bd){bd=Math.abs(k);best=m+k}}
+    if(strong||bd===1)m=best;
+    out.push([s,l,m]);
+  }
+  return out;
+}
+function leadSeed(st,bar){const b=bar%16;return st*1000+(b%4)+(b===15?50:0)+(b>=8?20:0)}
+const MCH=(r,n)=>({r,n});
+const STATIONS=[
+  {name:'霓虹電波 FM 98.7',tag:'合成器夜駕',bpm:100,key:57,scale:[0,2,3,5,7,8,10],
+   prog:[MCH(45,[57,60,64]),MCH(41,[57,60,65]),MCH(36,[55,60,64]),MCH(43,[55,59,62]),MCH(45,[57,60,64]),MCH(41,[57,60,65]),MCH(43,[55,59,62]),MCH(40,[56,59,64])],
+   play(s,bar,t,S,d,ch){
+     const b=bar%16;
+     if(s===0)this.ph=b>=8?mPhrase(leadSeed(0,bar),ch,57,this.scale,69):null;
+     if(s%4===0)mKick(t,.85,d);
+     if(s===4||s===12)mSnare(t,.6,d,true);
+     if(b===15&&s>=12)mSnare(t,.18+(s-12)*.08,d);
+     if(s%2===0)mHat(t,s%4===2?.16:.07,d);
+     if(s%2===0)mNote('sawtooth',mf(ch.r+(s%4===2?12:0)),t,S*1.7,.3,d,{cut:1100,cutEnd:260,dec:.09});
+     if(s===0)mPad(ch.n,t,S*16,.2,d,1500);
+     if(b>=4)mNote('triangle',mf(ch.n[[0,1,2,1][s%4]]+(s>=8?24:12)),t,S*.9,.065,d,{dec:.05});
+     if(this.ph)for(const[o,l,m]of this.ph)if(o===s)mNote('square',mf(m),t,S*l*.95,.07,d,{cut:1900,a:.012,r:.06,det:5});
+   }},
+  {name:'港口低頻 104.1',tag:'Lo-fi 嘻哈',bpm:84,lvl:1.9,swing:.2,crackle:1,key:60,scale:[0,2,4,5,7,9,11],
+   prog:[MCH(38,[53,57,60,64]),MCH(43,[53,59,64]),MCH(36,[52,55,59,62]),MCH(45,[55,61,65])],
+   play(s,bar,t,S,d,ch){
+     const b=bar%16;
+     if(s===0)this.ph=b>=8||b%4===3?mPhrase(leadSeed(1,bar),ch,60,this.scale,72,true):null;
+     if(s===0)mKick(t,.8,d);if(s===7&&bar%2)mKick(t,.45,d);if(s===10)mKick(t,.65,d);
+     if(s===4||s===12){mNoise(t,.22,.32,d,'bandpass',1500,0,.6,.06);mNote('triangle',190,t,.1,.18,d,{dec:.03})}
+     if(s%2===0)mHat(t,s%4===2?.11:.075,d);else if((s*7+bar)%5===0)mHat(t,.035,d);
+     if(s===0)for(const m of ch.n)mKeys(m,t+(m-ch.n[0])*.004,S*8,.07,d);
+     if(s===10&&bar%2===0)for(const m of ch.n)mKeys(m,t,S*5,.045,d);
+     if(s===0)mNote('triangle',mf(ch.r),t,S*6,.42,d,{a:.01,r:.12,cut:600});
+     if(s===10)mNote('triangle',mf(ch.r+7),t,S*3,.32,d,{a:.01,r:.08,cut:600});
+     if(this.ph)for(const[o,l,m]of this.ph)if(o===s)mNote('triangle',mf(m),t,S*l*.9,.075,d,{cut:2200,a:.03,r:.1});
+   }},
+  {name:'午夜碼頭 91.5',tag:'放克迪斯可',bpm:116,key:64,scale:[0,2,3,5,7,9,10],bpc:2,
+   prog:[MCH(40,[55,59,62,66]),MCH(45,[55,59,61,64]),MCH(40,[55,59,62,66]),MCH(36,[55,59,62,64]),MCH(35,[54,57,59,63])],
+   bars:[0,0,1,1,0,0,3,4],
+   play(s,bar,t,S,d,ch){
+     const b=bar%16;
+     if(s===0)this.ph=b>=8?mPhrase(leadSeed(2,bar),ch,64,this.scale,71):null;
+     if(s%4===0)mKick(t,.85,d);
+     if(s===4||s===12)mClap(t,.6,d);
+     if(s%4===2)mHat(t,.13,d,true);else if(s%2)mHat(t,.06,d);
+     const bp={0:0,2:12,3:0,6:12,8:0,10:12,11:10,14:12}[s];
+     if(bp!==undefined)mNote('square',mf(ch.r+bp),t,S*1.4,.2,d,{cut:1300,cutEnd:400,dec:.07});
+     if([2,6,7,10,14].includes(s)&&(s!==7||bar%2))for(const m of ch.n)mNote('square',mf(m+12),t,S*.7,.028,d,{cut:2600,dec:.035});
+     if(s===0&&b>=8&&bar%2===0)mPad(ch.n,t,S*32,.16,d,2300);
+     if(this.ph)for(const[o,l,m]of this.ph)if(o===s){mNote('sawtooth',mf(m),t,S*l*.9,.055,d,{cut:2400,a:.015,r:.06});mNote('square',mf(m+12),t,S*l*.9,.025,d,{cut:3000,a:.015,r:.06})}
+   }},
+  {name:'暗巷 88.8',tag:'暗黑電子',bpm:140,lvl:.65,key:53,scale:[0,2,3,5,7,8,11],bpc:2,
+   prog:[MCH(41,[53,56,60]),MCH(37,[53,56,61]),MCH(46,[53,58,61]),MCH(36,[52,55,60])],
+   play(s,bar,t,S,d,ch){
+     const b=bar%16;
+     if(s===0)this.ph=b>=4?mPhrase(leadSeed(3,bar),ch,53,this.scale,77,b<8):null;
+     const sub=(f,du,g)=>{mNote('sine',f,t,du,.5,d,{a:.005,r:.08,glide:g?f/2:0,gt:S*2});mNote('triangle',f*2,t,du*.6,.1,d,{a:.005,dec:.08})};
+     if(s===0){mKick(t,.8,d);sub(mf(ch.r),S*6)}
+     if(s===10){mKick(t,.6,d);sub(mf(ch.r),S*3)}
+     if(s===6&&bar%2)sub(mf(ch.r+12),S*3,1);
+     if(s===8)mClap(t,.7,d);
+     mHat(t,s%2===0?.085:.045,d);if(bar%4===3&&s>=12)mHat(t+S/2,.05,d);
+     if(s===0&&bar%2===0)mPad(ch.n,t,S*32,.12,d,850);
+     if(this.ph)for(const[o,l,m]of this.ph)if(o===s){mNote('triangle',mf(m),t,S*Math.max(2,l),.08,d,{dec:.16});mNote('sine',mf(m+12),t,S*2,.03,d,{dec:.07})}
+   }}
+];
+const RADIO_OFF={bpm:124,prog:[MCH(45,[57,60,64])]};
+/* chase score: same tempo and key as the station, a 3-3-2 pulse that thickens per star */
+function chasePlay(s,bar,t,S,d,root,lv){
+  const base=40+(((root-40)%12)+12)%12,acc=s===0||s===3||s===6||s===8||s===11||s===14;
+  mNote('sawtooth',mf(base),t,S*.9,acc?.2:.09,d,{cut:acc?1500:650,cutEnd:280,dec:.05});
+  if(s%2===0||lv>=3)mHat(t,acc?.07:.04,d);
+  if(lv>=2&&(s===0||s===6||s===11)){mNote('sine',s===0?115:s===6?92:102,t,.3,.42,d,{glide:58,gt:.22,dec:.09});mNoise(t,.08,.18,d,'lowpass',500)}
+  if(lv>=3&&s===0&&bar%2===0)mPad([base+24,base+27,base+30],t,S*32,.11,d,2600);
+  if(lv>=4&&s===8&&bar%4===3)mNote('sawtooth',mf(base+12),t,S*8,.07,d,{glide:mf(base+24),gt:S*8,cut:900,cutEnd:4000,a:S*4,r:.05});
+  if(lv>=5&&s>=12)mSnare(t,.1+(s-12)*.06,d);
+}
+function musBuild(){
+  try{
+    MUS.nb=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=MUS.nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+    MUS.bus=AC.createGain();MUS.bus.gain.value=0;MUS.bus.connect(master||AC.destination);
+    MUS.filt=AC.createBiquadFilter();MUS.filt.type='lowpass';MUS.filt.frequency.value=18000;MUS.filt.connect(MUS.bus);
+    MUS.sBus=AC.createGain();MUS.sBus.gain.value=0;MUS.sBus.connect(MUS.filt);
+    MUS.cFilt=AC.createBiquadFilter();MUS.cFilt.type='lowpass';MUS.cFilt.frequency.value=18000;MUS.cFilt.connect(MUS.bus);
+    MUS.cBus=AC.createGain();MUS.cBus.gain.value=0;MUS.cBus.connect(MUS.cFilt);
+    // vinyl crackle for the lo-fi station: a looping buffer of sparse clicks
+    const cb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),c=cb.getChannelData(0);
+    for(let i=0;i<c.length;i++)c[i]=Math.random()<.0009?(Math.random()*2-1):(Math.random()*2-1)*.012;
+    const src=AC.createBufferSource(),hp=AC.createBiquadFilter();src.buffer=cb;src.loop=true;hp.type='highpass';hp.frequency.value=1200;
+    MUS.crk=AC.createGain();MUS.crk.gain.value=0;src.connect(hp);hp.connect(MUS.crk);MUS.crk.connect(MUS.filt);src.start();
+  }catch(e){MUS.bus=null}
+}
+function musLabel(){return MUS.st<4?STATIONS[MUS.st].name:'電台關閉'}
+function musSyncUI(){
+  const n=musLabel(),tag=MUS.st<4?'｜'+STATIONS[MUS.st].tag:'';
+  for(const id of['radioMenuBtn','radioPauseBtn']){const b=$(id);if(b)b.textContent='📻 '+n+tag}
+  const rb=$('radioBtn');if(rb){rb.textContent=MUS.st<4?'📻':'📴';rb.title='切換電台（目前：'+n+'）';rb.setAttribute('aria-label',rb.title)}
+  for(const id of['musVol','musVolP']){const r=$(id);if(r&&+r.value!==Math.round(MUS.vol*100))r.value=Math.round(MUS.vol*100)}
+  for(const id of['musVolT','musVolPT']){const s=$(id);if(s)s.textContent=Math.round(MUS.vol*100)+'%'}
+}
+function musSet(i,announce){
+  MUS.st=((i%5)+5)%5;try{localStorage.setItem('nh_station',MUS.st)}catch(e){}
+  MUS.step=0;MUS.bar=0;MUS.next=0;
+  if(sound)audioInit();
+  if(AC&&AC.state==='running'&&sound&&MUS.vol>0){
+    if(!MUS.bus)musBuild();
+    if(MUS.bus){const t=AC.currentTime;MUS.next=t+.34;
+      try{mNoise(t,.3,.22,MUS.bus,'bandpass',2800,1100,.6);mNote('sine',1900,t,.24,.025,MUS.bus,{glide:700});
+        if(MUS.st<4)STATIONS[MUS.st].prog[0].n.forEach((m,k)=>mNote('triangle',mf(m+12),t+.3+k*.08,.3,.09,MUS.bus,{dec:.08}))}catch(e){}}
+  }
+  musSyncUI();
+  if(announce)toast('📻 '+musLabel()+(MUS.st<4?'｜'+STATIONS[MUS.st].tag:'')+(sound?'':'（目前靜音）'));
+}
+function musVolume(v){MUS.vol=clamp(v,0,1);try{localStorage.setItem('nh_musvol',Math.round(MUS.vol*100))}catch(e){}musSyncUI();if(sound&&MUS.vol>0)audioInit()}
+function musicTick(){
+  if(!AC||AC.state!=='running')return;
+  if(!MUS.bus){musBuild();if(!MUS.bus)return}
+  const now=AC.currentTime,hid=document.hidden,st=MUS.st<4?STATIONS[MUS.st]:null;
+  const paused=mode==='pause'||mode==='upgrade'||mode==='tankpause',foot=mode==='play'&&!P.car;
+  let lv=0;if(mode==='play'||mode==='pause'||mode==='upgrade')lv=Math.min(5,stars|0);else if(mode==='tank'||mode==='tankpause')lv=2;
+  const active=sound&&!hid&&MUS.vol>0,sOn=active&&!!st;
+  MUS.bus.gain.setTargetAtTime(active?MUS.vol*.5:0,now,.08);
+  MUS.sBus.gain.setTargetAtTime(sOn?(paused?.55:foot?.6:mode==='menu'?.85:1)*(1-.08*lv)*(st.lvl||1):0,now,.15);
+  MUS.filt.frequency.setTargetAtTime(paused?520:foot?950:18000,now,.2);
+  MUS.cBus.gain.setTargetAtTime(active&&lv>0?[0,.75,.95,1.15,1.35,1.5][lv]:0,now,lv>0?.4:1.1);
+  MUS.cFilt.frequency.setTargetAtTime(paused?600:18000,now,.2);
+  MUS.crk.gain.setTargetAtTime(sOn&&st.crackle?1:0,now,.2);
+  if(lv>0)MUS.lastLv=lv;
+  const chaseOn=lv>0||MUS.cBus.gain.value>.02;
+  if(!active||(!sOn&&!chaseOn)){MUS.next=0;return}
+  const clk=st||RADIO_OFF,S=60/clk.bpm/4;
+  if(MUS.next<now-.05)MUS.next=now+.06; // first start, or catch up after a stall instead of a burst of notes
+  while(MUS.next<now+.22){
+    const s=MUS.step,bar=MUS.bar,ci=clk.bars?clk.bars[bar%clk.bars.length]:Math.floor(bar/(clk.bpc||1))%clk.prog.length,ch=clk.prog[ci];
+    const t=MUS.next+(clk.swing&&s%2?S*clk.swing:0);
+    try{if(sOn)st.play(s,bar,t,S,MUS.sBus,ch);if(chaseOn)chasePlay(s,bar,t,S,MUS.cBus,ch.r,MUS.lastLv)}catch(e){}
+    MUS.next+=S;if(++MUS.step>=16){MUS.step=0;MUS.bar++}
+  }
 }
 /* ---------- oriented-box collision ---------- */
 function obb(ax,ay,aa,ahl,ahw,bx,by,ba,bhl,bhw){
@@ -2878,7 +3082,7 @@ function drawArrow(){
     var obs=drawArrow._obs;
   }else{
   var obs=[{left:SAFE.l+12,top:SAFE.t+12,right:SAFE.l+12+miniSize,bottom:SAFE.t+12+miniSize}];
-  for(const id of['runHud','panel','obj','mpRank','combo','crime','toast','hint','bust','pauseBtn','muteBtn','bTilt','bCal','bUse','bAlt','bGas','bBrake','joyTip','tutCard']){
+  for(const id of['runHud','panel','obj','mpRank','combo','crime','toast','hint','bust','pauseBtn','muteBtn','radioBtn','bTilt','bCal','bUse','bAlt','bGas','bBrake','joyTip','tutCard']){
     const el=$(id);if(!el)continue;
     if(['combo','crime','toast','hint'].includes(id)&&!el.classList.contains('on'))continue;
     const cs=getComputedStyle(el);
@@ -5226,8 +5430,12 @@ $('restartBtn').addEventListener('click',()=>{if(MP.active){toast('多人對戰�
 $('audioBtn').addEventListener('click',()=>{if(!sound)setSound(true);else audioInit(true)});
 $('soundBtn').addEventListener('click',()=>setSound(!sound));
 $('muteBtn').addEventListener('click',()=>{setSound(!sound);cv.focus()});
+$('radioBtn').addEventListener('click',()=>{musSet(MUS.st+1,true);cv.focus()});
+for(const id of['radioMenuBtn','radioPauseBtn'])$(id).addEventListener('click',()=>musSet(MUS.st+1,true));
+for(const id of['musVol','musVolP'])$(id).addEventListener('input',e=>musVolume(+e.target.value/100));
+musSyncUI();
 setSound(sound,true);updateDailyCard();syncMenuTut();
-document.querySelectorAll('button').forEach(b=>{if(!['audioBtn','soundBtn','muteBtn','startBtn','againBtn','tutBtn','tutNext','tutSkip','bFire','tkStartBtn','tkAgainBtn'].includes(b.id))b.addEventListener('click',()=>sfx('click'))});
+document.querySelectorAll('button').forEach(b=>{if(!['audioBtn','soundBtn','muteBtn','radioBtn','radioMenuBtn','radioPauseBtn','startBtn','againBtn','tutBtn','tutNext','tutSkip','bFire','tkStartBtn','tkAgainBtn'].includes(b.id))b.addEventListener('click',()=>sfx('click'))});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play'&&!MP.active)togglePause();else if(document.hidden&&mode==='tank')tankPauseToggle()});
 
 /* ---------- input ---------- */
@@ -5238,6 +5446,7 @@ window.addEventListener('keydown',e=>{
   if(mode==='play'&&(e.code==='KeyE'||e.code==='KeyF'))usePressed=true;
   if(e.code==='KeyP'||e.code==='Escape')togglePause();
   if(e.code==='KeyM'){setSound(!sound)}
+  if(e.code==='KeyR'){musSet(MUS.st+1,true)}
 });
 window.addEventListener('keyup',e=>{keys[e.code]=false});
 window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
@@ -5297,7 +5506,7 @@ function resize(){
   const r=$('safe').getBoundingClientRect();SAFE={l:r.left,t:r.top};
   const land=VW>VH&&VH<500;
   miniSize=Math.round(land?clamp(VH*.24,76,96):VW<640?Math.round(clamp(VW*.23,72,90)):Math.max(104,Math.min(170,Math.min(VW,VH)*.3)));
-  $('pauseBtn').style.top=$('muteBtn').style.top=(SAFE.t+(land?8:12)+miniSize+(land?8:10))+'px';
+  $('pauseBtn').style.top=$('muteBtn').style.top=$('radioBtn').style.top=(SAFE.t+(land?8:12)+miniSize+(land?8:10))+'px';
   $('bTilt').style.top=$('bCal').style.top=(SAFE.t+(land?8:12)+miniSize+(land?52:62))+'px';
   if(mode.startsWith('tank')&&TANK.started)tkAdaptArena();
 }
@@ -5316,6 +5525,7 @@ function frame(now){
   if(mode==='pause'||mode==='upgrade')audioUpdate(0);
   if(mode==='play'||mode==='upgrade'||mode==='over')flyUpdate(raw);
   if(!mode.startsWith('tank')){cameraUpdate(mode==='pause'?0:dt);arApplyParallax()}
+  musicTick();
   render();hud();
   requestAnimationFrame(frame);
 }
