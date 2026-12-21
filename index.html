@@ -609,6 +609,15 @@ body.newbie #misBox{display:none}
 #evBan.on{opacity:1;transform:translate(-50%,0) scale(1)}
 #evBanM{display:block;font-size:21px;font-weight:900}
 #evBanS{display:block;font-size:13.5px;color:#c9d3e6;margin-top:3px;text-wrap:balance}
+#classOv{z-index:55}#classOv .card{max-width:560px}
+.clsSub{color:#9fb0cc;font-size:13px;margin:6px 0 10px;line-height:1.5}
+.clsForm{display:flex;gap:8px;flex-wrap:wrap}.clsForm input{flex:1 1 120px;min-width:0;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(10,16,32,.6);color:var(--ink);font:700 17px/1 inherit;padding:0 12px}
+.clsForm .go{flex:0 0 96px;min-height:46px}
+#clsStatus{color:#c9d3e6;font-size:13.5px;margin:8px 0}
+#classOv .rankList{max-height:calc(100vh - 360px)}
+.rankRow.me{border-color:rgba(125,215,255,.7);background:rgba(57,208,255,.14)}
+#ovClass{margin:0 0 10px;border:1px solid rgba(125,215,255,.6);background:rgba(57,208,255,.12);border-radius:12px;padding:9px 12px;font-weight:800;color:#bfeaff;font-size:15.5px;cursor:pointer}
+#ovClass:empty{display:none}
 </style>
 </head>
 <body>
@@ -671,7 +680,7 @@ body.newbie #misBox{display:none}
     <p id="tutHint"></p>
     <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button><button class="go alt" id="arBtn">📷 AR 實景：關</button></div>
     <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button><button class="go alt" id="garageBtn">🚗 車庫</button><button class="go alt" id="terrBtn">🗺️ 地盤</button><button class="go alt" id="tankBtn">🪖 坦克競技場</button></div>
-    <div class="row" id="menuRow2"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button><button class="go alt" id="rankBtn">🏆 戰績</button><button class="go alt" id="oneBtn">☝️ 一指操作：關</button><button class="go alt" id="qrBtn">📱 QR 入局</button><button class="go alt" id="camBtn">🎥 視角：俯視</button></div>
+    <div class="row" id="menuRow2"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button><button class="go alt" id="rankBtn">🏆 戰績</button><button class="go alt hide" id="classBtn">🏫 全班排行榜</button><button class="go alt" id="oneBtn">☝️ 一指操作：關</button><button class="go alt" id="qrBtn">📱 QR 入局</button><button class="go alt" id="camBtn">🎥 視角：俯視</button></div>
     <div class="row mus" id="musRow"><button class="go alt" id="radioMenuBtn">📻 霓虹電波 FM 98.7</button><label>🎵 音樂<input type="range" id="musVol" min="0" max="100" step="5" value="70" aria-label="音樂音量"><span id="musVolT">70%</span></label></div>
     <p id="arNote">📷 AR 實景：用後鏡頭當背景，城市半透明疊在真實世界。影像只在本機顯示、不上傳；每次開啟遊戲預設關閉，要用再自己打開。</p>
     <p id="audioState" role="status">點「啟用聲音」測試；iPhone 若仍無聲，請關閉側邊靜音開關並調高音量。</p>
@@ -756,6 +765,16 @@ body.newbie #misBox{display:none}
     <div class="row"><button class="go alt" id="rankBackBtn">返回</button></div>
   </div>
 </div>
+<div class="ov hide" id="classOv" role="dialog" aria-label="全班排行榜">
+  <div class="card">
+    <h1 style="font-size:30px;margin:0">🏫 全班<em>排行榜</em></h1>
+    <p class="clsSub">輸入老師給的班級代碼和你的暱稱（請用暱稱或座號，不要用真實全名）。每次單人結算會自動上傳：最高通過關卡、累積星數、單局帶走金額，同班的人都看得到。</p>
+    <div class="clsForm"><input id="clsRoom" maxlength="12" placeholder="班級代碼，例如 301" autocomplete="off" aria-label="班級代碼"><input id="clsName" maxlength="12" placeholder="暱稱" autocomplete="off" aria-label="暱稱"><button class="go" id="clsSave">加入</button></div>
+    <p id="clsStatus" role="status"></p>
+    <div class="rankList" id="clsList"></div>
+    <div class="row"><button class="go alt" id="clsReloadBtn">重新整理</button><button class="go alt" id="clsBackBtn">返回</button></div>
+  </div>
+</div>
 <div class="ov hide" id="pauseOv">
   <div class="card">
     <h1 style="font-size:34px">暫停中</h1>
@@ -793,6 +812,7 @@ body.newbie #misBox{display:none}
     <div class="stats" id="ovStats"></div>
     <div id="mpResults"></div>
     <div id="ovRank"></div>
+    <div id="ovClass" role="button" tabindex="0"></div>
     <div id="ovChal"></div>
     <div id="ovMis"></div>
     <div class="row" id="overMain"><button class="go" id="againBtn">再玩一局</button><button class="go alt" id="shareBtn">📸 分享戰績＋挑戰</button></div>
@@ -802,6 +822,7 @@ body.newbie #misBox{display:none}
     <div class="row" id="overNav">
       <button class="go alt" id="overGarageBtn">🚗 車庫合成</button>
       <button class="go alt" id="overTerrBtn">🗺️ 地盤</button>
+      <button class="go alt hide" id="overClassBtn">🏫 全班</button>
       <button class="go alt" id="overMenuBtn">回主選單</button>
     </div>
     <div class="row" id="mpOverBtns" style="display:none">
@@ -5506,7 +5527,7 @@ function evCash(x,y,n,r0,r1,vals,ttl){
   }
 }
 function evSpawnCar(opt){
-  const s=roadSpawn(380,1100,false,false);if(!s)return null;
+  const s=roadSpawn(380,1100,false,false)||roadSpawn(300,1600,false,false)||roadSpawn(200,2200,false,false);if(!s)return null;
   const c=makeCar(s.x,s.y,s.a,Object.assign({ai:'traffic',st:s.st},opt));
   c.hb=false;c.vx=Math.cos(s.a)*120;c.vy=Math.sin(s.a)*120;c.ev=true;return c;
 }
@@ -5638,6 +5659,80 @@ function misRender(el){
 }
 misFill();saveMis();
 
+/* ---------- class leaderboard ----------
+   Students in one class type the same class code (or open a link with
+   ?class=CODE) plus a nickname. Every single-player settlement inserts one
+   row (highest stage cleared, total stage stars, cash banked this run) into
+   a Supabase table through its public REST API; the board reads a view that
+   keeps each nickname's best. Insert-only from the browser: nothing here can
+   edit or delete rows. Hidden entirely until LB.url/LB.key are set. */
+const LB={url:'',key:''};
+const lbOn=()=>!!(LB.url&&LB.key);
+const lbRoom=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
+const lbName=v=>String(v||'').replace(/[<>&"'\\]/g,'').trim().slice(0,12);
+const LBME=(()=>{const d={room:'',name:''};
+  try{const r=JSON.parse(localStorage.getItem('nh_class')||'null');if(r&&typeof r==='object'){d.room=lbRoom(r.room);d.name=lbName(r.name)}}catch(e){}
+  try{const q=lbRoom(new URLSearchParams(location.search).get('class'));if(q.length>=2)d.room=q}catch(e){}
+  return d})();
+function lbSave(){try{localStorage.setItem('nh_class',JSON.stringify(LBME))}catch(e){}}
+async function lbFetch(path,opt,extra){
+  const h=Object.assign({apikey:LB.key,Authorization:'Bearer '+LB.key,'Content-Type':'application/json'},extra||{});
+  const r=await fetch(LB.url+'/rest/v1/'+path,Object.assign({headers:h},opt||{}));
+  if(!r.ok)throw new Error('HTTP '+r.status);return r;
+}
+async function lbSubmit(best){
+  if(!lbOn()||LBME.room.length<2||!LBME.name)return false;
+  const row={room:LBME.room,name:LBME.name,stage:clamp(STG.max-1,0,999),stars:clamp(stageStarTotal(),0,2997),best:clamp(Math.floor(+best)||0,0,1e7)};
+  await lbFetch('nh_scores',{method:'POST',body:JSON.stringify(row)},{Prefer:'return=minimal'});return true;
+}
+async function lbBoard(room){
+  const r=await lbFetch('nh_board?room=eq.'+encodeURIComponent(room)+'&select=name,stage,stars,best,runs&order=stage.desc,stars.desc,best.desc&limit=60');
+  const a=await r.json();return Array.isArray(a)?a:[];
+}
+function lbRenderList(rows){
+  const list=$('clsList');list.textContent='';
+  if(!rows.length){const d=document.createElement('div');d.className='rankEmpty';d.textContent='這個班級還沒有人上榜。玩一局單人關卡，結算後就會出現！';list.append(d);return}
+  const medals=['🥇','🥈','🥉'];
+  rows.forEach((r,i)=>{
+    const row=document.createElement('div');row.className='rankRow'+(i===0?' top1':'')+(lbName(r.name)===LBME.name?' me':'');
+    const no=document.createElement('span');no.className='no';no.textContent=medals[i]||(i+1);
+    const nm=document.createElement('span');nm.className='meta';nm.textContent=lbName(r.name)+(lbName(r.name)===LBME.name?'（你）':'');
+    const st=document.createElement('span');st.className='amt';st.textContent='第 '+(r.stage|0)+' 關 ⭐'+(r.stars|0);
+    const bt=document.createElement('span');bt.className='dt';bt.textContent='$'+(+r.best||0).toLocaleString();
+    row.append(no,nm,st,bt);list.append(row);
+  });
+}
+let clsReturn='menu';
+async function lbRefresh(){
+  const s=$('clsStatus');
+  if(LBME.room.length<2){s.textContent='先輸入班級代碼（2～12 個英文字母或數字）和暱稱。';$('clsList').textContent='';return}
+  s.textContent='讀取班級 '+LBME.room+' 的排行榜…';
+  try{const rows=await lbBoard(LBME.room);lbRenderList(rows);s.textContent='班級 '+LBME.room+'・'+rows.length+' 人上榜'+(LBME.name?'':'｜填暱稱才會上傳你的成績')}
+  catch(e){s.textContent='連不上排行榜，請檢查網路後再試一次。'}
+}
+function openClass(from){
+  clsReturn=from||'menu';hide('menu');hide('overOv');
+  $('clsRoom').value=LBME.room;$('clsName').value=LBME.name;show('classOv');lbRefresh();
+}
+function closeClass(){hide('classOv');if(clsReturn==='over')show('overOv');else{show('menu');syncMenuTut()}cv.focus()}
+async function lbJoin(){
+  const room=lbRoom($('clsRoom').value),name=lbName($('clsName').value);
+  if(room.length<2||!name){$('clsStatus').textContent='班級代碼至少 2 個字（英文或數字），暱稱不能空白。';return}
+  LBME.room=room;LBME.name=name;lbSave();$('clsRoom').value=room;$('clsName').value=name;
+  try{if(STATS.length||STG.max>1)await lbSubmit(statsBest())}catch(e){}
+  lbRefresh();
+}
+/* after a single-player settlement: upload, then show the class rank */
+async function lbAfterRun(kept){
+  const el=$('ovClass');if(!el)return;el.textContent='';
+  if(!lbOn())return;
+  if(LBME.room.length<2||!LBME.name){el.textContent='🏫 輸入班級代碼，和同學比誰關卡打得遠 →';el.dataset.open='1';return}
+  el.dataset.open='1';el.textContent='🏫 上傳到班級 '+LBME.room+'…';
+  try{await lbSubmit(kept);const rows=await lbBoard(LBME.room);const i=rows.findIndex(r=>lbName(r.name)===LBME.name);
+    el.textContent=i>=0?'🏫 班級 '+LBME.room+'：你排第 '+(i+1)+' 名（共 '+rows.length+' 人）'+(i>0?'，前一名在第 '+(rows[i-1].stage|0)+' 關 ⭐'+(rows[i-1].stars|0):'，全班第一！'):'🏫 已上傳到班級 '+LBME.room}
+  catch(e){el.textContent='🏫 排行榜暫時連不上，下一局會再上傳'}
+}
+function syncClassBtns(){for(const id of['classBtn','overClassBtn']){const b=$(id);if(b)b.classList.toggle('hide',!lbOn())}}
 function show(id){$(id).classList.remove('hide')}
 function hide(id){$(id).classList.add('hide')}
 function fmtT(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
@@ -5699,6 +5794,7 @@ function gameOver(kind){
   if(lastResult){lastResult.owned=terr.owned;lastResult.dex=GAR.counts.filter(c=>c>0).length}
   $('ovRank').textContent=rec?'🏆 新紀錄！$'+kept.toLocaleString()+' 登上個人排行榜第一名':'';
   $('ovChal').textContent=judgeChallenge(kept)||'';
+  $('ovClass').textContent='';delete $('ovClass').dataset.open;if(stg)lbAfterRun(kept);
   if(rec||(CHAL&&CHAL.win===true))setTimeout(()=>sfx('merge'),1050);
   $('againBtn').style.display=MP.active?'none':'block';
   {const os=$('ovStage');os.textContent='';
@@ -5780,6 +5876,14 @@ $('arBtn').addEventListener('click',()=>toggleAR());syncArBtn();
 $('arPhotoBtnP').addEventListener('click',()=>arPhoto());
 $('arPhotoBtnO').addEventListener('click',()=>arPhoto());
 $('startBtn').addEventListener('click',startFormal);
+$('classBtn').addEventListener('click',()=>openClass('menu'));
+$('overClassBtn').addEventListener('click',()=>openClass('over'));
+$('ovClass').addEventListener('click',()=>{if($('ovClass').dataset.open)openClass('over')});
+$('clsSave').addEventListener('click',lbJoin);
+$('clsReloadBtn').addEventListener('click',lbRefresh);
+$('clsBackBtn').addEventListener('click',closeClass);
+for(const id of['clsRoom','clsName'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter')lbJoin()});
+syncClassBtns();
 $('tutBtn').addEventListener('click',startTutorial);
 $('tutNext').addEventListener('click',tutNext);
 $('tutSkip').addEventListener('click',tutSkip);
