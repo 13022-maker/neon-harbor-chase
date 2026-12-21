@@ -591,6 +591,24 @@ body.tankover #bFire,body.tankover #tkPauseBtn{display:none}
 .tkDiff button b{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){#stars.flash b.on{animation:none}#toast{transition:none}}
+/* retention pass: stage card, missions, event banner */
+.stgTop{display:flex;align-items:center;gap:8px}.stgTop b{flex:1}
+.stgNav{flex:0 0 36px;height:32px;border:0;border-radius:9px;background:rgba(238,242,250,.14);color:var(--ink);font:800 15px/1 inherit;cursor:pointer}.stgNav:disabled{opacity:.3;cursor:default}
+#misBox{border:1px solid rgba(125,215,255,.35);background:rgba(57,208,255,.06);border-radius:14px;padding:10px 14px;margin:0 0 14px;text-align:left;font-size:14px}
+#misBox>b,#ovMis>b{color:#7dd7ff;display:block;margin-bottom:4px}
+.misRow{position:relative;display:flex;justify-content:space-between;gap:8px;padding:4px 0 7px;color:#eef2fa}
+.misRow em{font-style:normal;color:#b8c2d6;font-size:12.5px;white-space:nowrap}
+.misRow::after{content:'';position:absolute;left:0;right:0;bottom:1px;height:3px;border-radius:2px;background:rgba(255,255,255,.1)}
+.misRow i{position:absolute;left:0;bottom:1px;height:3px;border-radius:2px;background:#7dd7ff;z-index:1}
+.misDone{color:#8cff6a;font-weight:700;margin:2px 0 4px}
+#ovMis{margin:10px 0;text-align:left;font-size:14px}#ovMis:empty{display:none}
+#ovStage{font-size:21px;font-weight:900;color:#ffd15a;margin:4px 0 10px}#ovStage:empty{display:none}
+#ovStage small{display:block;font-size:14px;font-weight:600;color:#c9d3e6;margin-top:3px}
+body.newbie #misBox{display:none}
+#evBan{position:absolute;left:50%;top:60%;transform:translate(-50%,8px) scale(.96);background:rgba(10,16,32,.9);border:2px solid #ffc23d;color:#fff;padding:9px 18px;border-radius:16px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:92vw;width:max-content}
+#evBan.on{opacity:1;transform:translate(-50%,0) scale(1)}
+#evBanM{display:block;font-size:21px;font-weight:900}
+#evBanS{display:block;font-size:13.5px;color:#c9d3e6;margin-top:3px;text-wrap:balance}
 </style>
 </head>
 <body>
@@ -613,6 +631,7 @@ body.tankover #bFire,body.tankover #tkPauseBtn{display:none}
   <div id="combo"><span id="comboT"></span><i><s id="comboF"></s></i></div>
   <div id="pops"></div>
   <div id="crime"><span id="crimeM"></span><small id="crimeS"></small></div>
+  <div id="evBan" role="status"><b id="evBanM"></b><small id="evBanS"></small></div>
   <div id="toast"></div>
   <div id="hint"></div>
   <div id="bust">警察包圍中，快逃！<i><s id="bustf"></s></i></div>
@@ -646,6 +665,7 @@ body.tankover #bFire,body.tankover #tkPauseBtn{display:none}
     <p id="heroTag">90 秒，你能搶多少？</p>
     <p class="sub">夜裡的港口城市，一台車、一條街、一路警笛。原創俯視角開放城市｜可玩原型</p>
     <div id="daily"></div>
+    <div id="misBox"></div>
     <div id="chalBanner" class="hide"></div>
     <button class="go" id="tutBtn">🎓 新手教學課程</button>
     <p id="tutHint"></p>
@@ -769,10 +789,12 @@ body.tankover #bFire,body.tankover #tkPauseBtn{display:none}
   <div class="card" style="max-width:420px;text-align:center">
     <h1 id="ovT" style="font-size:40px">被逮捕了</h1>
     <p class="sub" id="ovP"></p>
+    <div id="ovStage"></div>
     <div class="stats" id="ovStats"></div>
     <div id="mpResults"></div>
     <div id="ovRank"></div>
     <div id="ovChal"></div>
+    <div id="ovMis"></div>
     <div class="row" id="overMain"><button class="go" id="againBtn">再玩一局</button><button class="go alt" id="shareBtn">📸 分享戰績＋挑戰</button></div>
     <div class="row arOnly"><button class="go alt" id="arPhotoBtnO">📸 AR 拍照（實景＋戰績）</button></div>
     <div id="ovGarage"></div>
@@ -955,7 +977,7 @@ const heatMult=s=>TUT.active?1:1+.25*Math.min(5,Math.max(0,s==null?stars:s));
 const UP_MARKS=[.35,.7,1];
 /* cash-out: hitting the target clean no longer ends the run on its own (single player);
    the player banks whenever they like, or keeps pushing for more. */
-const canCashOut=()=>mode==='play'&&!TUT.active&&!MP.active&&RUN&&RUN.started&&stars===0&&P.cash>=DAILY.target;
+const canCashOut=()=>mode==='play'&&!TUT.active&&!MP.active&&RUN&&RUN.started&&stars===0&&P.cash>=DAILY.target&&tdNeedMet();
 function bumpCombo(){RUN.combo=RUN.comboT>0?RUN.combo+1:1;RUN.comboT=4+equipBonus().combo;RUN.bestCombo=Math.max(RUN.bestCombo,RUN.combo)}
 function comboMult(c){return Math.min(5,1+Math.floor(Math.max(0,(c==null?RUN.combo:c)-1)/3))}
 function freshRun(){return{left:DAILY.dur,bestTier:-1,earned:0,inf:[0,0,0,0,0,0,0,0,0],combo:0,comboT:0,bestCombo:0,near:0,driftPts:0,driftT:0,driftSfxT:0,upIdx:0,pendingUp:false,pendingWin:false,lastTick:99,started:false,takedowns:0,cashHinted:false,blockT:8,rams:0}}
@@ -966,12 +988,16 @@ const MP={active:false,host:false,code:'',peer:null,conn:null,conns:new Map(),pl
 function dailyRecord(){try{return JSON.parse(localStorage.getItem('nh_daily_'+DAILY.key)||'{}')}catch(e){return{}}}
 function saveDaily(r){try{localStorage.setItem('nh_daily_'+DAILY.key,JSON.stringify(r))}catch(e){}}
 function updateDailyCard(){
-  const el=$('daily');if(!el)return;const r=dailyRecord();
-  el.innerHTML='';
-  const b=document.createElement('b');b.textContent='📜 每日高賞金通緝令「'+DAILY.name+'」';el.append(b);
+  const el=$('daily');if(!el)return;el.textContent='';
+  const c=stageCfg(STG.cur),m=c.mod?MODS[c.mod]:null;
+  const top=document.createElement('div');top.className='stgTop';
+  const nav=(t,dis,lab,d)=>{const b=document.createElement('button');b.className='stgNav';b.textContent=t;b.disabled=dis;b.setAttribute('aria-label',lab);b.addEventListener('click',()=>stageSetCur(STG.cur+d));return b};
+  const b=document.createElement('b');b.textContent='🎯 第 '+c.n+' 關「'+c.name+'」'+(STG.stars[c.n]?' '+starStr(STG.stars[c.n]):'');
+  top.append(nav('◀',STG.cur<=1,'上一關',-1),b,nav('▶',STG.cur>=STG.max,'下一關',1));el.append(top);
   const sm=document.createElement('small');
-  sm.textContent=DAILY.key+'｜90 秒內賺到 $'+DAILY.target.toLocaleString()+'、甩掉通緝後兌現｜賞金 ×'+DAILY.mult+(r.done?'｜今日已完成 ✓':'')+(r.best?'｜今日最佳 $'+Number(r.best).toLocaleString():'');
+  sm.textContent=c.dur+' 秒賺 $'+c.target.toLocaleString()+'、甩掉通緝後兌現｜賞金 ×'+c.mult+(m?'｜'+m.n+'：'+(c.mod==='boss'?'撞毀 '+c.needTd+' 台警車才能兌現':m.d):'')+'｜已解鎖第 '+STG.max+' 關・累積 ⭐'+stageStarTotal();
   el.append(sm);
+  misRender($('misBox'));
 }
 /* ---------- garage: merge collection (P1) ----------
    Six tiers; every world car carries a tier (colour-coded), settlement
@@ -1228,7 +1254,7 @@ function drawShareCard(r){
   g.beginPath();if(g.roundRect)g.roundRect(36,36,W-72,H-72,44);else g.rect(36,36,W-72,H-72);g.stroke();g.shadowBlur=0;
   g.textAlign='center';g.textBaseline='middle';
   g.fillStyle='#eef2fa';g.font='900 104px '+F;g.fillText('霓港追逐',W/2,168);
-  g.fillStyle='#9fb0cc';g.font='700 40px '+F;g.fillText('90 秒通緝令戰績',W/2,248);
+  g.fillStyle='#9fb0cc';g.font='700 40px '+F;g.fillText(r.stage?'第 '+r.stage+' 關'+(r.rating?' '+starStr(r.rating):'')+'・累積 ⭐'+(r.starTotal||0):'90 秒通緝令戰績',W/2,248);
   /* blocky car + driver */
   const tier=r.seatTier>=0?r.seatTier:(r.bestTier>=0?r.bestTier:2),col=CAR_TIERS[tier].col;
   g.save();g.translate(W/2,420);g.scale(6.4,6.4);
@@ -1524,7 +1550,7 @@ $('qrShareBtn').addEventListener('click',()=>{shareQrPoster(false)});
 $('qrDlBtn').addEventListener('click',()=>{shareQrPoster(true)});
 
 function resetRun(countPlay){
-  DAILY=dailyFor();RUN=freshRun();RUN.started=true;curDistrict=-1;distToastAt=T+2.6;
+  DAILY=dailyFor();if(!MP.active)applyStage();RUN=freshRun();RUN.started=true;curDistrict=-1;distToastAt=T+2.6;
   for(const k in UP)UP[k]=false;
   if(countPlay){const r=dailyRecord();r.plays=(r.plays||0)+1;saveDaily(r)}
   updateDailyCard();
@@ -1536,7 +1562,7 @@ function pop(m,col){
 }
 function addCash(base,useCombo,fx,fy){
   const seatMul=(P.car&&P.car.seat)?seatBonus(P.car.tier).cash:1;
-  const amt=Math.max(5,Math.round(base*(useCombo?comboMult():1)*DAILY.mult*seatMul*terrCashMul()*equipBonus().cash*heatMult()/5)*5);
+  const amt=Math.max(5,Math.round(base*(useCombo?comboMult():1)*DAILY.mult*seatMul*terrCashMul()*equipBonus().cash*heatMult()*stageCashMul()/5)*5);
   P.cash+=amt;RUN.earned+=amt;gainInf(amt/30);
   spawnCashFly(fx,fy,amt);
   if(!TUT.active){const marks=UP_MARKS;
@@ -1969,16 +1995,16 @@ function sparkAt(x,y,n){for(let k=0;k<n&&sparks.length<160;k++){const a=Math.ran
 /* ---------- car physics ---------- */
 function addSkid(a,b,c,d){const o=skidI*4;skid[o]=a;skid[o+1]=b;skid[o+2]=c;skid[o+3]=d;skidI=(skidI+1)%700;skidN=Math.min(700,skidN+1)}
 function hurtCar(c,dmg,src){
-  if(c.dead)return;if(c===P.car&&UP.armor)dmg*=.5;if(c===P.car&&c.seat)dmg*=seatBonus(c.tier).dmg;
+  if(c.dead)return;if(c===P.car&&UP.armor)dmg*=.5;if(c.armored)dmg*=.6;if(c===P.car&&c.seat)dmg*=seatBonus(c.tier).dmg;
   const byPlayer=!!src&&src===P.car&&c!==P.car;
   c.hp-=dmg*(c.liv==='police'?(byPlayer?1.15:.6):1);
   if(c.hp<=0){const wasCop=c.liv==='police'&&!!c.ai;c.hp=0;c.dead=true;if(c.ai==='traffic')ejectDriver(c);c.ai=null;c.siren=false;c.block=0;if(c===P.car)toast('車子報廢了，下車換一台');
-    if(wasCop&&byPlayer)takedown(c)}
+    if(wasCop&&byPlayer)takedown(c);if(c.armored)evTruckBust(c)}
 }
 /* police takedown: wreck a cruiser with your car for a combo-boosted bounty */
 function takedown(c){
   if(mode!=='play'||TUT.active)return;
-  RUN.takedowns++;bumpCombo();
+  RUN.takedowns++;misAdd('td',1);bumpCombo();
   const got=addCash(150,true,c.x,c.y);
   const slowed=triggerSlowmo();
   pop('💥 撞毀警車 +$'+got+(slowed?'　慢動作！':''),'#ff9b5a');
@@ -2050,7 +2076,7 @@ function carHit(a,b,imp,px,py){
     const o=a===P.car?b:a;
     if(T-o.lastHit<1.2)return;
     if(o.liv==='police'&&o.ai){o.lastHit=T;crime('cop',o.x,o.y)}
-    else if(o.ai==='traffic'&&imp>70){o.lastHit=T;crime('car',o.x,o.y)}
+    else if(o.ai==='traffic'&&imp>70){o.lastHit=T;crime(o.armored?'truck':'car',o.x,o.y)}
     return;
   }
   const F=focus();if(imp>120&&Math.abs(px-F.x)<700&&Math.abs(py-F.y)<700)sparkAt(px,py,5);
@@ -2465,12 +2491,12 @@ function pickupsUpdate(dt){
     const got=addCash(p.v,true,p.x,p.y);
     pop('+$'+got+(comboMult()>1?'　Combo ×'+comboMult():''));
     sfx('cash',RUN.combo);
-    if(p.tut){picks.splice(i,1);continue}
+    if(p.tut||p.ev){picks.splice(i,1);continue}
     let s=randSpot();for(let k=0;k<12&&Math.hypot(s.x-F.x,s.y-F.y)<700;k++)s=randSpot();
     p.x=s.x;p.y=s.y;p.v=pick([50,100,100,150,200]);
   }
 }
-const CRIME={jack:{n:'搶車',v:100},ped:{n:'撞到行人',v:100},cop:{n:'撞警車',v:100},car:{n:'撞民車',v:40}};
+const CRIME={jack:{n:'搶車',v:100},ped:{n:'撞到行人',v:100},cop:{n:'撞警車',v:100},car:{n:'撞民車',v:40},truck:{n:'搶運鈔車',v:100}};
 let crimeTimer=0,lastCrime=null;
 function witnessAt(x,y){for(const c of cars){if(c.liv!=='police'||!c.ai)continue;const d=Math.hypot(c.x-x,c.y-y);if(d<260||(d<560&&clearLine(c.x,c.y,x,y)))return true}return false}
 function crime(kind,x,y){
@@ -2533,6 +2559,7 @@ function nextJob(){
 }
 function objTarget(){
   if(TUT.active)return TUT.target;
+  if(EV.cur&&EV.cur.tgt&&mode==='play')return EV.cur.tgt;
   if(M.step===1&&M.pick)return M.pick;
   if(M.step===2){const c=(startCar&&cars.includes(startCar)&&startCar.hp>0)?startCar:null;if(c)return c;let best=null,bd=1e9;for(const o of cars){if(o.ai||o.hp<=0)continue;const d=Math.hypot(o.x-P.x,o.y-P.y);if(d<bd){bd=d;best=o}}return best}
   if(M.step<0)return null;return{x:M.tx,y:M.ty};
@@ -2547,7 +2574,7 @@ function missionUpdate(dt){
     if(Math.hypot(F.x-M.tx,F.y-M.ty)<70){
       const got=addCash(M.reward,false,M.tx,M.ty);pop('任務 +$'+got);sfx('done');
       if(M.step===3){tutDone=true;try{localStorage.setItem('nh_tut','1')}catch(e){}toast(`教學完成！+$${got}，接下來接跑腿任務`)}
-      else{jobs++;gainInf(6,M.tx,M.ty);toast(`任務完成！+$${got}`)}
+      else{jobs++;misAdd('job',1);gainInf(6,M.tx,M.ty);toast(`任務完成！+$${got}`)}
       nextJob();
     }
   }
@@ -2562,7 +2589,7 @@ function syncMenuTut(){
   if(!tb||!sb)return;
   const nb=isNewbie();
   document.body.classList.toggle('newbie',nb);
-  sb.textContent=nb?'▶ 立刻開搶（90 秒）':'接下通緝令（90 秒）';
+  sb.textContent=nb?'▶ 立刻開搶（90 秒）':'▶ 第 '+STG.cur+' 關（'+stageCfg(STG.cur).dur+' 秒）';
   tb.className=(!nb&&!tutDone)?'go':'go alt';sb.className=(nb||tutDone)?'go':'go alt';
   if(hint)hint.textContent=nb
     ?(giftClaimed?'第一次玩建議先上教學課程熟悉操作，也可以直接開搶。':'🎁 首局禮包：完成第一局，保證入庫一台 Lv2 計程車！也可以先上教學熟悉操作。')
@@ -2746,7 +2773,7 @@ function stuntUpdate(dt){
       if(o===c||!o.ai||T-(o.nearT||-9)<2.5)continue;
       const dx=o.x-c.x,dy=o.y-c.y,lx=dx*ca+dy*sa,ly=-dx*sa+dy*ca;
       if(Math.abs(lx)<34&&Math.abs(ly)>23&&Math.abs(ly)<50){
-        o.nearT=T;RUN.near++;bumpCombo();const cop=o.liv==='police';
+        o.nearT=T;RUN.near++;misAdd('near',1);bumpCombo();const cop=o.liv==='police';
         const got=addCash(25*equipBonus().near*(cop?2:1),false,c.x,c.y);
         const slowed=triggerSlowmo();
         pop((cop?'擦過警車 +$':'擦車 +$')+got+(slowed?'　慢動作！':''),cop?'#ff7dd0':'#7dd7ff');sfx('near');
@@ -2756,7 +2783,7 @@ function stuntUpdate(dt){
   if(c.hb&&sp>110&&Math.abs(c.vl)>70){
     RUN.driftT+=dt;RUN.driftSfxT-=dt;
     if(RUN.driftSfxT<=0){RUN.driftSfxT=.35;sfx('drift')}
-    if(RUN.driftT>=1){RUN.driftT-=1;if(RUN.comboT>0)RUN.comboT=4+equipBonus().combo;RUN.driftPts+=Math.round(20*equipBonus().drift);const got=addCash(20*equipBonus().drift,false,c.x,c.y);pop('甩尾 +$'+got,'#ffb0ff')}
+    if(RUN.driftT>=1){RUN.driftT-=1;misAdd('drift',1);if(RUN.comboT>0)RUN.comboT=4+equipBonus().combo;RUN.driftPts+=Math.round(20*equipBonus().drift);const got=addCash(20*equipBonus().drift,false,c.x,c.y);pop('甩尾 +$'+got,'#ffb0ff')}
   }else RUN.driftT=Math.max(0,RUN.driftT-dt*2);
 }
 function runUpdate(dt){
@@ -2785,11 +2812,11 @@ function managers(dt){
   const F=focus(),vr=viewR();let traffic=0;const pol=[];
   for(let k=cars.length-1;k>=0;k--){
     const c=cars[k];if(c===P.car)continue;const d=Math.hypot(c.x-F.x,c.y-F.y);
-    if(c.ai==='traffic'){if(d>1700&&d>vr){cars.splice(k,1);continue}traffic++}
+    if(c.ai==='traffic'){if(!c.ev&&d>1700&&d>vr){cars.splice(k,1);continue}traffic++}
     else if(c.ai==='police'){if(d>2000&&d>vr){cars.splice(k,1);continue}pol.push({c,d})}
     else if(!c.perm&&d>1800&&d>vr)cars.splice(k,1);
   }
-  const want=(TUT.active&&TUT.step===6)?1:WANT[stars];
+  const want=(TUT.active&&TUT.step===6)?1:WANT[stars]+stageExtraCops();
   if(pol.length>want){pol.sort((a,b)=>b.d-a.d);for(const o of pol.slice(0,pol.length-want))if(o.d>vr+100){const i=cars.indexOf(o.c);if(i>=0)cars.splice(i,1)}}
   if(traffic<26){spawnTraffic(false);spawnTraffic(false)}
   if(pol.length<want){spawnPolice(false);if(stars>2)spawnPolice(false)}
@@ -3116,8 +3143,8 @@ function drawLights(list){
 }
 function drawObjective(){
   const t=objTarget();if(!t)return;
-  const pulse=(T*1.5)%1;
-  if(M.ring){
+  const pulse=(T*1.5)%1,evOn=!!(EV.cur&&EV.cur.tgt);
+  if(evOn?EV.cur.ring:M.ring){
     ctx.globalCompositeOperation='lighter';ctx.drawImage(SPR.cash,t.x-60,t.y-60,120,120);ctx.globalCompositeOperation='source-over';
     ctx.strokeStyle=`rgba(255,194,61,${1-pulse})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(t.x,t.y,20+pulse*40,0,TAU);ctx.stroke();
     ctx.strokeStyle='#ffc23d';ctx.lineWidth=3;ctx.beginPath();ctx.arc(t.x,t.y,26,0,TAU);ctx.stroke();
@@ -3693,14 +3720,15 @@ function hud(){
   else ws=hm+(VW<640?`躲 ${Math.max(1,Math.ceil((UP.plate?5:8)-unseen))}秒降星`:`躲藏中，${Math.max(1,Math.ceil((UP.plate?5:8)-unseen))} 秒後降 1 星`);
   setT(H.wstat,'wstat',ws);
   const t=objTarget();
-  setP('obj',M.step<0?'':M.label+'|'+M.sub+'|'+(t?Math.round(Math.hypot(t.x-focus().x,t.y-focus().y)/10):0),v=>{
+  const evL=TUT.active?null:evLabel();
+  setP('obj',evL?evL[0]+'|'+evL[1]+'|':M.step<0?'':M.label+'|'+((RUN&&RUN.dblT>0&&!TUT.active)?'💰雙倍 '+Math.ceil(RUN.dblT)+'秒・':'')+M.sub+'|'+(t?Math.round(Math.hypot(t.x-focus().x,t.y-focus().y)/10):0),v=>{
     H.obj.textContent='';if(!v)return;let[a,b,d]=v.split('|');
     /* Compact mission pill on phones (portrait or short landscape):
        drop the 跑腿： prefix and compress the reward line so the pill
        never truncates; very narrow portrait also drops the trip count. */
     if(VW<640||(VW>VH&&VH<500)){a=a.replace('跑腿：','');b=b.replace('獎金 ','獎金').replace('，已完成 ','・').replace(' 趟','趟')}
     if(VW<360&&VW<VH){a=a.replace('開到標記點','標記點');b=b.replace(/・\d+趟$/,'')}
-    H.obj.append(a+'　'+d+'m');const s=document.createElement('small');s.textContent=b;H.obj.append(s)});
+    H.obj.append(a+(d?'　'+d+'m':''));const s=document.createElement('small');s.textContent=b;H.obj.append(s)});
   setP('hurt',hurtT>0,v=>H.hurt.classList.toggle('on',v));
   setT(H.cash,'cash','$'+P.cash.toLocaleString());
   if(TUT.active){
@@ -3718,7 +3746,7 @@ function hud(){
   }else{
     setT(H.runTime,'runTime',fmtT(Math.max(0,Math.ceil(RUN.left))));
     setP('runLow',RUN.left<=10,v=>H.runTime.classList.toggle('low',v));
-    setT(H.runGoal,'runGoal',VW<640||(VW>VH&&VH<500)?'$'+P.cash.toLocaleString()+'/$'+DAILY.target.toLocaleString()+(P.cash>=DAILY.target?(stars?' 甩掉通緝！':' 達標！'):' ×'+DAILY.mult):'通緝令 $'+P.cash.toLocaleString()+' / $'+DAILY.target.toLocaleString()+(P.cash>=DAILY.target?(stars?'・甩掉通緝就成功':'・達標！'):'・賞金 ×'+DAILY.mult));
+    setT(H.runGoal,'runGoal',(VW<640||(VW>VH&&VH<500)?'$'+P.cash.toLocaleString()+'/$'+DAILY.target.toLocaleString()+(P.cash>=DAILY.target?(stars?' 甩掉通緝！':' 達標！'):' ×'+DAILY.mult):'通緝令 $'+P.cash.toLocaleString()+' / $'+DAILY.target.toLocaleString()+(P.cash>=DAILY.target?(stars?'・甩掉通緝就成功':'・達標！'):'・賞金 ×'+DAILY.mult))+(DAILY.needTd&&!MP.active?' 撞警車'+Math.min(RUN.takedowns,DAILY.needTd)+'/'+DAILY.needTd:''));
     setP('runBar',Math.round(clamp(P.cash/DAILY.target,0,1)*100),v=>H.runBarF.style.width=v+'%');
   }
   const co=canCashOut();
@@ -5387,6 +5415,229 @@ $('tkSoundBtn').addEventListener('click',()=>{setSound(!sound);$('tkSoundBtn').t
 
 
 /* ---------- flow ---------- */
+/* ---------- stage ladder + street events + mission board (retention pass) ----------
+   Why: every single-player run used the same daily target all day, so once a
+   student beat it there was nothing new to chase, and nothing surprising ever
+   happened inside a run. Now (single player only; multiplayer keeps the shared
+   daily contract):
+   - Stage ladder: stage N has its own target, bounty, time and a twist; cash out
+     clean to unlock N+1, rated 1-3 stars by how much you bank vs the target.
+   - Street events pop about every 15 s with an arrow and a timer (cash rain,
+     air drop, armoured truck, street race, gold supercar); new kinds unlock as
+     you climb the ladder.
+   - Three rotating missions persist across runs; each one completed puts a car
+     in the garage, so even a lost run moves something forward. */
+const STG=(()=>{const d={cur:1,max:1,stars:{}};
+  try{const r=JSON.parse(localStorage.getItem('nh_stage')||'null');
+    if(r&&typeof r==='object'){
+      d.max=clamp(Math.floor(+r.max)||1,1,999);d.cur=clamp(Math.floor(+r.cur)||1,1,d.max);
+      if(r.stars&&typeof r.stars==='object')for(const k in r.stars){const n=Math.floor(+k),v=Math.floor(+r.stars[k]);if(n>=1&&n<=999&&v>=1&&v<=3)d.stars[n]=v}
+    }
+  }catch(e){/* corrupted save: start fresh */}
+  return d})();
+function saveStage(){try{localStorage.setItem('nh_stage',JSON.stringify(STG))}catch(e){}}
+const stageStarTotal=()=>Object.values(STG.stars).reduce((a,b)=>a+b,0);
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const STAGE_NAMES=['港口夜梟','霓虹幽靈','碼頭狂徒','雨夜飛車手','倉庫大盜','跨海橋飆客','夜市閃電','金融街幻影','舊港鯊魚','霓虹里狐狸'];
+const MODS={
+ hot:{n:'🔥 開局通緝',d:'一開局就是 2 星，賞金從第一秒算'},
+ party:{n:'🎉 事件狂歡',d:'街頭事件來得快一倍'},
+ rush:{n:'⚡ 快閃關',d:'只有 60 秒，目標打七折'},
+ gold:{n:'💎 黃金夜',d:'賺的錢 ×1.5，但街上多兩台巡邏警車'},
+ boss:{n:'👑 頭號通緝',d:'要先撞毀警車才能兌現'}};
+function stageCfg(n){
+  n=clamp(Math.floor(n)||1,1,999);
+  let target=n<=10?400+150*(n-1):1750+220*(n-10),dur=90,mod=null,needTd=0;
+  const mult=Math.round(Math.min(2.5,1.5+.1*(n-1))*10)/10;
+  if(n%5===0){mod='boss';needTd=Math.min(4,1+Math.floor(n/10));target=Math.round(target*.85/50)*50}
+  else if(n>=3){mod=['hot','party','rush','gold'][(n-3-Math.floor(n/5))%4];if(mod==='rush'){dur=60;target=Math.round(target*.7/50)*50}}
+  return{n,name:STAGE_NAMES[(n-1)%STAGE_NAMES.length],target,mult,dur,mod,needTd};
+}
+function stageRating(kept,target){return kept>=target*2?3:kept>=target*1.5?2:1}
+const singleStage=()=>!MP.active&&!!DAILY.stage;
+function applyStage(){
+  const c=stageCfg(STG.cur);
+  DAILY=Object.assign({},DAILY,{name:c.name,target:c.target,mult:c.mult,dur:c.dur,stage:c.n,mod:c.mod,needTd:c.needTd});
+}
+const stageCashMul=()=>(singleStage()&&DAILY.mod==='gold'?1.5:1)*(RUN&&RUN.dblT>0?2:1);
+const stageExtraCops=()=>singleStage()&&DAILY.mod==='gold'&&mode==='play'?2:0;
+const tdNeedMet=()=>!DAILY.needTd||MP.active||(RUN&&RUN.takedowns>=DAILY.needTd);
+function stageSetCur(n){STG.cur=clamp(n,1,STG.max);saveStage();updateDailyCard();syncMenuTut()}
+let banTimer=0;
+function banner(main,sub,col){
+  const el=$('evBan');if(!el)return;
+  $('evBanM').textContent=main;$('evBanS').textContent=sub||'';el.style.borderColor=col||'';
+  el.classList.add('on');clearTimeout(banTimer);banTimer=setTimeout(()=>el.classList.remove('on'),2600);
+}
+/* called at the end of respawn() for single player */
+function stageStart(){
+  EV.cur=null;EV.next=DAILY.mod==='party'?6:9;EV.count=0;
+  if(DAILY.mod==='hot'){stars=2;heat=210;maxStars=2;unseen=0}
+  const m=DAILY.mod?MODS[DAILY.mod]:null;
+  banner('第 '+DAILY.stage+' 關「'+DAILY.name+'」',(m?m.n+'：'+(m===MODS.boss?'撞毀 '+DAILY.needTd+' 台警車才能兌現':m.d)+'｜':'')+DAILY.dur+' 秒賺 $'+DAILY.target.toLocaleString(),'#ffc23d');
+  if(m)sfx('alarm');
+}
+
+/* ---------- street events ---------- */
+const EV_TYPES={
+ rain:{n:'💸 錢雨',unlock:1,col:'#ffd15a'},
+ drop:{n:'📦 空投',unlock:1,col:'#7dd7ff'},
+ truck:{n:'🚚 運鈔車',unlock:2,col:'#ff9b5a'},
+ race:{n:'🏁 街頭賽',unlock:3,col:'#8cff6a'},
+ gold:{n:'✨ 黃金超跑',unlock:4,col:'#ffd700'}};
+const EV={cur:null,next:9,count:0,last:'',seen:(()=>{try{const r=JSON.parse(localStorage.getItem('nh_ev_seen')||'{}');return r&&typeof r==='object'?r:{}}catch(e){return{}}})()};
+function evUnlocked(){return Object.keys(EV_TYPES).filter(k=>EV_TYPES[k].unlock<=STG.max)}
+function evPick(){
+  const ok=evUnlocked(),fresh=ok.filter(k=>!EV.seen[k]);
+  if(fresh.length)return fresh[0]; // show a newly unlocked kind first
+  const pool=ok.filter(k=>k!==EV.last);return pick(pool.length?pool:ok);
+}
+function evSpot(minD,maxD){
+  const F=focus();let best=null;
+  for(let k=0;k<60;k++){const i=ri(0,N),j=ri(0,N),x=nodeX(i),y=nodeX(j),d=Math.hypot(x-F.x,y-F.y);if(d>=minD&&d<=maxD)return{x,y};if(!best||Math.abs(d-(minD+maxD)/2)<Math.abs(best.d-(minD+maxD)/2))best={x,y,d}}
+  return best;
+}
+function evCash(x,y,n,r0,r1,vals,ttl){
+  let made=0;
+  for(let k=0;k<n*4&&made<n;k++){
+    const a=Math.random()*TAU,r=rand(r0,r1),px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;
+    if(px<20||py<20||px>WORLD-20||py>WORLD-20||inBld(px,py))continue;
+    picks.push({x:px,y:py,v:pick(vals),ev:true,ttl,grace:.3});made++;
+  }
+}
+function evSpawnCar(opt){
+  const s=roadSpawn(380,1100,false,false);if(!s)return null;
+  const c=makeCar(s.x,s.y,s.a,Object.assign({ai:'traffic',st:s.st},opt));
+  c.hb=false;c.vx=Math.cos(s.a)*120;c.vy=Math.sin(s.a)*120;c.ev=true;return c;
+}
+function evStart(type){
+  const isNew=!EV.seen[type];EV.seen[type]=1;try{localStorage.setItem('nh_ev_seen',JSON.stringify(EV.seen))}catch(e){}
+  EV.last=type;EV.count++;const F=focus(),ty=EV_TYPES[type],tag=isNew?'🆕 ':'';
+  let e=null;
+  if(type==='rain'){e={type,t:10,ring:false,tgt:null};evCash(F.x,F.y,16,120,560,[50,80,100,100],13);
+    banner(tag+'💸 錢雨！','10 秒內附近掉下一堆現金，快撿！',ty.col)}
+  else if(type==='drop'){const s=evSpot(700,1500);e={type,t:20,ring:true,tgt:{x:s.x,y:s.y}};
+    banner(tag+'📦 空投來了！','20 秒內搶到：大筆現金＋雙倍現金 12 秒',ty.col)}
+  else if(type==='truck'){const c=evSpawnCar({tier:2,color:'#3d4a5c',maxV:430});if(!c)return;c.armored=true;c.cruise=205;
+    e={type,t:28,ring:false,tgt:c,car:c};
+    banner(tag+'🚚 運鈔車出沒！','28 秒內撞爆它，錢會噴滿地（會被通緝）',ty.col)}
+  else if(type==='race'){
+    const cps=[];let px=F.x,py=F.y;
+    for(let k=0;k<3;k++){const o=evSpotFrom(px,py,600,1100);cps.push(o);px=o.x;py=o.y}
+    e={type,t:16,ring:true,cps,i:0,tgt:cps[0]};
+    banner(tag+'🏁 街頭賽！','開車連過 3 個檢查點，每點 16 秒內',ty.col)}
+  else if(type==='gold'){const c=evSpawnCar({tier:5,color:'#ffd700',maxV:485,acc:410});if(!c)return;c.cruise=170;c.goldEv=true;
+    e={type,t:25,ring:false,tgt:c,car:c};
+    banner(tag+'✨ 黃金超跑！','25 秒內搶下它：獎金＋開到結算就收進車庫',ty.col)}
+  if(!e)return;EV.cur=e;sfx('upgrade');
+}
+function evSpotFrom(x0,y0,minD,maxD){
+  let best=null;
+  for(let k=0;k<60;k++){const x=nodeX(ri(0,N)),y=nodeX(ri(0,N)),d=Math.hypot(x-x0,y-y0);if(d>=minD&&d<=maxD)return{x,y};if(!best||Math.abs(d-(minD+maxD)/2)<Math.abs(best.d-(minD+maxD)/2))best={x,y,d}}
+  return best;
+}
+function evEnd(win,msg){
+  const e=EV.cur;EV.cur=null;EV.next=(DAILY.mod==='party'?rand(6,9):rand(12,17));
+  if(e&&e.car&&!win){e.car.ev=false;e.car.armored=false;e.car.goldEv=false}
+  if(msg)toast(msg);if(!win&&msg)sfx('starDown');
+}
+function evTruckBust(c){
+  const e=EV.cur;if(!e||e.car!==c)return;
+  evCash(c.x,c.y,10,26,120,[60,80,100,120],14);sparkAt(c.x,c.y,26);cam.shake=Math.min(16,cam.shake+10);sfx('boom');
+  bumpCombo();const got=addCash(150,true,c.x,c.y);pop('💥 運鈔車爆開！+$'+got+'　快撿滿地的錢','#ff9b5a');
+  triggerSlowmo();misAdd('truck',1);evEnd(true);
+}
+function evUpdate(dt){
+  if(mode!=='play'||TUT.active||MP.active||!RUN||!RUN.started)return;
+  if(RUN.dblT>0)RUN.dblT-=dt;
+  for(let i=picks.length-1;i>=0;i--){const p=picks[i];if(p.ev){p.ttl-=dt;if(p.ttl<=0)picks.splice(i,1)}}
+  misMax('star',stars);if(RUN.combo>1)misMax('combo',RUN.combo);
+  const e=EV.cur;
+  if(!e){EV.next-=dt;if(EV.next<=0)evStart(evPick());return}
+  e.t-=dt;const F=focus();
+  if(e.type==='rain'){if(e.t<=0)evEnd(true)}
+  else if(e.type==='drop'){
+    if(Math.hypot(F.x-e.tgt.x,F.y-e.tgt.y)<70){bumpCombo();const got=addCash(220,true,e.tgt.x,e.tgt.y);RUN.dblT=12;
+      pop('📦 空投 +$'+got+'　雙倍現金 12 秒！','#7dd7ff');sfx('done');misAdd('drop',1);evEnd(true)}
+    else if(e.t<=0)evEnd(false,'📦 空投被別人搶走了')}
+  else if(e.type==='truck'){
+    if(!cars.includes(e.car))evEnd(false,'🚚 運鈔車開走了');
+    else if(e.t<=0)evEnd(false,'🚚 運鈔車逃掉了，下次撞猛一點')}
+  else if(e.type==='race'){
+    if(P.car&&Math.hypot(F.x-e.tgt.x,F.y-e.tgt.y)<80){
+      e.i++;
+      if(e.i>=e.cps.length){const got=addCash(260,false,F.x,F.y);pop('🏁 街頭賽完成！+$'+got,'#8cff6a');sfx('win');misAdd('race',1);evEnd(true)}
+      else{const got=addCash(60,false,F.x,F.y);pop('🏁 檢查點 '+e.i+'/3 +$'+got,'#8cff6a');sfx('done');e.tgt=e.cps[e.i];e.t=16}
+    }else if(e.t<=0)evEnd(false,'🏁 街頭賽超時，差一點！')}
+  else if(e.type==='gold'){
+    if(P.car===e.car){const got=addCash(300,false,F.x,F.y);pop('✨ 搶到黃金超跑！+$'+got,'#ffd700');sfx('win');misAdd('gold',1);
+      e.car.goldEv=false;e.car.ev=false;evEnd(true)}
+    else if(!cars.includes(e.car)||e.car.hp<=0)evEnd(false,'✨ 黃金超跑撞壞了')
+    else if(e.t<=0)evEnd(false,'✨ 黃金超跑開走了')}
+}
+function evLabel(){
+  const e=EV.cur;if(!e)return null;const s=Math.max(0,Math.ceil(e.t));
+  if(e.type==='rain')return['💸 錢雨：撿越多越好','剩 '+s+' 秒'];
+  if(e.type==='drop')return['📦 搶空投','剩 '+s+' 秒'];
+  if(e.type==='truck')return['🚚 撞爆運鈔車','剩 '+s+' 秒・車況 '+Math.max(0,Math.round(e.car.hp))+'%'];
+  if(e.type==='race')return['🏁 街頭賽 '+(e.i+1)+'/3',P.car?'剩 '+s+' 秒':'先上車！剩 '+s+' 秒'];
+  if(e.type==='gold')return['✨ 搶下黃金超跑','剩 '+s+' 秒'];
+  return null;
+}
+
+/* ---------- mission board ---------- */
+const MIS_DEF={
+ near:{n:'擦車',u:' 次',g:[6,12,20,30]},
+ drift:{n:'甩尾',u:' 秒',g:[5,10,18,28]},
+ td:{n:'撞毀警車',u:' 台',g:[1,3,5,8]},
+ job:{n:'完成跑腿',u:' 趟',g:[2,4,7,10]},
+ star:{n:'單局通緝達到',u:' 星',g:[2,3,4,5],max:true},
+ combo:{n:'單局 Combo 達到',u:'',g:[5,8,12,16],max:true},
+ drop:{n:'搶到空投',u:' 個',g:[1,2,4,6]},
+ truck:{n:'撞爆運鈔車',u:' 台',g:[1,2,3,5],unlock:2},
+ race:{n:'跑完街頭賽',u:' 場',g:[1,2,3,4],unlock:3},
+ gold:{n:'搶到黃金超跑',u:' 台',g:[1,2,3,4],unlock:4},
+ esc:{n:'成功兌現',u:' 次',g:[1,3,5,8]},
+ cash:{n:'單局帶走',u:'',g:[800,1500,2500,4000],max:true,money:true}};
+const MIS=(()=>{const d={list:[],done:0};
+  try{const r=JSON.parse(localStorage.getItem('nh_missions')||'null');
+    if(r&&typeof r==='object'){d.done=clamp(Math.floor(+r.done)||0,0,1e6);
+      if(Array.isArray(r.list))for(const m of r.list.slice(0,3)){if(!m||!MIS_DEF[m.k]||d.list.some(x=>x.k===m.k))continue;
+        const lv=clamp(Math.floor(+m.lv)||0,0,3);d.list.push({k:m.k,lv,goal:MIS_DEF[m.k].g[lv],prog:clamp(Math.floor(+m.prog)||0,0,1e7)})}}
+  }catch(e){/* corrupted save: start fresh */}
+  return d})();
+function saveMis(){try{localStorage.setItem('nh_missions',JSON.stringify(MIS))}catch(e){}}
+function misFill(){
+  while(MIS.list.length<3){
+    const pool=Object.keys(MIS_DEF).filter(k=>(MIS_DEF[k].unlock||1)<=STG.max&&!MIS.list.some(m=>m.k===k));if(!pool.length)break;
+    const k=pick(pool),lv=Math.min(3,Math.floor(MIS.done/4));MIS.list.push({k,lv,goal:MIS_DEF[k].g[lv],prog:0});
+  }
+}
+function misText(m){const d=MIS_DEF[m.k];return d.n+' '+(d.money?'$'+m.goal.toLocaleString():m.goal)+d.u}
+function misProg(m){const d=MIS_DEF[m.k];return d.money?'$'+Math.min(m.prog,m.goal).toLocaleString():Math.min(m.prog,m.goal)+'/'+m.goal}
+const misReward=m=>Math.min(3,1+m.lv);
+function misDone(m){
+  MIS.list=MIS.list.filter(x=>x!==m);MIS.done++;
+  const t=misReward(m);GAR.counts[t]++;saveGarage();
+  if(RUN){(RUN.misDone=RUN.misDone||[]).push('✅ '+misText(m)+' → 🎁 '+CAR_TIERS[t].n+'入庫')}
+  if(mode==='play'){toast('📋 任務完成：'+misText(m)+'｜🎁 '+CAR_TIERS[t].n+'入庫');sfx('merge')}
+  misFill();saveMis();
+}
+function misAdd(k,v){if(TUT.active)return;for(const m of MIS.list.slice())if(m.k===k&&!MIS_DEF[k].max){m.prog+=v;if(m.prog>=m.goal)misDone(m)}}
+function misMax(k,v){if(TUT.active)return;for(const m of MIS.list.slice())if(m.k===k&&MIS_DEF[k].max&&v>m.prog){m.prog=v;if(m.prog>=m.goal)misDone(m)}}
+function misRender(el){
+  if(!el)return;el.textContent='';
+  const h=document.createElement('b');h.textContent='📋 任務（完成送車進車庫）';el.append(h);
+  for(const m of MIS.list){
+    const row=document.createElement('div');row.className='misRow';
+    const t=document.createElement('span');t.textContent=misText(m);
+    const p=document.createElement('em');p.textContent=misProg(m)+'・🎁'+CAR_TIERS[misReward(m)].n;
+    const bar=document.createElement('i');bar.style.width=Math.round(clamp(m.prog/m.goal,0,1)*100)+'%';
+    row.append(t,p,bar);el.append(row);
+  }
+}
+misFill();saveMis();
+
 function show(id){$(id).classList.remove('hide')}
 function hide(id){$(id).classList.add('hide')}
 function fmtT(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
@@ -5399,10 +5650,22 @@ function gameOver(kind){
   const recSingle=!MP.active&&kept>best&&kept>0;if(recSingle){best=kept;try{localStorage.setItem('nh_best',String(best))}catch(e){}}
   const giftDue=isNewbie()&&!giftClaimed; // first formal run ever (tutorial never reaches gameOver)
   const recorded=recordRun(kind,kept),rec=recorded.isRecord;
+  let stg=null;
+  if(singleStage()){
+    const n=DAILY.stage;
+    if(kind==='escape'){
+      misAdd('esc',1);
+      const r=stageRating(kept,DAILY.target),had=STG.stars[n]||0,fresh=n+1>STG.max;
+      if(r>had)STG.stars[n]=r;STG.max=Math.max(STG.max,n+1);STG.cur=Math.min(STG.max,n+1);saveStage();
+      stg={n,win:true,r,fresh,newEv:fresh?Object.keys(EV_TYPES).filter(k=>EV_TYPES[k].unlock===STG.max):[]};
+    }else stg={n,win:false};
+  }
+  misMax('cash',kept);saveMis();
   best=Math.max(best,statsBest());
   lastResult={kind,kept,earned:RUN.earned,target:DAILY.target,maxStars,bestCombo:RUN.bestCombo,takedowns:RUN.takedowns,
     near:RUN.near,driftPts:RUN.driftPts,jobs,seatTier:GAR.seat,bestTier:RUN.bestTier,
-    owned:terrOwnedCount(),dex:GAR.counts.filter(c=>c>0).length,date:dateKey()};
+    owned:terrOwnedCount(),dex:GAR.counts.filter(c=>c>0).length,date:dateKey(),
+    stage:stg?stg.n:0,rating:stg&&stg.win?stg.r:0,starTotal:stageStarTotal()};
   const dr=dailyRecord();if(!MP.active){dr.best=Math.max(dr.best||0,kept);if(kind==='escape')dr.done=true;saveDaily(dr);updateDailyCard()}
   const short=Math.max(0,DAILY.target-P.cash),need=UP.plate?5:8;
   let hint='';
@@ -5410,7 +5673,7 @@ function gameOver(kind){
   else if(kind==='time')hint=short>0?`只差 $${short.toLocaleString()} 就達標！`:`已達標，只差甩掉 ${stars} 星通緝！`;
   else if(kind==='wasted')hint=short>0?`只差 $${short.toLocaleString()} 就達標！`:'已經達標了，下次小心車流！';
   $('ovT').textContent=kind==='escape'?'成功甩掉！':kind==='busted'?'被逮捕了':kind==='time'?'時間到':'你倒下了';
-  $('ovP').textContent=(kind==='escape'?`通緝令完成，額外賞金 +$${bonus.toLocaleString()}！`:kind==='busted'?'警察把你攔下帶走了，只保留一半現金。':kind==='time'?(hot?'時間到時還在被通緝，被警方追回三成現金。':'90 秒到了，這張通緝令先結算。'):'被車撞得太重，只保留六成現金。')+(hint?' '+hint:'')+(rec?' 🏆 新紀錄！':'')+(dr.done?' 今日通緝令已完成 ✓':'');
+  $('ovP').textContent=(kind==='escape'?`通緝令完成，額外賞金 +$${bonus.toLocaleString()}！`:kind==='busted'?'警察把你攔下帶走了，只保留一半現金。':kind==='time'?(hot?'時間到時還在被通緝，被警方追回三成現金。':'90 秒到了，這張通緝令先結算。'):'被車撞得太重，只保留六成現金。')+(hint?' '+hint:'')+(rec?' 🏆 新紀錄！':'')+(dr.done&&!stg?' 今日通緝令已完成 ✓':'');
   const st=[['本局帶走','$'+kept.toLocaleString()],['本局賺到','$'+RUN.earned.toLocaleString()],['目標','$'+DAILY.target.toLocaleString()],['最佳紀錄','$'+best.toLocaleString()],['最高 Combo',RUN.bestCombo+'（×'+comboMult(RUN.bestCombo)+'）'],['擦車',RUN.near+' 次'],['甩尾分',RUN.driftPts+' 分'],['最高通緝',maxStars+' 星（賞金 ×'+heatMult(maxStars)+'）'],['撞毀警車',RUN.takedowns+' 台'],['完成跑腿',jobs+' 趟'],['用時',fmtT(runT)]];
   const box=$('ovStats');box.textContent='';
   for(const[k,v]of st){const d=document.createElement('div');d.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(b);box.append(d)}
@@ -5438,6 +5701,19 @@ function gameOver(kind){
   $('ovChal').textContent=judgeChallenge(kept)||'';
   if(rec||(CHAL&&CHAL.win===true))setTimeout(()=>sfx('merge'),1050);
   $('againBtn').style.display=MP.active?'none':'block';
+  {const os=$('ovStage');os.textContent='';
+    if(stg){const m=document.createElement('small');
+      if(stg.win){os.append('第 '+stg.n+' 關 '+starStr(stg.r)+' 通關！');
+        const nxt=stg.r<3?Math.ceil(DAILY.target*(stg.r===1?1.5:2)/50)*50:0;
+        m.textContent=(stg.fresh?'解鎖第 '+(stg.n+1)+' 關':'')+(stg.newEv.length?'｜🆕 新街頭事件：'+stg.newEv.map(k=>EV_TYPES[k].n).join('、'):'')+(nxt?(stg.fresh||stg.newEv.length?'｜':'')+'帶走 $'+nxt.toLocaleString()+' 就拿 '+(stg.r+1)+' 星':(stg.fresh?'｜':'')+'滿星！')+'｜累積 ⭐'+stageStarTotal();
+      }else{os.append('第 '+stg.n+' 關沒通過');m.textContent='賺到目標、甩掉通緝再兌現才算過關';}
+      os.append(m)}
+    $('againBtn').textContent=stg?(stg.win?'▶ 挑戰第 '+STG.cur+' 關':'再試第 '+stg.n+' 關'):'再玩一局';
+    const om=$('ovMis');om.textContent='';
+    if(stg||(RUN.misDone&&RUN.misDone.length)){
+      for(const t of RUN.misDone||[]){const d=document.createElement('div');d.className='misDone';d.textContent=t;om.append(d)}
+      const box=document.createElement('div');misRender(box);om.append(...box.childNodes)}
+  }
   $('overNav').style.display=MP.active?'none':'flex';
   $('mpOverBtns').style.display=MP.active?'flex':'none';
   show('overOv');
@@ -5459,7 +5735,8 @@ function respawn(){
   hide('overOv');hide('pauseOv');hide('upOv');mode='play';
   resetRun(true);
   nextJob();
-  toast('每日通緝令・90 秒賺 $'+DAILY.target.toLocaleString()+'・賞金 ×'+DAILY.mult);
+  EV.cur=null;
+  if(singleStage())stageStart();else toast('每日通緝令・90 秒賺 $'+DAILY.target.toLocaleString()+'・賞金 ×'+DAILY.mult);
 }
 function togglePause(){
   if(mode==='tank'||mode==='tankpause'){tankPauseToggle();return}
@@ -5580,7 +5857,7 @@ function update(dt){
   for(const c of cars){if(c.ai==='traffic')laneFollow(c,dt,c.cruise);else if(c.ai==='police')policeAI(c,dt);carPhysics(c,dt)}
   collideCars();
   pedsUpdate(dt);
-  if(mode==='play'){runT+=dt;districtUpdate();wantedUpdate(dt);pickupsUpdate(dt);missionUpdate(dt);if(mode==='play')runUpdate(dt)}
+  if(mode==='play'){runT+=dt;districtUpdate();wantedUpdate(dt);pickupsUpdate(dt);missionUpdate(dt);if(mode==='play')runUpdate(dt);if(mode==='play')evUpdate(dt)}
   hurtT-=dt;
   if(MP.active)mpUpdate(dt);
   managers(dt);particles(dt);audioUpdate(dt);
