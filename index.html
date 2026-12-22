@@ -5666,7 +5666,8 @@ misFill();saveMis();
    a Supabase table through its public REST API; the board reads a view that
    keeps each nickname's best. Insert-only from the browser: nothing here can
    edit or delete rows. Hidden entirely until LB.url/LB.key are set. */
-const LB={url:'',key:''};
+/* public publishable key: RLS lets it only insert and read nh_scores / nh_board */
+const LB={url:'https://qsupdpdajbyfdtqmnkib.supabase.co',key:'sb_publishable_dDdOcoqfetf7jLMdiyP9bA_vTeVl0-3'};
 const lbOn=()=>!!(LB.url&&LB.key);
 const lbRoom=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
 const lbName=v=>String(v||'').replace(/[<>&"'\\]/g,'').trim().slice(0,12);
@@ -5676,7 +5677,7 @@ const LBME=(()=>{const d={room:'',name:''};
   return d})();
 function lbSave(){try{localStorage.setItem('nh_class',JSON.stringify(LBME))}catch(e){}}
 async function lbFetch(path,opt,extra){
-  const h=Object.assign({apikey:LB.key,Authorization:'Bearer '+LB.key,'Content-Type':'application/json'},extra||{});
+  const h=Object.assign({apikey:LB.key,'Content-Type':'application/json'},LB.key.startsWith('sb_')?{}:{Authorization:'Bearer '+LB.key},extra||{});
   const r=await fetch(LB.url+'/rest/v1/'+path,Object.assign({headers:h},opt||{}));
   if(!r.ok)throw new Error('HTTP '+r.status);return r;
 }
