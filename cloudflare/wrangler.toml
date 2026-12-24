@@ -1,0 +1,36 @@
+# Neon Harbor Chase classroom mode — Cloudflare Workers + Durable Objects.
+# Free plan: SQLite-backed Durable Objects, no payment method required.
+# Deploy (after the account owner connects Cloudflare):  npx wrangler deploy
+# See README.md in this directory for the full checklist.
+
+name = "neon-harbor-classroom"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[observability]
+enabled = true
+
+# One Durable Object per 6-char room code (idFromName).
+[durable_objects]
+bindings = [
+  { name = "CLASSROOM", class_name = "ClassroomDurableObject" },
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ClassroomDurableObject"]
+
+# Bundle ONLY the game page and its preview image into the Worker.
+# (Static Assets over the repo root would publish classroom/ and
+# cloudflare/ sources too; Text/Data rules keep the surface minimal
+# and always bundle the current index.html at deploy time.)
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[[rules]]
+type = "Data"
+globs = ["**/*.png"]
+fallthrough = true
