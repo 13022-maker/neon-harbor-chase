@@ -92,4 +92,22 @@
 
 直接用瀏覽器開 `index.html` 即可。音效用 Web Audio 即時合成，沒有外部檔案；第一次點擊畫面後才會有聲音（iOS 的限制）。
 
+## 教室模式（48 人，本機原型）
+
+全班同場的教室模式需要本機伺服器（零依賴 Node）：
+
+```bash
+node classroom/preflight.js   # 真機小測前預檢
+# Mac 連點 classroom/start-classroom.command
+# Windows 連點 classroom/start-classroom.bat
+# 老師建房、投影 QR，學生掃碼加入（QR 自動帶區網 IP）
+```
+
+入口只在本機、網址帶 `?class=1` 或 Cloudflare 部署網域時顯示，
+Vercel 公開版不會出現。8–12 台真機小測流程見
+`classroom/REAL-DEVICE-TEST.md`；協定、驗證與限制見
+`classroom/README.md`。手機點連結就能測的雲端版（Cloudflare
+Workers + Durable Objects）在 `cloudflare/`，部署步驟見
+`cloudflare/README.md`。
+
 城市、角色和畫面都是原創的佔位美術，這是試玩用的原型。

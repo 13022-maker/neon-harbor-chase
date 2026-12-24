@@ -373,14 +373,21 @@ body.tutorial.tut-keys #tutKeys{display:block}
 #fsGuide ol{margin:10px 0 16px;padding-left:22px;line-height:1.75;color:#dbe4f5}
 #fsGuide h2{margin:0;font-size:24px}
 /* ---------- multiplayer ---------- */
-#mpRank{position:absolute;right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 248px);width:150px;background:var(--panel);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:7px 10px 8px;font-size:12.5px;line-height:1.45;display:none;pointer-events:auto;cursor:pointer}
-body.mp #mpRank{display:block}
-#mpRank h3{margin:0 0 3px;font-size:12px;color:var(--amber);letter-spacing:.08em}
-#mpRank .r{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
-#mpRank .r i{flex:0 0 9px;width:9px;height:9px;border-radius:3px}
-#mpRank .r b{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+#mpRank{position:absolute;right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 248px);width:146px;background:rgba(8,14,28,.62);backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:5px 8px 6px;font-size:11.5px;line-height:1.4;display:none;pointer-events:auto;cursor:pointer}
+/* Ranking is opt-in: hidden by default during a match, toggled by the
+   small R button (or the R key) so it never covers the game view. */
+body.playing.mp.rankOn #mpRank{display:block}
+#mpRankBtn{pointer-events:auto;position:absolute;right:calc(env(safe-area-inset-right) + 166px);top:calc(env(safe-area-inset-top) + 248px);width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(8,14,28,.55);backdrop-filter:blur(3px);color:#c9d3e6;font:900 16px/1 inherit;cursor:pointer;display:none;z-index:6}
+body.playing.mp #mpRankBtn{display:block}
+body.rankOn #mpRankBtn{background:var(--amber);color:#141821;border-color:var(--amber)}
+#mpRank h3{margin:0 0 2px;font-size:11px;color:var(--amber);letter-spacing:.06em}
+#mpRank h3::after{content:' ▸';color:#9fb0cc}
+#mpRank.open h3::after{content:' ▾'}
+#mpRank .r{display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
+#mpRank .r i{flex:0 0 7px;width:7px;height:7px;border-radius:2px}
+#mpRank .r b{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
 #mpRank .r span{font-variant-numeric:tabular-nums;color:#9cf28c;font-weight:800}
-#mpRank .r em{font-style:normal;color:var(--amber);font-size:11px}
+#mpRank .r em{font-style:normal;color:var(--amber);font-size:10px;letter-spacing:-.02em}
 #mpRank.mini .r{display:none}#mpRank.mini .r:first-of-type{display:flex}
 .mpForm{display:grid;gap:10px;margin-top:14px;text-align:left}
 .mpForm label{font-size:13px;color:#9fb0cc;display:grid;gap:5px}
@@ -408,6 +415,88 @@ body.mp #mpRank{display:block}
 #mpResults b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mpResults span{color:#9cf28c;font-variant-numeric:tabular-nums}
 #mpResults small{color:#9fb0cc;font-weight:400}
+#mpResults ol{max-height:38vh;overflow:auto}
+/* ---------- classroom mode (48 players, local prototype) ---------- */
+#classRow{display:none}
+body.classEntry #classRow{display:flex}
+#mpSeatWrap{display:none}
+body.classUi #mpSeatWrap{display:grid}
+#mpOv.classCard .card{max-width:720px!important}
+body.classUi #mpOv.inLobby .mpForm{display:none}
+body.classUi #mpOv.inLobby #mpSub{display:none}
+body.classUi #mpCodeIn{font-size:19px;letter-spacing:.18em}
+#mpCount{display:none;text-align:center;color:#ffd15a;font-weight:800;margin-top:2px}
+body.classUi #mpCount{display:block}
+body.classUi #mpQr{width:112px;height:112px}
+body.classUi #mpPlayers{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));max-height:32vh;overflow:auto;padding-right:2px}
+body.classUi #mpPlayers li{padding:7px 9px;font-size:13.5px;min-width:0}
+body.classUi #mpPlayers b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.classUi #mpPlayers li.off{opacity:.45}
+#mpPlayers .kick{flex:0 0 auto;border:0;border-radius:8px;background:rgba(255,93,93,.18);color:#ffb3b3;font:800 12px/1 inherit;padding:7px 8px;cursor:pointer}
+#mpClassCtl{display:none;gap:10px;margin-top:10px}
+#mpClassCtl.on{display:flex}
+#mpShareWrap{display:none;margin-top:8px;text-align:left}
+body.classUi #mpShareWrap{display:block}
+#mpShareWrap label{font-size:12.5px;color:#9fb0cc;display:block;margin-bottom:4px}
+#mpShareRow{display:flex;gap:8px}
+#mpShareUrl{flex:1;min-width:0;min-height:40px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(238,242,250,.08);color:var(--ink);font:600 13px/1.2 monospace;padding:0 10px;-webkit-user-select:text;user-select:text}
+#mpLanSel{flex:0 0 auto;max-width:150px;min-height:40px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(238,242,250,.08);color:var(--ink);font:600 12.5px/1 inherit;padding:0 6px}
+#mpShareWarn{display:none;color:#ffb3b3;font-size:12.5px;margin-top:4px;line-height:1.4}
+#mpShareWarn.on{display:block}
+/* ---------- tournament (random groups, single/double elimination) ---------- */
+#mpTourney{display:none;margin-top:10px;border:1px solid rgba(98,217,107,.45);background:rgba(20,40,26,.35);border-radius:14px;padding:12px}
+body.classUi #mpTourney.on{display:block}
+#mpTourney h3{margin:0 0 8px;font-size:16px;color:#9cf28c}
+.tSeg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.tSeg button{flex:1;min-height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(238,242,250,.08);color:var(--ink);font:800 14px/1.2 inherit;cursor:pointer;padding:6px 4px}
+.tSeg button.on{background:var(--amber);color:#141821;border-color:var(--amber)}
+.tSeg button:disabled{opacity:.45;cursor:not-allowed}
+.tLbl{font-size:12.5px;color:#9fb0cc;margin-top:8px}
+#tEstimate{color:#ffd15a;font-weight:800;font-size:13.5px;margin:6px 0}
+#tGroups{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.tGroup{border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 10px;background:rgba(8,14,28,.45);font-size:13px}
+.tGroup h4{margin:0 0 5px;font-size:14px;display:flex;align-items:center;gap:6px}
+.tGroup h4 i{width:12px;height:12px;border-radius:3px;flex:0 0 12px}
+.tGroup .meta{color:#9fb0cc;font-size:12px;margin-bottom:5px}
+.tGroup ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.tGroup li{display:flex;gap:5px;align-items:center;white-space:nowrap;overflow:hidden}
+.tGroup li b{flex:1;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.tGroup li.elim{opacity:.42;text-decoration:line-through}
+.tGroup li.me{color:#ffd15a}
+.tGroup .hearts{color:#ff7b9c;letter-spacing:.05em}
+#tBreak,#tPodium{margin-top:10px;font-size:14px}
+#tBreak h4,#tPodium h4{margin:8px 0 5px;color:var(--amber)}
+#tBreak ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#tBreak li{display:flex;gap:7px;align-items:center;background:rgba(238,242,250,.07);border-radius:9px;padding:6px 9px}
+#tBreak li b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tBreak .loss{color:#ffb3b3;font-weight:800}
+#tBreak .safe{color:#9cf28c;font-weight:800}
+#tPodium{text-align:center}
+#tPodium .champ{font-size:30px;font-weight:900;color:var(--amber);line-height:1.25}
+#tPodium .top3{font-size:17px;font-weight:800;line-height:1.6}
+#tPodium .champs{color:#c9d3e6;font-size:13.5px;line-height:1.7}
+#tHearts{display:none;position:absolute;left:calc(env(safe-area-inset-left) + 10px);top:calc(env(safe-area-inset-top) + 176px);z-index:6;background:rgba(8,14,28,.62);backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 11px;font:800 13px/1.2 inherit;color:#fff;pointer-events:none}
+body.playing.mp.tourneyOn #tHearts{display:block}
+#tHearts .hearts{color:#ff7b9c}
+@media (orientation:landscape) and (max-height:500px){
+  #tHearts{left:auto;right:calc(env(safe-area-inset-right) + 168px);top:calc(env(safe-area-inset-top) + 92px)}
+}
+/* debug overlay (?debug=1 only; classroom real-device test diagnostics).
+   Portrait: right-middle column (rank is left, panel top-right, buttons
+   bottom-right). Short landscape: top-centre under the mission pill. */
+#debugOv{display:none;position:fixed;right:calc(env(safe-area-inset-right) + 8px);top:50%;transform:translateY(-50%);z-index:60;width:138px;background:rgba(4,10,20,.82);border:1px solid rgba(57,208,255,.55);border-radius:10px;padding:7px 9px;font:600 11.5px/1.55 monospace;color:#bfeaff;pointer-events:none;white-space:pre-line}
+body.debug #debugOv{display:block}
+@media(orientation:landscape) and (max-height:500px){
+#debugOv{right:auto;left:50%;top:calc(env(safe-area-inset-top) + 84px);transform:translateX(-50%);width:auto;max-width:94vw;white-space:nowrap;padding:4px 10px}
+}
+@media(orientation:landscape) and (max-height:500px){
+body.classUi #mpPlayers{max-height:24vh}
+body.classUi #mpQr{width:64px;height:64px}
+body.classUi #mpRoomCode{font-size:22px}
+body.classUi #mpOv.inLobby #mpTitle{display:none}
+body.classUi #mpQrHint{display:none}
+body.classUi #mpOv .card{padding:12px 16px}
+}
 @media(max-width:640px){
 #panel{min-width:0;width:clamp(96px,28vw,112px);padding:7px 9px}
 #stars{font-size:clamp(13px,4.2vw,16px);letter-spacing:.5px;white-space:nowrap}
@@ -435,7 +524,9 @@ body.mp #mpRank{display:block}
 #toast{top:calc(env(safe-area-inset-top) + 200px);font-size:15px}
 /* Live ranking sits under the left tilt/cal column, clear of the centred
    mission pill, the right panel and the bottom touch buttons. */
-#mpRank{left:calc(env(safe-area-inset-left) + 12px);right:auto;top:calc(env(safe-area-inset-top) + 262px);width:154px;padding:6px 8px 7px;font-size:11.5px}
+#mpRankBtn{left:calc(env(safe-area-inset-left) + 10px);right:auto;top:calc(env(safe-area-inset-top) + 262px)}
+#mpRank{left:calc(env(safe-area-inset-left) + 10px);right:auto;top:calc(env(safe-area-inset-top) + 308px);width:min(140px,36vw);padding:5px 7px 6px;font-size:10.5px}
+#mpRank.open{width:min(150px,40vw)}
 #bUse{width:72px;height:72px;right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 20px);font-size:16px}
 #bAlt{width:58px;height:58px;right:calc(env(safe-area-inset-right) + 98px);bottom:calc(env(safe-area-inset-bottom) + 28px);font-size:13px}
 #bGas,#bBrake{width:84px;height:84px}
@@ -491,7 +582,9 @@ body.tutorial[data-tut-step="1"][data-tut-sub="2"] #runHud{display:flex}
    toolbars shrink width to <=640px) also match the portrait query above,
    whose left:12px would otherwise win over right+width and dump the
    ranking on top of the tilt button. */
-#mpRank{left:auto;right:calc(env(safe-area-inset-right) + 10px);top:calc(env(safe-area-inset-top) + 130px);width:174px;padding:5px 9px 6px;font-size:11.5px;line-height:1.4}
+#mpRankBtn{left:auto;right:calc(env(safe-area-inset-right) + 168px);top:calc(env(safe-area-inset-top) + 130px)}
+#mpRank{left:auto;right:calc(env(safe-area-inset-right) + 10px);top:calc(env(safe-area-inset-top) + 130px);width:150px;padding:5px 8px 6px;font-size:11px;line-height:1.38}
+#mpRank.open{width:158px}
 #pauseBtn,#muteBtn,#radioBtn{width:36px;height:36px}
 #muteBtn{left:calc(env(safe-area-inset-left) + 54px)}
 #radioBtn{left:calc(env(safe-area-inset-left) + 96px)}
@@ -520,6 +613,7 @@ h1{font-size:34px}
 /* Very short landscape (browser toolbars eat height, ~300px left):
    compact the 4-player ranking so its bottom clears the touch buttons. */
 @media(orientation:landscape) and (max-height:340px){
+#mpRankBtn{top:calc(env(safe-area-inset-top) + 122px)}
 #mpRank{top:calc(env(safe-area-inset-top) + 122px);padding:4px 8px 5px;font-size:11px;line-height:1.3}
 #mpRank h3{margin-bottom:1px}
 }
@@ -652,7 +746,10 @@ body.tanking #bQuack{display:none!important}
   <button id="pauseBtn" aria-label="暫停">❚❚</button>
   <button id="muteBtn" aria-label="音效開關">🔊</button>
   <button id="radioBtn" aria-label="切換電台">📻</button>
+  <button id="mpRankBtn" aria-label="顯示／隱藏即時排名（R）" aria-pressed="false" title="即時排名（R）">R</button>
   <div id="mpRank" title="點一下收合／展開排名"><h3>🏁 即時排名</h3><div id="mpRankRows"></div></div>
+  <div id="tHearts" aria-label="賽事組別與心數"></div>
+  <div id="debugOv" aria-hidden="true"></div>
 </div>
 <div id="touch">
   <div id="joyTip">在左半邊<br>按住拖曳</div>
@@ -685,6 +782,7 @@ body.tanking #bQuack{display:none!important}
     <p id="tutHint"></p>
     <div class="row" id="startRow"><button class="go alt" id="startBtn">接下通緝令（90 秒）</button><button class="go alt" id="arBtn">📷 AR 實景：關</button></div>
     <div class="row"><button class="go alt" id="mpBtn">👥 多人對戰（2–4 人房間碼）</button><button class="go alt" id="garageBtn">🚗 車庫</button><button class="go alt" id="terrBtn">🗺️ 地盤</button><button class="go alt" id="tankBtn">🪖 坦克競技場</button></div>
+    <div class="row" id="classRow"><button class="go alt" id="classroomBtn">🏫 教室模式（48 人）</button></div>
     <div class="row" id="menuRow2"><button class="go alt" id="audioBtn">🔊 啟用聲音</button><button class="go alt" id="fsBtn">⛶ 全螢幕</button><button class="go alt" id="rankBtn">🏆 戰績</button><button class="go alt hide" id="classBtn">🏫 全班排行榜</button><button class="go alt" id="oneBtn">☝️ 一指操作：關</button><button class="go alt" id="qrBtn">📱 QR 入局</button><button class="go alt" id="camBtn">🎥 視角：俯視</button></div>
     <div class="row mus" id="musRow"><button class="go alt" id="radioMenuBtn">📻 霓虹電波 FM 98.7</button><label>🎵 音樂<input type="range" id="musVol" min="0" max="100" step="5" value="70" aria-label="音樂音量"><span id="musVolT">70%</span></label></div>
     <p id="arNote">📷 AR 實景：用後鏡頭當背景，城市半透明疊在真實世界。影像只在本機顯示、不上傳；每次開啟遊戲預設關閉，要用再自己打開。</p>
@@ -847,30 +945,81 @@ body.tanking #bQuack{display:none!important}
 </div>
 <div class="ov hide" id="mpOv">
   <div class="card" style="max-width:460px">
-    <h1 style="font-size:34px">多人<em>對戰</em></h1>
-    <p class="sub" style="margin-bottom:0">2–4 人同一局 90 秒通緝令：同場賺錢、互撞搶現金，結算看誰帶走最多。路人與警車各自生成，同步的是玩家與分數。</p>
+    <h1 style="font-size:34px" id="mpTitle">多人<em>對戰</em></h1>
+    <p class="sub" style="margin-bottom:0" id="mpSub">2–4 人同一局 90 秒通緝令：同場賺錢、互撞搶現金，結算看誰帶走最多。路人與警車各自生成，同步的是玩家與分數。</p>
     <div class="mpForm">
-      <label>你的名字（只會顯示給同房玩家）
+      <label id="mpSeatWrap">座號（老師建立房間可留空）
+        <input id="mpSeatIn" maxlength="8" autocomplete="off" placeholder="例如：01">
+      </label>
+      <label><span id="mpNameLabel">你的名字（只會顯示給同房玩家）</span>
         <input id="mpNameIn" maxlength="12" autocomplete="off" placeholder="例如：阿港">
       </label>
       <button class="go" id="mpCreateBtn">建立房間</button>
-      <label>或輸入朋友給你的 6 碼房號加入
+      <label><span id="mpJoinLabel">或輸入朋友給你的 6 碼房號加入</span>
         <span class="mpJoin"><input id="mpCodeIn" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123"><button class="go alt" id="mpJoinBtn">加入</button></span>
       </label>
     </div>
     <div id="mpLobby">
-      <div style="text-align:center;color:#9fb0cc;font-size:13px">房號（只分享給朋友，拿到房號就能進房）</div>
+      <div style="text-align:center;color:#9fb0cc;font-size:13px" id="mpRoomHint">房號（只分享給朋友，拿到房號就能進房）</div>
       <div id="mpRoomCode">------</div>
-      <div id="mpQrWrap"><canvas id="mpQr" width="264" height="264" aria-label="掃碼加入房間 QR code"></canvas><small>朋友掃 QR 直接進房（房號只分享給朋友）</small></div>
+      <div id="mpCount"></div>
+      <div id="mpQrWrap"><canvas id="mpQr" width="264" height="264" aria-label="掃碼加入房間 QR code"></canvas><small id="mpQrHint">朋友掃 QR 直接進房（房號只分享給朋友）</small></div>
+      <div id="mpShareWrap">
+        <label for="mpShareUrl">學生加入網址（掃不到 QR 時手打這個，或點一下全選複製）</label>
+        <div id="mpShareRow"><input id="mpShareUrl" readonly autocomplete="off"><select id="mpLanSel" aria-label="選擇區網位址" style="display:none"></select></div>
+        <div id="mpShareWarn">⚠️ 目前網址是 127.0.0.1，學生裝置連不到。請確認伺服器以 HOST=0.0.0.0 啟動（或用一鍵啟動腳本），且老師電腦已連上區網。</div>
+      </div>
       <ul id="mpPlayers"></ul>
+      <div id="mpTourney">
+        <h3>🏆 賽事模式（隨機分組淘汰賽）</h3>
+        <div id="tTeacherCtl">
+          <div class="tSeg" id="tModeSeg">
+            <button id="tModeNormal">一般對戰</button>
+            <button id="tModeTourney">賽事模式</button>
+          </div>
+          <div id="tCfg">
+            <div class="tLbl">組內賽</div>
+            <div class="tSeg" id="tGroupLivesSeg">
+              <button data-lives="1">單淘汰 ♥</button>
+              <button data-lives="2">雙淘汰 ♥♥</button>
+            </div>
+            <div class="tLbl">決賽</div>
+            <div class="tSeg" id="tFinalLivesSeg">
+              <button data-lives="1">單淘汰 ♥</button>
+              <button data-lives="2">雙淘汰 ♥♥</button>
+            </div>
+            <label style="display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:8px">
+              <input type="checkbox" id="tTeacherPlays" style="width:20px;height:20px">老師也參賽（占一個名額）
+            </label>
+            <div id="tEstimate"></div>
+            <div class="row" style="margin-top:6px">
+              <button class="go" id="tGroupBtn">🎲 隨機分組</button>
+              <button class="go" id="tStartBtn">🏁 開賽</button>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <button class="go alt" id="tPauseBtn">⏸ 暫停下一場</button>
+              <button class="go alt" id="tVoidBtn">↩ 本場不算</button>
+              <button class="go alt" id="tFinalBtn">⏩ 直接進決賽</button>
+            </div>
+          </div>
+        </div>
+        <div id="tInfo" style="font-size:14px;line-height:1.55"></div>
+        <div id="tBreak"></div>
+        <div id="tPodium"></div>
+        <div id="tGroups"></div>
+      </div>
       <div class="row" style="margin-top:0">
         <button class="go" id="mpStartBtn">開始對戰</button>
         <button class="go alt" id="mpCopyBtn">複製邀請連結</button>
       </div>
+      <div id="mpClassCtl">
+        <button class="go alt" id="mpLockBtn">🔒 鎖定房間</button>
+        <button class="go alt" id="mpLobbyBtn" style="display:none">回等待室</button>
+      </div>
     </div>
     <p id="mpStatus" role="status"></p>
     <div class="row"><button class="go alt" id="mpCloseBtn">返回主選單</button></div>
-    <p class="note">連線走 WebRTC 點對點（PeerJS 公開配對），不用帳號、不傳個資。房主離開房間就會結束；網路太嚴格時可能連不上，換個網路再試。</p>
+    <p class="note" id="mpNote">連線走 WebRTC 點對點（PeerJS 公開配對），不用帳號、不傳個資。房主離開房間就會結束；網路太嚴格時可能連不上，換個網路再試。</p>
   </div>
 </div>
 <div id="tankHud" aria-label="坦克競技場狀態">
@@ -1011,7 +1160,7 @@ function freshRun(){return{left:DAILY.dur,bestTier:-1,earned:0,inf:[0,0,0,0,0,0,
 RUN=freshRun();
 /* ---------- multiplayer state (WebRTC room codes, no backend) ---------- */
 const MP_COLORS=['#1f6fd6','#ff4d8d','#3ddc5a','#ffb020'];
-const MP={active:false,host:false,code:'',peer:null,conn:null,conns:new Map(),players:new Map(),roster:[],id:'',name:'',color:MP_COLORS[0],slot:0,phase:'off',sendT:0,rankT:0,hitCd:0,hitRecvCd:0,final:null,finalTimeout:false,results:new Map(),expected:new Set(),gone:new Set(),seed:0,startAt:0,countTimer:0,finalTimer:0,transport:'peer',bc:null,bcFrom:'',busy:false,joinTimer:0,pendingDaily:null};
+const MP={active:false,host:false,code:'',peer:null,conn:null,conns:new Map(),players:new Map(),roster:[],id:'',name:'',color:MP_COLORS[0],slot:0,phase:'off',sendT:0,rankT:0,hitCd:0,hitRecvCd:0,final:null,finalTimeout:false,results:new Map(),expected:new Set(),gone:new Set(),seed:0,startAt:0,countTimer:0,finalTimer:0,transport:'peer',bc:null,bcFrom:'',busy:false,joinTimer:0,pendingDaily:null,classMode:false,ws:null,token:'',seat:'',locked:false,profiles:new Map(),lastProfileKey:'',wsIntentional:false,reconnectTimer:0,reconnectUntil:0,runStartedFor:0,classCreateRetry:null,tourney:null,tSpectate:false};
 function dailyRecord(){try{return JSON.parse(localStorage.getItem('nh_daily_'+DAILY.key)||'{}')}catch(e){return{}}}
 function saveDaily(r){try{localStorage.setItem('nh_daily_'+DAILY.key,JSON.stringify(r))}catch(e){}}
 function updateDailyCard(){
@@ -1055,12 +1204,12 @@ function collectCar(kind){
   saveGarage();
   return{tier:t,got,total:garTotal()};
 }
-function spawnSeatCar(x,y){
+function spawnSeatCar(x,y,a){
   for(let k=cars.length-1;k>=0;k--)if(cars[k].seat)cars.splice(k,1);
   const t=GAR.seat;if(t<0||!GAR.counts[t])return null;
   for(let k=cars.length-1;k>=0;k--){const c=cars[k];if(c!==startCar&&Math.hypot(c.x-x,c.y-y)<52)cars.splice(k,1)}
   const st=CAR_TIERS[t];
-  const c=makeCar(x,y,0,{perm:true,seat:true,tier:t,liv:t===4?'police':'civ',color:st.col,maxV:st.maxV,acc:st.acc});
+  const c=makeCar(x,y,a||0,{perm:true,seat:true,tier:t,liv:t===4?'police':'civ',color:st.col,maxV:st.maxV,acc:st.acc});
   c.hb=true;return c;
 }
 /* ---------- territory: district capture (P1) ----------
@@ -3218,7 +3367,7 @@ function drawArrow(){
     var obs=drawArrow._obs;
   }else{
   var obs=[{left:SAFE.l+12,top:SAFE.t+12,right:SAFE.l+12+miniSize,bottom:SAFE.t+12+miniSize}];
-  for(const id of['runHud','panel','obj','mpRank','combo','crime','toast','hint','bust','pauseBtn','muteBtn','radioBtn','bTilt','bCal','bUse','bAlt','bQuack','bGas','bBrake','joyTip','tutCard']){
+  for(const id of['runHud','panel','obj','mpRank','mpRankBtn','combo','crime','toast','hint','bust','pauseBtn','muteBtn','radioBtn','bTilt','bCal','bUse','bAlt','bQuack','bGas','bBrake','joyTip','tutCard']){
     const el=$(id);if(!el)continue;
     if(['combo','crime','toast','hint'].includes(id)&&!el.classList.contains('on'))continue;
     const cs=getComputedStyle(el);
@@ -3664,8 +3813,10 @@ function renderChase(){
   }
   if(MP.active){ // remote nameplates
     ctx.save();ctx.font='bold 12px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    const F2=focus();
     for(const r of MP.players.values()){
       if(performance.now()-r.last>3500)continue;
+      if(MP.classMode&&Math.hypot(r.x-F2.x,r.y-F2.y)>520)continue;
       const pr=chaseProject(r.x,r.y,r.car?24:20);if(pr.d<20)continue;
       const label=r.name+'  $'+Math.round(r.cash).toLocaleString()+(r.stars?'  '+'★'.repeat(r.stars):'');
       const w=ctx.measureText(label).width+16;
@@ -3821,6 +3972,369 @@ function mpMyName(){
   try{localStorage.setItem('nh_name',n)}catch(e){}
   return n;
 }
+
+/* ---------- classroom mode (48 players, local WebSocket prototype) ----------
+   Entry is shown only on localhost or with ?class=1, so a deployed build
+   without the classroom server never shows a dead entry. The server is
+   classroom/server.js (zero-dependency Node); room rules live in
+   classroom/room.js and can move to Cloudflare Durable Objects later.
+   NPCs/police/cash are still generated per client, as in friend rooms. */
+const CLASS_CAP=48;
+const CLASS_ENTRY=(()=>{try{
+  const q=new URLSearchParams(location.search);
+  return q.get('class')==='1'||['localhost','127.0.0.1','[::1]'].includes(location.hostname)||/\.workers\.dev$/.test(location.hostname);
+}catch(e){return false}})();
+if(CLASS_ENTRY)document.body.classList.add('classEntry');
+let mpUiClass=false;
+/* 48 spawn points spread over the 9 districts. Roads are the 128-wide
+   gaps between 400-wide blocks (centres at nodeX(i)=i*528+64); each
+   player stands on the sidewalk strip east of a vertical road
+   (x=nodeX(i)+73, buildings start 18 inside the block so this strip is
+   always clear) with their car parked on the road beside them
+   (x=nodeX(i)+52, the curb lane). Rows pick columns so every district
+   gets 4-6 spawns and neighbours are at least one block apart. */
+const CLASS_SPAWNS=(()=>{
+  const rows=[[0,1,3,4,6,7],[0,2,4,6,8],[1,2,4,5,7,8],[1,3,5,7,8],[0,2,3,5,6,8],
+              [0,1,4,6,7],[0,1,3,4,6,7],[2,4,5,7,8],[1,4,7,8]];
+  const out=[];
+  rows.forEach((cols,j)=>{for(const i of cols){
+    const y=nodeX(j)+190;
+    out.push({i,j,x:nodeX(i)+73,y,carX:nodeX(i)+CURB,carY:y,a:Math.PI/2});
+  }});
+  return out;
+})();
+function classSpawnCheck(){
+  const perDistrict=[0,0,0,0,0,0,0,0,0];let minD=1e9,ok=CLASS_SPAWNS.length===CLASS_CAP;
+  CLASS_SPAWNS.forEach((sp,k)=>{
+    perDistrict[districtAt(sp.x,sp.y)]++;
+    if(inBld(sp.x,sp.y)||inBld(sp.carX,sp.carY))ok=false;
+    if(sp.x<0||sp.y<0||sp.x>WORLD||sp.y>WORLD||sp.carX<0||sp.carX>WORLD)ok=false;
+    CLASS_SPAWNS.forEach((o,m)=>{if(m>k)minD=Math.min(minD,Math.hypot(sp.x-o.x,sp.y-o.y))});
+  });
+  return{ok,count:CLASS_SPAWNS.length,perDistrict,minDist:Math.round(minD)};
+}
+function mpDisplayName(r){return (r.seat?r.seat+' ':'')+r.name}
+function mpSetUiClass(on){
+  mpUiClass=on;
+  document.body.classList.toggle('classUi',on);
+  $('mpOv').classList.toggle('classCard',on);
+  $('mpTitle').innerHTML=on?'教室<em>模式</em>':'多人<em>對戰</em>';
+  $('mpSub').textContent=on
+    ?'全班最多 48 人同一局 90 秒通緝令：老師建立房間投影 QR，學生填座號＋姓名加入。路人與警車各自生成，同步的是玩家與分數。'
+    :'2–4 人同一局 90 秒通緝令：同場賺錢、互撞搶現金，結算看誰帶走最多。路人與警車各自生成，同步的是玩家與分數。';
+  $('mpNameLabel').textContent=on?'姓名（老師建立房間可填「老師」）':'你的名字（只會顯示給同房玩家）';
+  $('mpCreateBtn').textContent=on?'老師建立教室房':'建立房間';
+  $('mpJoinLabel').textContent=on?'學生輸入老師公布的 6 碼房號加入':'或輸入朋友給你的 6 碼房號加入';
+  $('mpRoomHint').textContent=on?'教室房號（投影給全班，學生輸入房號或掃 QR 加入）':'房號（只分享給朋友，拿到房號就能進房）';
+  $('mpQrHint').textContent=on?'學生掃 QR 直接進教室房':'朋友掃 QR 直接進房（房號只分享給朋友）';
+  $('mpNote').textContent=on
+    ?(location.protocol==='https:'
+      ?'雲端教室房：手機點連結就能加入，不用帳號。斷線或重新整理會自動回到原座位；老師斷線房間不會結束。房號就是入場券，只公布給班上同學。'
+      :'本機原型：需先啟動 classroom/server.js。斷線或重新整理會自動回到原座位；老師斷線房間不會結束。')
+    :'連線走 WebRTC 點對點（PeerJS 公開配對），不用帳號、不傳個資。房主離開房間就會結束；網路太嚴格時可能連不上，換個網路再試。';
+}
+function classOpen(){
+  if(sound)audioInit();
+  if(MP.active&&!MP.classMode){mpStatus('你正在朋友房裡，先離開房間再進教室模式。',true);show('mpOv');return}
+  mpSetUiClass(true);
+  try{
+    const n=localStorage.getItem('nh_name');if(n&&!$('mpNameIn').value)$('mpNameIn').value=n;
+    const seat=localStorage.getItem('nh_seat');if(seat&&!$('mpSeatIn').value)$('mpSeatIn').value=seat;
+  }catch(e){}
+  show('mpOv');mpRenderLobby();classFetchInfo();
+  if(!MP.active)mpStatus('老師點「老師建立教室房」；學生填座號＋姓名，輸入房號加入。');
+}
+/* --- classroom share URL (QR must carry a LAN address, not 127.0.0.1) ---
+   Teacher often opens via 127.0.0.1; students cannot reach that. The
+   local server reports its LAN IPv4 list at /classroom-info; when the
+   page itself was opened via a LAN IP we keep that IP, when opened via
+   localhost we swap in the selected LAN IP. Public origins keep the
+   old behaviour (entryUrl) untouched. */
+let classLanList=[],classLanSel='',classInfoPort=0,classInfoTried=false;
+function classIsLocalHost(h){return ['localhost','127.0.0.1','[::1]','::1'].includes(h)}
+function classIsPrivateHost(h){
+  return /^192\.168\./.test(h)||/^10\./.test(h)||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(h)||/^198\.1[89]\./.test(h);
+}
+async function classFetchInfo(){
+  if(classInfoTried)return;classInfoTried=true;
+  const h=location.hostname;
+  if(!/^https?:$/.test(location.protocol))return;
+  if(!classIsLocalHost(h)&&!classIsPrivateHost(h))return; // public origin: unchanged
+  try{
+    const r=await fetch('/classroom-info',{cache:'no-store'});
+    if(!r.ok)return;
+    const info=await r.json();
+    if(Array.isArray(info.lan))classLanList=info.lan.filter(a=>a&&a.address);
+    if(info.port)classInfoPort=info.port;
+    if(!classLanSel&&classLanList.length)classLanSel=classLanList[0].address;
+    if(MP.active&&MP.classMode)mpRenderLobby();
+  }catch(e){/* server without classroom-info: fall back to entryUrl */}
+}
+function classShareBase(){
+  const h=location.hostname;
+  if(classIsPrivateHost(h))return location.origin+location.pathname;
+  if(classIsLocalHost(h)&&classLanSel){
+    const port=location.port||classInfoPort||8787;
+    return 'http://'+classLanSel+':'+port+location.pathname;
+  }
+  return entryUrl();
+}
+function classShareUrl(code){
+  return classShareBase()+'?class=1&room='+(code||MP.code);
+}
+function classRenderShare(){
+  const wrap=$('mpShareWrap');if(!wrap)return;
+  const url=MP.code?classShareUrl():'';
+  const input=$('mpShareUrl');if(input.value!==url)input.value=url;
+  const sel=$('mpLanSel');
+  const showSel=classIsLocalHost(location.hostname)&&classLanList.length>1;
+  sel.style.display=showSel?'block':'none';
+  if(showSel){
+    const key=classLanList.map(a=>a.address).join(',');
+    if(sel.dataset.key!==key){
+      sel.dataset.key=key;sel.textContent='';
+      for(const a of classLanList){
+        const o=document.createElement('option');
+        o.value=a.address;o.textContent=a.address+'（'+a.iface+'）';
+        sel.append(o);
+      }
+    }
+    sel.value=classLanSel;
+  }
+  $('mpShareWarn').classList.toggle('on',
+    classIsLocalHost(location.hostname)&&!classLanSel);
+}
+/* --- debug overlay (?debug=1): real-device test diagnostics --- */
+const DEBUG_ON=(()=>{try{return new URLSearchParams(location.search).get('debug')==='1'}catch(e){return false}})();
+const DBG={frames:0,fps:0,fpsAt:performance.now(),lastSnapAt:0,snapCount:0,reconnects:0};
+if(DEBUG_ON){
+  document.body.classList.add('debug');
+  setInterval(()=>{
+    const now=performance.now();
+    if(now-DBG.fpsAt>=1000){DBG.fps=Math.round(DBG.frames*1000/(now-DBG.fpsAt));DBG.frames=0;DBG.fpsAt=now}
+    const wsState=MP.ws?['連線中','已連線','關閉中','已斷線'][MP.ws.readyState]:'無連線';
+    const snapAge=DBG.lastSnapAt?Math.round(now-DBG.lastSnapAt)+'ms 前':'—';
+    const land=innerWidth>innerHeight&&innerHeight<500;
+    $('debugOv').textContent=land
+      ?'🐞 '+wsState+'｜快照 '+snapAge+'｜房內 '+MP.roster.length+'/48｜FPS '+DBG.fps+'｜重連 '+DBG.reconnects
+      :'🐞 debug\n連線：'+wsState+'\n階段：'+MP.phase+'\n快照：'+snapAge+'（共 '+DBG.snapCount+'）\n房內：'+MP.roster.length+'/48 人\nFPS：'+DBG.fps+'\n重連：'+DBG.reconnects+' 次';
+  },250);
+}
+function mpMySeat(){
+  const seat=String($('mpSeatIn').value||'').replace(/[<>&"']/g,'').trim().slice(0,8);
+  try{if(seat)localStorage.setItem('nh_seat',seat)}catch(e){}
+  return seat;
+}
+function classGenCode(){
+  const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';
+  const buf=new Uint8Array(6);
+  try{crypto.getRandomValues(buf)}catch(e){for(let i=0;i<6;i++)buf[i]=Math.floor(Math.random()*256)}
+  for(let i=0;i<6;i++)s+=A[buf[i]%A.length];
+  return s;
+}
+function classWsUrl(route){
+  /* Room routing happens before the upgrade so a Cloudflare Durable
+     Object (one object per room code) can be selected by ?room=CODE;
+     create=1 marks the teacher's create attempt for collision checks.
+     The local Node server accepts the same query. */
+  const q=route&&route.code
+    ?'?room='+encodeURIComponent(route.code)+(route.create?'&create=1':''):'';
+  if(/^https?:$/.test(location.protocol))
+    return (location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws'+q;
+  return 'ws://127.0.0.1:8787/ws'+q;
+}
+function classServerHint(){
+  return location.protocol==='https:'
+    ?'連不上教室伺服器，請確認網路後再試一次。'
+    :'連不上教室伺服器，請確認本機伺服器已啟動（node classroom/server.js）。';
+}
+function classTokenKey(code){return 'nh_class_token_'+code}
+function classSavedToken(code){
+  try{return sessionStorage.getItem(classTokenKey(code))||''}catch(e){return ''}
+}
+function classSaveToken(code,token){
+  try{if(token)sessionStorage.setItem(classTokenKey(code),token);else sessionStorage.removeItem(classTokenKey(code))}catch(e){}
+}
+function classSend(msg){
+  if(MP.ws&&MP.ws.readyState===1){try{MP.ws.send(JSON.stringify(msg));return true}catch(e){}}
+  return false;
+}
+function classConnect(firstMsg,route){
+  mpSetBusy(true);
+  MP.wsIntentional=false;
+  let ws;
+  try{ws=new WebSocket(classWsUrl(route))}catch(e){mpSetBusy(false);mpStatus(classServerHint(),true);return}
+  MP.ws=ws;
+  const joinTimer=setTimeout(()=>{
+    if(!MP.active){mpSetBusy(false);MP.classCreateRetry=null;mpStatus(classServerHint()+'再試一次。',true);try{ws.close()}catch(e){}}
+  },6000);
+  ws.onopen=()=>{clearTimeout(joinTimer);classSend(firstMsg)};
+  ws.onmessage=ev=>{
+    let msg;try{msg=JSON.parse(ev.data)}catch(e){return}
+    mpHandleClass(msg);
+  };
+  ws.onclose=()=>{
+    clearTimeout(joinTimer);
+    if(MP.ws===ws)MP.ws=null;
+    if(MP.wsIntentional||!MP.classMode||!MP.active)return;
+    // Unexpected drop (refresh uses a fresh page; this covers network
+    // blips): keep playing locally and rejoin with the saved token.
+    if(!MP.reconnectUntil)MP.reconnectUntil=Date.now()+30000;
+    if(Date.now()>MP.reconnectUntil){
+      MP.reconnectUntil=0;
+      mpStatus('與教室伺服器斷線超過 30 秒，請重新加入房間 '+MP.code+'。',true);
+      return;
+    }
+    DBG.reconnects++;
+    mpStatus('與教室伺服器斷線，正在自動重連回原座位…',true);
+    clearTimeout(MP.reconnectTimer);
+    MP.reconnectTimer=setTimeout(()=>{
+      if(MP.classMode&&MP.active&&!MP.ws)
+        classConnect({type:'join',code:MP.code,token:MP.token,name:MP.name,seat:MP.seat},{code:MP.code});
+    },1000);
+  };
+  ws.onerror=()=>{/* onclose follows and handles messaging */};
+}
+function classCreate(){
+  const name=String($('mpNameIn').value||'').trim()?mpMyName():'老師';
+  MP.name=name;mpStatus('建立教室房中…');
+  MP.classCreateRetry={name,seat:mpMySeat(),attempts:0};
+  classCreateAttempt();
+}
+function classCreateAttempt(){
+  const r=MP.classCreateRetry;if(!r)return;
+  r.attempts++;
+  const code=classGenCode();
+  classConnect({type:'create',code,name:r.name,seat:r.seat},{code,create:true});
+}
+function classJoin(){
+  const code=String($('mpCodeIn').value||'').trim().toUpperCase();
+  if(!/^[A-Z0-9]{6}$/.test(code)){mpStatus('房號是 6 碼英數字，請確認後再加入。',true);return}
+  const seat=mpMySeat();
+  if(!seat&&!classSavedToken(code)){mpStatus('先填座號再加入，老師才看得到你是誰。',true);$('mpSeatIn').focus();return}
+  if(!String($('mpNameIn').value||'').trim()&&!classSavedToken(code)){mpStatus('先填姓名再加入。',true);$('mpNameIn').focus();return}
+  MP.name=mpMyName();MP.seat=seat;
+  mpStatus('連線到教室房 '+code+'…');
+  classConnect({type:'join',code,token:classSavedToken(code)||undefined,name:MP.name,seat},{code});
+}
+function mpHandleClass(msg){
+  if(!msg||typeof msg.type!=='string')return;
+  if(msg.type==='welcome'){
+    MP.classMode=true;MP.transport='class';MP.active=true;
+    MP.host=!!msg.host;MP.code=String(msg.code||'').slice(0,6);
+    MP.id=String(msg.id||'').slice(0,40);MP.slot=mpNum(msg.slot,0,CLASS_CAP-1);
+    MP.seat=String(msg.seat||'').slice(0,8);MP.name=mpName(msg.name);
+    MP.color=mpColor(msg.color);MP.token=String(msg.token||'');
+    MP.locked=!!msg.locked;MP.reconnectUntil=0;MP.classCreateRetry=null;
+    classSaveToken(MP.code,MP.token);
+    MP.roster=mpCleanRoster(msg.roster);
+    MP.tourney=msg.tourney||null;
+    MP.profiles=new Map((Array.isArray(msg.profiles)?msg.profiles:[]).map(pr=>[String(pr.id),pr]));
+    document.body.classList.add('mp');mpSetBusy(false);
+    const phase=String(msg.phase||'lobby');
+    if(phase==='count'||phase==='play'){
+      if(MP.runStartedFor!==msg.startAt||mode!=='play'){
+        mpReceiveStart({startAt:msg.startAt,seed:msg.seed,roster:msg.roster,
+          key:msg.daily&&msg.daily.key,name:msg.daily&&msg.daily.name,
+          target:msg.daily&&msg.daily.target,mult:msg.daily&&msg.daily.mult,
+          dur:msg.daily&&msg.daily.dur});
+      }else{MP.phase='play';mpRenderLobby()}
+      mpStatus(msg.reconnected?'已重連回原座位，繼續比賽！':'加入成功，比賽進行中！');
+    }else if(phase==='done'){
+      MP.phase='done';MP.expected=new Set(MP.roster.map(r=>r.id));
+      MP.results=new Map((Array.isArray(msg.results)?msg.results:[]).map(r=>[String(r.id),{kept:mpNum(r.kept,0,999999),kind:String(r.kind||'').slice(0,12)}]));
+      MP.finalTimeout=!!msg.resultsComplete;
+      show('mpOv');mpRenderLobby();
+      mpStatus('這一局已結算，等老師回等待室再開下一局。');
+    }else{
+      MP.phase='lobby';show('mpOv');mpRenderLobby();
+      mpStatus(msg.reconnected
+        ?'已重連回原座位（'+MP.roster.length+'/48）。'
+        :MP.host?'教室房建好了，把房號 '+MP.code+' 投影給全班，掃 QR 也能加入。'
+                :'加入成功！等老師開始（'+MP.roster.length+'/48）。');
+    }
+    sfx('pick');return;
+  }
+  if(msg.type==='reject'){
+    if(msg.error==='room_exists'&&MP.classCreateRetry&&MP.classCreateRetry.attempts<8){
+      MP.wsIntentional=true;if(MP.ws)try{MP.ws.close()}catch(e){}MP.ws=null;
+      mpStatus('房號剛好被用掉了，自動換一個新房號…');
+      classCreateAttempt();return;
+    }
+    MP.classCreateRetry=null;
+    mpSetBusy(false);
+    if(!MP.active){MP.wsIntentional=true;if(MP.ws)try{MP.ws.close()}catch(e){}MP.ws=null}
+    show('mpOv');mpStatus(String(msg.reason||'無法加入這個教室房。').slice(0,120),true);
+    return;
+  }
+  if(msg.type==='kicked'){
+    const code=MP.code;classSaveToken(code,'');
+    MP.wsIntentional=true;
+    mpCleanupTransport();mpResetState();
+    hide('overOv');mode='menu';document.body.classList.remove('playing');
+    show('mpOv');mpStatus(String(msg.reason||'你已被移出教室房。').slice(0,120),true);
+    return;
+  }
+  if(!MP.classMode)return;
+  if(msg.type==='tourney'){
+    MP.tourney=msg.tourney||null;
+    if(Array.isArray(msg.roster))MP.roster=mpCleanRoster(msg.roster);
+    const st=MP.tourney&&MP.tourney.stage;
+    if(MP.tourney&&MP.tourney.phase==='break')MP.phase='break';
+    if(st==='podium')MP.phase='done';
+    if(st==='podium'||MP.phase==='break'||MP.phase==='spectate'||MP.phase==='lobby'||MP.phase==='done'){
+      if(st==='podium'||MP.phase!=='play'){hide('overOv');document.body.classList.remove('playing','rankOn');mode='menu';show('mpOv')}
+      if(st==='podium'){MP.phase='done';sfx('pick')}
+    }
+    mpRenderLobby();tRender();
+    return;
+  }
+  if(msg.type==='roster'){
+    MP.roster=mpCleanRoster(msg.roster);MP.locked=!!msg.locked;
+    if(MP.phase==='lobby'||MP.phase==='count')mpRenderLobby();
+    mpRenderRank();if(MP.phase==='done')mpRenderResults();
+    return;
+  }
+  if(msg.type==='notice'){toast(String(msg.text||'').slice(0,80));mpStatus(String(msg.text||'').slice(0,80));return}
+  if(msg.type==='start'){mpReceiveStart(msg);return}
+  if(msg.type==='lobby'){mpReturnLobby(false);return}
+  if(msg.type==='snapshot'){
+    DBG.lastSnapAt=performance.now();DBG.snapCount++;
+    if(Array.isArray(msg.players))for(const row of msg.players){
+      if(!Array.isArray(row)||row.length<10)continue;
+      const id='s'+Math.round(mpNum(row[0],0,CLASS_CAP-1));
+      if(id===MP.id)continue;
+      const pr=MP.profiles.get(id)||{};
+      mpApplyState(id,{x:row[1],y:row[2],a:row[3],vx:row[4],vy:row[5],car:row[6],
+        cash:row[7],stars:row[8],down:row[9],cc:pr.cc,eq:pr.eq,ct:pr.ct});
+    }
+    return;
+  }
+  if(msg.type==='profile'){
+    const id=String(msg.id||'').slice(0,40);
+    MP.profiles.set(id,msg);
+    const r=MP.players.get(id);
+    if(r){r.cc=mpColor(msg.cc);r.eq=cleanEquipCode(msg.eq);r.ct=Math.round(mpNum(msg.ct,-1,5))}
+    return;
+  }
+  if(msg.type==='hit'){mpReceiveHit(msg);return}
+  if(msg.type==='final'){
+    const id=String(msg.from||'').slice(0,40);
+    if(id&&id!==MP.id&&MP.expected.has(id)){
+      MP.results.set(id,{kept:mpNum(msg.kept,0,999999),kind:String(msg.kind||'').slice(0,12)});
+      mpRenderResults();mpRenderRank();
+    }
+    return;
+  }
+  if(msg.type==='results'){
+    if(Array.isArray(msg.results))for(const r of msg.results)
+      MP.results.set(String(r.id),{kept:mpNum(r.kept,0,999999),kind:String(r.kind||'').slice(0,12)});
+    if(msg.complete){MP.finalTimeout=true;clearTimeout(MP.finalTimer)}
+    mpRenderResults();mpRenderRank();
+    return;
+  }
+}
 function mpGenCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
 const mpHostId=code=>'nhc-v1-'+code.toLowerCase();
 let peerLibPromise=null;
@@ -3841,6 +4355,8 @@ function mpLoadPeer(){
 }
 function mpOpen(){
   if(sound)audioInit();
+  if(MP.active&&MP.classMode){classOpen();return}
+  mpSetUiClass(false);
   try{const n=localStorage.getItem('nh_name');if(n&&!$('mpNameIn').value)$('mpNameIn').value=n}catch(e){}
   show('mpOv');mpRenderLobby();
   if(!MP.active)mpStatus(MP_TEST_BC?'本機測試傳輸模式（同瀏覽器分頁互連）。':'建立房間把房號給朋友，或輸入房號加入。');
@@ -3850,23 +4366,26 @@ function mpSetBusy(b){
   for(const id of['mpCreateBtn','mpJoinBtn'])$(id).disabled=b;
 }
 function mpResetState(){
-  clearInterval(MP.countTimer);clearTimeout(MP.finalTimer);clearTimeout(MP.joinTimer);
+  clearInterval(MP.countTimer);clearTimeout(MP.finalTimer);clearTimeout(MP.joinTimer);clearTimeout(MP.reconnectTimer);
   MP.active=false;MP.host=false;MP.code='';MP.peer=null;MP.conn=null;MP.conns=new Map();
   MP.players=new Map();MP.roster=[];MP.id='';MP.slot=0;MP.color=MP_COLORS[0];
-  MP.phase='off';MP.final=null;MP.finalTimeout=false;MP.results=new Map();MP.expected=new Set();MP.gone=new Set();MP.pendingDaily=null;MP.bc=null;MP.busy=false;
-  document.body.classList.remove('mp');
+  MP.phase='off';MP.final=null;MP.finalTimeout=false;MP.results=new Map();MP.expected=new Set();MP.gone=new Set();MP.pendingDaily=null;MP.bc=null;MP.busy=false;MP.classMode=false;MP.ws=null;MP.token='';MP.seat='';MP.locked=false;MP.profiles=new Map();MP.lastProfileKey='';MP.reconnectUntil=0;MP.runStartedFor=0;MP.transport='peer';MP.classCreateRetry=null;MP.tourney=null;MP.tSpectate=false;
+  document.body.classList.remove('mp','rankOn','tourneyOn');
   $('mpLobby').classList.remove('on');$('mpResults').classList.remove('on');
   $('mpOverBtns').style.display='none';$('againBtn').style.display='block';
   mpSetBusy(false);
 }
 function mpCleanupTransport(){
+  MP.wsIntentional=true;clearTimeout(MP.reconnectTimer);
+  try{if(MP.ws)MP.ws.close()}catch(e){}
   try{if(MP.conn)MP.conn.close()}catch(e){}
   for(const c of MP.conns.values())try{c.close()}catch(e){}
   try{if(MP.peer)MP.peer.destroy()}catch(e){}
   try{if(MP.bc)MP.bc.close()}catch(e){}
 }
 function mpLeave(silent){
-  if(!MP.active&&!MP.peer&&!MP.bc){if(!silent){hide('mpOv');show('menu')}return}
+  if(!MP.active&&!MP.peer&&!MP.bc&&!MP.ws){if(!silent){hide('mpOv');show('menu')}return}
+  if(MP.classMode&&MP.code)classSaveToken(MP.code,'');
   try{mpSendRaw({type:'leave'})}catch(e){}
   mpCleanupTransport();mpResetState();
   hide('mpOv');hide('overOv');
@@ -3878,12 +4397,14 @@ function mpFail(m){
   if(code)$('mpCodeIn').value=code;
 }
 /* --- transport --- */
-function mpSendRaw(msg){ // guest -> host, or host -> everyone
+function mpSendRaw(msg){ // guest -> host, or host -> everyone (class: -> server)
+  if(MP.transport==='class'){classSend(msg);return}
   if(MP.transport==='bc'&&MP.bc){MP.bc.postMessage({__mp:1,from:MP.bcFrom,to:MP.host?'all':'host',msg});return}
   if(MP.host){for(const c of MP.conns.values())try{if(c.open)c.send(msg)}catch(e){}}
   else if(MP.conn&&MP.conn.open)try{MP.conn.send(msg)}catch(e){}
 }
 function mpSendTo(id,msg){
+  if(MP.transport==='class'){classSend(Object.assign({},msg,{to:id}));return}
   if(id===MP.id){mpHandle(msg,'self');return}
   if(MP.transport==='bc'&&MP.bc){MP.bc.postMessage({__mp:1,from:MP.bcFrom,to:id,msg});return}
   if(MP.host){const c=MP.conns.get(id);if(c&&c.open)try{c.send(msg)}catch(e){}}
@@ -3897,22 +4418,49 @@ function mpBroadcast(msg,exceptId){
 /* --- lobby / roster --- */
 function mpRenderLobby(){
   const lob=$('mpLobby');
+  $('mpOv').classList.toggle('inLobby',!!MP.active);
   if(!MP.active){lob.classList.remove('on');return}
   lob.classList.add('on');
   $('mpRoomCode').textContent=MP.code||'------';
-  if(MP.code){try{drawQr($('mpQr').getContext('2d'),0,0,264,entryUrl()+'?room='+MP.code)}catch(e){}}
+  if(MP.code){try{drawQr($('mpQr').getContext('2d'),0,0,264,MP.classMode?classShareUrl():entryUrl()+'?room='+MP.code)}catch(e){}}
+  if(MP.classMode)classRenderShare();
+  $('mpCount').textContent=MP.classMode?('已到齊 '+MP.roster.length+' / '+CLASS_CAP+' 人'+(MP.locked?'・🔒 已鎖定':'')):'';
   const ul=$('mpPlayers');ul.textContent='';
   for(const r of MP.roster){
     const li=document.createElement('li');
+    if(MP.classMode&&r.connected===false)li.className='off';
     const i=document.createElement('i');i.style.background=r.color;li.append(i);
-    const b=document.createElement('b');b.textContent=r.name+(r.id===MP.id?'（你）':'');li.append(b);
-    const s=document.createElement('small');s.textContent=r.host?'房主':'玩家';li.append(s);
+    const b=document.createElement('b');b.textContent=(MP.classMode?mpDisplayName(r):r.name)+(r.id===MP.id?'（你）':'');li.append(b);
+    const s=document.createElement('small');
+    s.textContent=MP.tourney&&r.group>=0
+      ?('第'+(r.group+1)+'組 '+(r.advanced?'★晉級':r.alive?tHeartsStr(r):'淘汰'))
+      :r.host?(MP.classMode?'老師':'房主')
+      :MP.classMode?(r.connected===false?'斷線':r.ready?'已準備':'學生'):'玩家';
+    li.append(s);
+    if(MP.classMode&&MP.host&&r.id!==MP.id){
+      const kb=document.createElement('button');kb.className='kick';kb.textContent='移出';
+      kb.title='把 '+mpDisplayName(r)+' 移出教室房';
+      kb.addEventListener('click',()=>classSend({type:'kick',slot:r.slot}));
+      li.append(kb);
+    }
     ul.append(li);
   }
+  $('mpClassCtl').classList.toggle('on',!!(MP.classMode&&MP.host));
+  $('mpLockBtn').textContent=MP.locked?'🔓 解鎖房間':'🔒 鎖定房間';
+  $('mpLobbyBtn').style.display=(MP.classMode&&MP.host&&MP.phase!=='lobby')?'block':'none';
   const sb=$('mpStartBtn');
-  sb.disabled=!MP.host||MP.roster.length<2||MP.phase!=='lobby';
-  sb.textContent=MP.host?(MP.roster.length<2?'等朋友加入…':'開始對戰（'+MP.roster.length+' 人）'):'等房主開始…';
+  if(MP.classMode&&MP.tourney){
+    sb.disabled=true;
+    sb.textContent=MP.host?'賽事模式：用下方🏁開賽':'🏆 賽事模式，等老師開賽…';
+  }else if(MP.classMode){
+    sb.disabled=!MP.host||MP.roster.length<1||MP.phase!=='lobby';
+    sb.textContent=MP.host?'開始（'+MP.roster.length+' 人）':'等老師開始…';
+  }else{
+    sb.disabled=!MP.host||MP.roster.length<2||MP.phase!=='lobby';
+    sb.textContent=MP.host?(MP.roster.length<2?'等朋友加入…':'開始對戰（'+MP.roster.length+' 人）'):'等房主開始…';
+  }
   $('mpCreateBtn').disabled=MP.active;$('mpJoinBtn').disabled=MP.active;
+  tRender();
 }
 function mpBroadcastRoster(){mpBroadcast({type:'roster',roster:MP.roster,phase:MP.phase});mpRenderLobby()}
 function mpFreeSlot(){const used=new Set(MP.roster.map(r=>r.slot));for(let s=0;s<4;s++)if(!used.has(s))return s;return -1}
@@ -4124,10 +4672,17 @@ function mpHandle(msg,fromId){
 }
 function mpCleanRoster(v){
   if(!Array.isArray(v))return[];
-  return v.slice(0,4).filter(r=>r&&typeof r.id==='string').map(r=>({id:r.id.slice(0,40),name:mpName(r.name),color:mpColor(r.color),slot:mpNum(r.slot,0,3),host:!!r.host}));
+  const cap=MP.classMode?CLASS_CAP:4;
+  return v.slice(0,cap).filter(r=>r&&typeof r.id==='string').map(r=>({id:r.id.slice(0,40),name:mpName(r.name),seat:String(r.seat||'').replace(/[<>&"']/g,'').trim().slice(0,8),color:mpColor(r.color),slot:mpNum(r.slot,0,cap-1),host:!!r.host,connected:r.connected!==false,ready:!!r.ready,group:mpNum(r.group,-1,11),losses:mpNum(r.losses,0,9),alive:!!r.alive,advanced:!!r.advanced}));
 }
 /* --- start / run --- */
 function mpStartHost(){
+  if(MP.classMode){
+    if(!MP.host||MP.phase!=='lobby'||MP.roster.length<1)return;
+    if(!classSend({type:'start',seed:Math.floor(Math.random()*1e9),daily:dailyFor()}))
+      mpStatus('與教室伺服器斷線中，重連後再開始。',true);
+    return;
+  }
   if(!MP.host||MP.phase!=='lobby'||MP.roster.length<2)return;
   const d=dailyFor();
   const msg={type:'start',seed:Math.floor(Math.random()*1e9),key:d.key,name:d.name,target:d.target,mult:d.mult,dur:90,startAt:Date.now()+3000,roster:MP.roster};
@@ -4136,10 +4691,19 @@ function mpStartHost(){
 }
 function mpReceiveStart(msg){
   MP.roster=mpCleanRoster(msg.roster).length?mpCleanRoster(msg.roster):MP.roster;
+  if(msg.tourney!==undefined)MP.tourney=msg.tourney;
+  MP.tSpectate=!!(MP.tourney&&Array.isArray(msg.participants)&&!msg.participants.includes(MP.slot));
+  if(MP.tSpectate){
+    MP.phase='spectate';MP.startAt=mpNum(msg.startAt,0,Date.now()+10000);
+    hide('overOv');document.body.classList.remove('playing','rankOn');mode='menu';
+    show('mpOv');mpRenderLobby();tRender();
+    mpStatus(MP.host?'🏆 賽事進行中（主持畫面：各組存活與領先者即時更新）。':'👀 觀戰中：等下一場或決賽。');
+    return;
+  }
   MP.expected=new Set(MP.roster.map(r=>r.id));
   MP.results=new Map();MP.final=null;MP.finalTimeout=false;MP.gone=new Set();MP.players=new Map();
   MP.seed=mpNum(msg.seed,0,1e9);MP.startAt=mpNum(msg.startAt,0,Date.now()+10000)||Date.now()+3000;
-  MP.pendingDaily={key:String(msg.key||dateKey()).slice(0,10),name:String(msg.name||'多人通緝令').slice(0,20),target:mpNum(msg.target,100,100000)||900,mult:mpNum(msg.mult,.5,5)||2,dur:90};
+  MP.pendingDaily={key:String(msg.key||dateKey()).slice(0,10),name:String(msg.name||'多人通緝令').slice(0,20),target:mpNum(msg.target,100,100000)||900,mult:mpNum(msg.mult,.5,5)||2,dur:mpNum(msg.dur,3,600)||90};
   MP.phase='count';
   hide('overOv');show('mpOv');mpRenderLobby();
   clearInterval(MP.countTimer);
@@ -4154,17 +4718,37 @@ function mpStartRun(){
   if(!MP.active)return;
   hide('mpOv');hide('menu');hide('overOv');hide('pauseOv');hide('upOv');
   TUT.active=false;document.body.classList.remove('tutorial','tut-keys');$('tutHi').style.display='none';
-  document.body.classList.add('playing','mp');
+  document.body.classList.remove('rankOn');document.body.classList.add('playing','mp');
   respawn(); // resets world/player; multiplayer overrides target + spawn below
   DAILY=Object.assign({},MP.pendingDaily||dailyFor());
   RUN.left=Math.max(1,DAILY.dur-Math.max(0,(Date.now()-MP.startAt)/1000));RUN.started=true;
-  const b=startBlock();
   if(P.car){P.car.hb=true;P.car=null}
-  P.x=b.x+70+MP.slot*58;P.y=b.y+9;P.a=0;P.vx=P.vy=0;P.cash=0;P.hp=100;P.down=0;
-  spawnSeatCar(P.x,P.y-21);
+  if(MP.classMode){
+    let sp=CLASS_SPAWNS[MP.slot%CLASS_SPAWNS.length];
+    const me=MP.roster.find(r=>r.id===MP.id);
+    if(MP.tourney&&MP.tourney.stage==='group'&&me&&me.group>=0){
+      // Each group spawns in its own district so groups start apart.
+      const inDistrict=CLASS_SPAWNS.filter(x=>districtAt(x.x,x.y)===me.group%9);
+      const mates=MP.roster.filter(r=>r.group===me.group&&r.alive).sort((a,b)=>a.slot-b.slot);
+      const idx=Math.max(0,mates.findIndex(r=>r.id===MP.id));
+      if(inDistrict.length)sp=inDistrict[idx%inDistrict.length];
+    }
+    P.x=sp.x;P.y=sp.y;P.a=Math.PI;P.vx=P.vy=0;P.cash=0;P.hp=100;P.down=0;
+    if(!spawnSeatCar(sp.carX,sp.carY,sp.a)){
+      // No garage seat car yet: everyone still gets a car beside them.
+      for(let k=cars.length-1;k>=0;k--){const c=cars[k];if(c!==startCar&&Math.hypot(c.x-sp.carX,c.y-sp.carY)<52)cars.splice(k,1)}
+      const c=makeCar(sp.carX,sp.carY,sp.a,{perm:true,seat:true,tier:2,color:MP.color});
+      c.hb=true;
+    }
+  }else{
+    const b=startBlock();
+    P.x=b.x+70+MP.slot*58;P.y=b.y+9;P.a=0;P.vx=P.vy=0;P.cash=0;P.hp=100;P.down=0;
+    spawnSeatCar(P.x,P.y-21);
+  }
+  MP.runStartedFor=MP.startAt;MP.lastProfileKey='';
   cam.x=P.x;cam.y=P.y;CAMVIEW.yaw=0;CAMVIEW.yawVel=0;CAMVIEW.hRate=0;CAMVIEW.prevTarget=null;
   MP.phase='play';MP.sendT=0;MP.hitCd=0;MP.hitRecvCd=0;
-  toast('👥 多人對戰開始！90 秒賺 $'+DAILY.target.toLocaleString()+'，撞對手搶現金');
+  toast((MP.tourney?(MP.tourney.stage==='final'?'🏆 決賽開始！':'🏆 組內賽開始！'):MP.classMode?'🏫 教室對戰開始！':'👥 多人對戰開始！')+DAILY.dur+' 秒賺 $'+DAILY.target.toLocaleString()+'，撞對手搶現金');
   sfx('alarm');mpRenderRank();cv.focus();
 }
 function mpLocalState(){
@@ -4191,7 +4775,7 @@ function mpUpdate(dt){
     r.x+=(r.tx-r.x)*k;r.y+=(r.ty-r.y)*k;r.a+=angDiff(r.a,r.ta)*k;
     if(now-r.last>6000)MP.players.delete(id);
   }
-  if(MP.host&&(MP.phase==='play'||MP.phase==='done')){
+  if(MP.host&&MP.transport!=='class'&&(MP.phase==='play'||MP.phase==='done')){
     // a guest who closed the tab never sends 'leave': drop stale guests
     for(const r of MP.roster){
       if(r.id===MP.id||MP.gone.has(r.id)||MP.results.has(r.id))continue;
@@ -4202,7 +4786,16 @@ function mpUpdate(dt){
   MP.hitCd-=dt;MP.hitRecvCd-=dt;
   if(MP.phase==='play'&&mode==='play'){
     MP.sendT-=dt;
-    if(MP.sendT<=0){MP.sendT=1/12;mpSendRaw(mpLocalState())}
+    if(MP.sendT<=0){
+      if(MP.classMode){
+        MP.sendT=1/8;
+        const st=mpLocalState();
+        const key=st.cc+'|'+st.eq.join(',')+'|'+st.ct;
+        if(key===MP.lastProfileKey){delete st.cc;delete st.eq;delete st.ct}
+        else MP.lastProfileKey=key;
+        mpSendRaw(st);
+      }else{MP.sendT=1/12;mpSendRaw(mpLocalState())}
+    }
     mpCollide(dt);
   }
   MP.rankT-=dt;
@@ -4277,8 +4870,10 @@ function drawRemotePlayers(carsOnly){
 function drawRemoteLabels(){
   const now=performance.now();
   ctx.save();ctx.font='bold 12px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const F=focus();
   for(const r of MP.players.values()){
     if(now-r.last>3500||!inV(r.x,r.y))continue;
+    if(MP.classMode&&Math.hypot(r.x-F.x,r.y-F.y)>520)continue; // 47 nameplates would bury the screen
     const label=r.name+'  $'+Math.round(r.cash).toLocaleString()+(r.stars?'  '+'★'.repeat(r.stars):'');
     const w=ctx.measureText(label).width+16,y=r.y-(r.car?42:34);
     ctx.fillStyle='rgba(10,16,32,.78)';rr(r.x-w/2,y-10,w,20,10);ctx.fill();
@@ -4289,11 +4884,17 @@ function drawRemoteLabels(){
 }
 /* --- ranking & results --- */
 function mpEntries(){
-  const rows=MP.roster.filter(r=>!MP.gone.has(r.id)||MP.results.has(r.id)).map(r=>{
+  let pool=MP.roster;
+  if(MP.tourney){
+    const me=MP.roster.find(r=>r.id===MP.id);
+    if(MP.tourney.stage==='final'||MP.tourney.stage==='podium')pool=pool.filter(r=>r.advanced);
+    else if(me&&me.group>=0)pool=pool.filter(r=>r.group===me.group);
+  }
+  const rows=pool.filter(r=>!MP.gone.has(r.id)||MP.results.has(r.id)).map(r=>{
     const res=MP.results.get(r.id),rem=MP.players.get(r.id);
     const cash=r.id===MP.id?(MP.final!=null?MP.final:P.cash):res?res.kept:rem?rem.cash:0;
     const st=r.id===MP.id?stars:rem?rem.stars:0;
-    return{id:r.id,name:r.name,color:r.color,cash:Math.round(cash),stars:st,done:!!res||(r.id===MP.id&&MP.final!=null),self:r.id===MP.id};
+    return{id:r.id,name:r.name,seat:r.seat||'',color:r.color,cash:Math.round(cash),stars:st,done:!!res||(r.id===MP.id&&MP.final!=null),self:r.id===MP.id};
   });
   rows.sort((a,b)=>b.cash-a.cash);
   return rows;
@@ -4301,20 +4902,31 @@ function mpEntries(){
 function mpRenderRank(){
   if(!MP.active)return;
   const box=$('mpRankRows');box.textContent='';
-  mpEntries().forEach((r,i)=>{
+  let rows=mpEntries().map((r,i)=>({r,i}));
+  if(MP.classMode){
+    const cap=$('mpRank').classList.contains('open')?5:3;
+    if(rows.length>cap+1){
+      const self=rows.find(x=>x.r.self);
+      rows=rows.slice(0,cap);
+      if(self&&self.i>=cap)rows.push(self);
+    }
+  }
+  rows.forEach(({r,i})=>{
     const d=document.createElement('div');d.className='r';
     const dot=document.createElement('i');dot.style.background=r.color;d.append(dot);
-    const b=document.createElement('b');b.textContent=(i+1)+'. '+r.name+(r.self?'（你）':'');d.append(b);
-    if(r.stars){const em=document.createElement('em');em.textContent='★'.repeat(r.stars);d.append(em)}
+    const b=document.createElement('b');b.textContent=(i+1)+'. '+(MP.classMode?mpDisplayName(r):r.name)+(r.self?'（你）':'');d.append(b);
+    if(r.stars){const em=document.createElement('em');em.textContent='★'+(r.stars>1?r.stars:'');d.append(em)}
     const s=document.createElement('span');s.textContent='$'+r.cash.toLocaleString();d.append(s);
     box.append(d);
   });
 }
 function mpFinish(kind,kept){
   MP.phase='done';MP.final=kept;
+  $('mpAgainBtn').textContent=MP.classMode&&!MP.host?'回等待室等老師':'回等待室再戰';
   if(!MP.expected.size)MP.expected=new Set(MP.roster.map(r=>r.id));
   MP.results.set(MP.id,{kept,kind});
   mpSendRaw({type:'final',from:MP.id,kept,kind});
+  if(MP.tourney)mpStatus('本場結束，等全組結算…');
   mpRenderResults();mpRenderRank();
   clearTimeout(MP.finalTimer);
   MP.finalTimer=setTimeout(()=>{MP.finalTimeout=true;mpRenderResults()},15000);
@@ -4330,10 +4942,16 @@ function mpRenderResults(){
   h.textContent=allIn?(rows[0]&&rows[0].self?'🏆 你是冠軍！':'🏆 冠軍：'+(rows[0]?rows[0].name:'')):'🏁 等其他玩家結算…（'+got+'/'+total+'）';
   box.append(h);
   const ol=document.createElement('ol');
-  rows.forEach((r,i)=>{
+  let shown=rows.map((r,i)=>({r,i}));
+  if(MP.classMode&&!MP.host&&shown.length>11){
+    const self=shown.find(x=>x.r.self);
+    shown=shown.slice(0,10);
+    if(self&&self.i>=10)shown.push(self);
+  }
+  shown.forEach(({r,i})=>{
     const li=document.createElement('li');
     const dot=document.createElement('i');dot.style.background=r.color;li.append(dot);
-    const b=document.createElement('b');b.textContent=(i+1)+'. '+r.name+(r.self?'（你）':'');li.append(b);
+    const b=document.createElement('b');b.textContent=(i+1)+'. '+(MP.classMode?mpDisplayName(r):r.name)+(r.self?'（你）':'');li.append(b);
     const sm=document.createElement('small');
     sm.textContent=MP.results.has(r.id)?'已結算':allIn?'未結算／斷線':'比賽中…';
     li.append(sm);
@@ -4344,34 +4962,214 @@ function mpRenderResults(){
 }
 function mpReturnLobby(announce=true){
   if(!MP.active)return;
+  if(MP.classMode){
+    if(announce)classSend({type:MP.host?'lobby':'ready'});
+    if(!announce||MP.host){
+      clearTimeout(MP.finalTimer);MP.finalTimeout=false;
+      MP.phase='lobby';MP.final=null;MP.results=new Map();MP.expected=new Set();MP.players=new Map();MP.runStartedFor=0;MP.tSpectate=false;
+      if(MP.host)MP.tourney=null;
+    }
+    hide('overOv');mode='menu';document.body.classList.remove('playing','rankOn');
+    show('mpOv');mpRenderLobby();
+    mpStatus(MP.host?'回到等待室，可以再開一局。':'已回等待室，等老師再開一局。');
+    return;
+  }
   clearTimeout(MP.finalTimer);MP.finalTimeout=false;
   if(MP.gone.size){MP.roster=MP.roster.filter(r=>!MP.gone.has(r.id));MP.gone.clear()}
   MP.phase='lobby';MP.final=null;MP.results=new Map();MP.expected=new Set();MP.players=new Map();
-  hide('overOv');mode='menu';document.body.classList.remove('playing');
+  hide('overOv');mode='menu';document.body.classList.remove('playing','rankOn');
   show('mpOv');mpRenderLobby();
   mpStatus(MP.host?'回到等待室，可以再開一局。':'回到等待室，等房主再開一局。');
   if(announce)mpSendRaw({type:'lobby',from:MP.id});
   if(MP.host)mpBroadcastRoster();
 }
+/* --- tournament UI --- */
+function tLives(){return MP.tourney?(MP.tourney.stage==='final'?MP.tourney.finalLives:MP.tourney.groupLives):2}
+function tHeartsStr(r){
+  const lives=MP.tourney&&r.advanced&&MP.tourney.stage!=='group'&&MP.tourney.stage!=='groups'?MP.tourney.finalLives:(MP.tourney?MP.tourney.groupLives:2);
+  const left=Math.max(0,lives-(r.losses||0));
+  return '♥'.repeat(left)+'♡'.repeat(Math.max(0,lives-left));
+}
+function tEstimateText(){
+  const t=MP.tourney;if(!t)return'';
+  const g=t.groupLives===1?4:11,f=t.finalLives===1?6:9;
+  const total=3+g+f+1;
+  return '預估全程約 '+total+' 分鐘（分組說明 3＋組內賽 '+g+'＋決賽 '+f+'＋頒獎 1）';
+}
+function tRender(){
+  const panel=$('mpTourney');if(!panel)return;
+  const showPanel=!!(MP.classMode&&MP.active);
+  panel.classList.toggle('on',showPanel);
+  document.body.classList.toggle('tourneyOn',!!MP.tourney);
+  if(!showPanel)return;
+  const t=MP.tourney;
+  $('tTeacherCtl').style.display=MP.host?'block':'none';
+  $('tModeNormal').classList.toggle('on',!t);
+  $('tModeTourney').classList.toggle('on',!!t);
+  const started=!!(t&&t.stage!=='setup'&&t.stage!=='groups');
+  $('tModeNormal').disabled=started;$('tModeTourney').disabled=started;
+  $('tCfg').style.display=t?'block':'none';
+  if(t){
+    for(const b of $('tGroupLivesSeg').children){b.classList.toggle('on',+b.dataset.lives===t.groupLives);b.disabled=started}
+    for(const b of $('tFinalLivesSeg').children){b.classList.toggle('on',+b.dataset.lives===t.finalLives);b.disabled=started}
+    $('tTeacherPlays').checked=!!t.teacherPlays;$('tTeacherPlays').disabled=started;
+    $('tEstimate').textContent=tEstimateText();
+    $('tGroupBtn').textContent=t.stage==='groups'?'🎲 重抽分組':'🎲 隨機分組';
+    $('tGroupBtn').disabled=started;
+    $('tStartBtn').disabled=t.stage!=='groups';
+    $('tPauseBtn').textContent=t.paused?'▶ 繼續下一場':'⏸ 暫停下一場';
+    $('tPauseBtn').disabled=MP.phase!=='break';
+    $('tVoidBtn').disabled=!(MP.phase==='play'||MP.phase==='count'||MP.phase==='break'||t.stage==='podium');
+    $('tFinalBtn').disabled=t.stage!=='group';
+  }
+  // student / spectator info line
+  const me=MP.roster.find(r=>r.id===MP.id);
+  let info='';
+  if(!t)info=MP.host?'選「賽事模式」可隨機分組打淘汰賽；一般對戰照舊全班同一局。':'';
+  else if(t.stage==='setup')info='🏆 賽事模式：等老師隨機分組（每組 4–8 人，組內'+(t.groupLives===1?'單淘汰 ♥':'雙淘汰 ♥♥')+'、決賽'+(t.finalLives===1?'單淘汰 ♥':'雙淘汰 ♥♥')+'）。';
+  else if(t.stage==='groups')info=me&&me.group>=0?('🎲 你是第 '+(me.group+1)+' 組，等老師開賽！'):'🎲 分組完成，等老師開賽。';
+  else if(t.stage==='group')info=me&&me.group>=0
+    ?('🏆 組內賽第 '+t.round+' 場・你是第 '+(me.group+1)+' 組 '+(me.alive?tHeartsStr(me):'（已淘汰，觀戰本組）'))
+    :'🏆 組內賽進行中，觀戰各組。';
+  else if(t.stage==='final')info=me&&me.advanced
+    ?('🏆 決賽第 '+t.finalRound+' 場・你晉級了！'+(me.alive?tHeartsStr(me):'（已淘汰）'))
+    :'🏆 決賽進行中，觀戰決賽。';
+  else if(t.stage==='podium')info='🏆 賽事結束！';
+  if(t&&t.voided&&MP.phase==='break')info+='（上一場不算，休息後重打）';
+  $('tInfo').textContent=info;
+  // hearts badge during play
+  const badge=$('tHearts');
+  if(t&&me&&(me.group>=0||me.advanced)){
+    badge.innerHTML='';
+    const label=document.createElement('span');
+    label.textContent=(t.stage==='final'?'決賽':'第'+(me.group+1)+'組')+' ';
+    const hearts=document.createElement('span');hearts.className='hearts';hearts.textContent=tHeartsStr(me);
+    badge.append(label,hearts);
+  }
+  tRenderBreak();tRenderPodium();tRenderGroups();
+}
+function tName(slot){
+  const r=MP.roster.find(x=>x.slot===slot);
+  return r?mpDisplayName(r):('s'+slot);
+}
+function tRenderGroups(){
+  const box=$('tGroups');box.textContent='';
+  const t=MP.tourney;if(!t||!t.groups.length)return;
+  for(const g of t.groups){
+    const card=document.createElement('div');card.className='tGroup';
+    const h=document.createElement('h4');
+    const dot=document.createElement('i');dot.style.background=g.color;h.append(dot);
+    h.append(document.createTextNode('第 '+(g.id+1)+' 組'));
+    card.append(h);
+    const meta=document.createElement('div');meta.className='meta';
+    meta.textContent='存活 '+g.alive+'/'+g.members.length+'・已打 '+g.rounds+' 場'+
+      (g.leader?'・領先 '+tName(g.leader.slot)+' $'+g.leader.cash.toLocaleString():'')+
+      (g.champ!=null?'・組冠軍 '+tName(g.champ):'');
+    card.append(meta);
+    const ul=document.createElement('ul');
+    for(const slot of g.members){
+      const r=MP.roster.find(x=>x.slot===slot);if(!r)continue;
+      const li=document.createElement('li');
+      if(!r.alive&&!r.advanced)li.className='elim';
+      if(r.id===MP.id)li.classList.add('me');
+      const b=document.createElement('b');b.textContent=mpDisplayName(r)+(r.id===MP.id?'（你）':'');li.append(b);
+      const sp=document.createElement('span');sp.className='hearts';
+      sp.textContent=r.advanced?'★晉級':r.alive?tHeartsStr(r):'淘汰';
+      li.append(sp);ul.append(li);
+    }
+    card.append(ul);box.append(card);
+  }
+}
+function tRenderBreak(){
+  const box=$('tBreak');box.textContent='';
+  const t=MP.tourney;
+  if(!t||!t.lastRound||MP.phase!=='break')return;
+  const me=MP.roster.find(r=>r.id===MP.id);
+  const h=document.createElement('h4');
+  h.textContent=(t.lastRound.stage==='final'?'決賽':'組內賽')+'第 '+t.lastRound.round+' 場結算'+
+    (t.paused?'（已暫停）':'・下一場倒數中…');
+  box.append(h);
+  for(const pool of t.lastRound.pools){
+    if(!MP.host&&me&&me.group>=0&&pool.group>=0&&pool.group!==me.group)continue;
+    if(pool.group>=0){
+      const gh=document.createElement('div');gh.className='tLbl';
+      gh.textContent='第 '+(pool.group+1)+' 組';box.append(gh);
+    }
+    const ol=document.createElement('ol');
+    for(const row of pool.rows){
+      const li=document.createElement('li');
+      const b=document.createElement('b');
+      b.textContent=row.rank+'. '+tName(row.slot)+(MP.roster.find(r=>r.slot===row.slot&&r.id===MP.id)?'（你）':'');
+      li.append(b);
+      const cash=document.createElement('span');cash.textContent='$'+row.cash.toLocaleString();li.append(cash);
+      const tag=document.createElement('span');
+      tag.className=row.elim?'loss':row.loss?'loss':'safe';
+      tag.textContent=row.elim?'💀 淘汰':row.loss?'記 1 敗 '+'♥'.repeat(row.hearts):'安全 '+'♥'.repeat(row.hearts);
+      li.append(tag);ol.append(li);
+    }
+    box.append(ol);
+  }
+}
+function tRenderPodium(){
+  const box=$('tPodium');box.textContent='';
+  const t=MP.tourney;
+  if(!t||t.stage!=='podium'||!t.podium)return;
+  const champ=document.createElement('div');champ.className='champ';
+  champ.textContent='👑 冠軍：'+(t.podium.champion!=null?tName(t.podium.champion):'—');
+  box.append(champ);
+  const top3=document.createElement('div');top3.className='top3';
+  top3.textContent=t.podium.order.slice(0,3).map((slot,i)=>['🥇','🥈','🥉'][i]+' '+tName(slot)).join('　');
+  box.append(top3);
+  const champs=document.createElement('div');champs.className='champs';
+  champs.textContent='各組冠軍：'+Object.entries(t.podium.groupChamps)
+    .map(([gi,slot])=>'第'+(+gi+1)+'組 '+tName(slot)).join('・');
+  box.append(champs);
+}
 /* --- multiplayer UI wiring --- */
 $('mpBtn').addEventListener('click',mpOpen);
-$('mpCreateBtn').addEventListener('click',mpCreate);
-$('mpJoinBtn').addEventListener('click',mpJoin);
+$('classroomBtn').addEventListener('click',classOpen);
+$('mpCreateBtn').addEventListener('click',()=>mpUiClass?classCreate():mpCreate());
+$('mpJoinBtn').addEventListener('click',()=>mpUiClass?classJoin():mpJoin());
+$('mpLockBtn').addEventListener('click',()=>{if(MP.classMode&&MP.host)classSend({type:'lock',locked:!MP.locked})});
+$('mpLobbyBtn').addEventListener('click',()=>{if(MP.classMode&&MP.host)classSend({type:'lobby'})});
 $('mpStartBtn').addEventListener('click',mpStartHost);
 $('mpCloseBtn').addEventListener('click',()=>{if(MP.active)mpLeave();else{hide('mpOv');show('menu')}});
 $('mpAgainBtn').addEventListener('click',()=>mpReturnLobby(true));
 $('mpLeaveBtn').addEventListener('click',()=>mpLeave());
-$('mpRank').addEventListener('click',()=>$('mpRank').classList.toggle('mini'));
+$('mpRank').addEventListener('click',()=>{const el=$('mpRank');if(MP.classMode){el.classList.toggle('open');mpRenderRank()}else el.classList.toggle('mini')});
+function mpToggleRank(force){
+  const on=force!=null?force:!document.body.classList.contains('rankOn');
+  document.body.classList.toggle('rankOn',on);
+  $('mpRankBtn').setAttribute('aria-pressed',on?'true':'false');
+  if(on)mpRenderRank();
+}
+$('mpRankBtn').addEventListener('click',()=>{mpToggleRank();cv.focus()});
+$('tModeNormal').addEventListener('click',()=>{if(MP.host)classSend({type:'tConfig',on:false})});
+$('tModeTourney').addEventListener('click',()=>{if(MP.host)classSend({type:'tConfig',on:true})});
+for(const b of $('tGroupLivesSeg').children)b.addEventListener('click',()=>{if(MP.host)classSend({type:'tConfig',on:true,groupLives:+b.dataset.lives})});
+for(const b of $('tFinalLivesSeg').children)b.addEventListener('click',()=>{if(MP.host)classSend({type:'tConfig',on:true,finalLives:+b.dataset.lives})});
+$('tTeacherPlays').addEventListener('change',e=>{if(MP.host)classSend({type:'tConfig',on:true,teacherPlays:e.target.checked})});
+$('tGroupBtn').addEventListener('click',()=>{if(MP.host)classSend({type:'tGroup'})});
+$('tStartBtn').addEventListener('click',()=>{if(MP.host)classSend({type:'tStart'})});
+$('tPauseBtn').addEventListener('click',()=>{if(MP.host)classSend({type:'tPause'})});
+$('tVoidBtn').addEventListener('click',()=>{if(MP.host)classSend({type:'tVoid'})});
+$('tFinalBtn').addEventListener('click',()=>{if(MP.host)classSend({type:'tFinalNow'})});
 $('mpCodeIn').addEventListener('keydown',e=>{if(e.key==='Enter')mpJoin()});
+$('mpLanSel').addEventListener('change',e=>{classLanSel=e.target.value;mpRenderLobby()});
+$('mpShareUrl').addEventListener('click',e=>{e.target.select()});
 $('mpCopyBtn').addEventListener('click',async()=>{
-  const url=location.origin+location.pathname+'?room='+MP.code;
-  try{await navigator.clipboard.writeText(url);mpStatus('邀請連結已複製，傳給朋友就能加入房間 '+MP.code+'。')}
+  const url=MP.classMode?classShareUrl():location.origin+location.pathname+'?room='+MP.code;
+  try{await navigator.clipboard.writeText(url);mpStatus(MP.classMode?'學生加入網址已複製：'+url:'邀請連結已複製，傳給朋友就能加入房間 '+MP.code+'。')}
   catch(e){mpStatus('邀請連結：'+url)}
 });
-window.addEventListener('beforeunload',()=>{try{mpSendRaw({type:'leave'})}catch(e){}});
+window.addEventListener('beforeunload',()=>{if(MP.classMode)return;try{mpSendRaw({type:'leave'})}catch(e){}}); // class: refresh reconnects to the same seat
 try{
   const q=new URLSearchParams(location.search),room=q.get('room');
-  if(room&&/^[A-Za-z0-9]{6}$/.test(room)){$('mpCodeIn').value=room.toUpperCase();mpOpen();mpStatus('已帶入房號 '+room.toUpperCase()+'，輸入名字後點「加入」。')}
+  if(room&&/^[A-Za-z0-9]{6}$/.test(room)){
+    $('mpCodeIn').value=room.toUpperCase();
+    if(q.get('class')==='1'){classOpen();mpStatus('已帶入教室房號 '+room.toUpperCase()+'，填座號＋姓名後點「加入」。')}
+    else{mpOpen();mpStatus('已帶入房號 '+room.toUpperCase()+'，輸入名字後點「加入」。')}
+  }
 }catch(e){}
 
 /* ---------- garage UI ---------- */
@@ -6101,7 +6899,7 @@ window.addEventListener('keydown',e=>{
   if(mode==='play'&&(e.code==='KeyE'||e.code==='KeyF'))usePressed=true;
   if(e.code==='KeyP'||e.code==='Escape')togglePause();
   if(e.code==='KeyM'){setSound(!sound)}
-  if(e.code==='KeyR'){musSet(MUS.st+1,true)}
+  if(e.code==='KeyR'){if(MP.active&&mode==='play')mpToggleRank();else musSet(MUS.st+1,true)}
   if(e.code==='KeyC')cashOut();
   if(e.code==='KeyH'&&mode==='play')funQuack();
 });
@@ -6175,6 +6973,7 @@ cam.x=P.x;cam.y=P.y;cam.z=clamp(Math.min(VW,VH)/600,.6,1.4)*1.2;
 fillWorld();
 let last=performance.now();
 function frame(now){
+  if(DEBUG_ON)DBG.frames++;
   const raw=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
   if(SLOW.cd>0)SLOW.cd-=raw;
   SLOW.scale=SLOW.t>0?.35:1;
@@ -6190,7 +6989,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__game={isNewbie,get giftClaimed(){return giftClaimed},qrMatrix,drawQr,drawQrPoster,shareQrPoster,openQr,closeQr,entryUrl,ENTRY_URL,get lastQrMode(){return lastQrMode},STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},ONE,setOneFinger,syncOneBtn,CAMVIEW,setCamView,syncCamBtn,chaseOn,chaseProject,chaseSetup,CH,renderChase,EQ,EQUIP,equipBonus,equipUnlocked,equipReqText,equipSummary,setEquip,cleanEquipCode,dexCount,SHOW,openShowroom,closeShowroom,renderShowroom,drawShowroom,drawShowCar,showPhoto,AR,toggleAR,enableAR,disableAR,arPhoto,arOrient,syncArBtn,SLOW,triggerSlowmo,flyCash,spawnCashFly,toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen},TANK,TK_DIFFS,openTankSetup,startTank,exitTank,tankPauseToggle,tankFire,spawnTankEnemy,tankBest,tankSetDiff,renderTank,tkAdaptArena};
+window.__game={isNewbie,get giftClaimed(){return giftClaimed},qrMatrix,drawQr,drawQrPoster,shareQrPoster,openQr,closeQr,entryUrl,ENTRY_URL,get lastQrMode(){return lastQrMode},STATS,recordRun,rankSummary,statsBest,CHAL,sanitizeName,challengeUrl,drawShareCard,shareResult,renderRank,openRank,closeRank,syncChalBanner,judgeChallenge,get lastResult(){return lastResult},get lastShareMode(){return lastShareMode},GAR,CAR_TIERS,TERR,DISTRICTS,TERR_GOAL,districtAt,gainInf,settleTerritory,terrCashMul,terrOwnedCount,heatMulAt,renderTerritory,openTerritory,closeTerritory,syncTerrTitle,districtUpdate,get curDistrict(){return curDistrict},seatBonus,mergeCar,renderGarage,openGarage,closeGarage,collectCar,spawnSeatCar,tilt,toggleTilt,TUT,startTutorial,tutGo,tutNext,tutSkip,exitTutorial,startFormal,syncMenuTut,get tutDone(){return tutDone},P,cars,peds,picks,cam,addHeat,crime,makeCar,useAction,obb,M,setStep,nextJob,respawn,sparks,HL,HW,blocks,nodeX,startCar,dailyFor,comboMult,addCash,resetRun,showUpgrade,sfx,UP,MP,mpCreate,mpJoin,mpStartHost,mpLeave,mpReturnLobby,CLASS_SPAWNS,classSpawnCheck,classOpen,classShareUrl,classFetchInfo,classWsUrl,classGenCode,classCreate,classSend,DBG,DEBUG_ON,get classLanList(){return classLanList},mpRenderLobby,mpRenderRank,mpRenderResults,mpEntries,inBld,get RUN(){return RUN},get DAILY(){return DAILY},resetWanted(){stars=0;heat=0;unseen=0;bust=0;seen=false},gameOver,get lastCrime(){return lastCrime},ONE,setOneFinger,syncOneBtn,CAMVIEW,setCamView,syncCamBtn,chaseOn,chaseProject,chaseSetup,CH,renderChase,EQ,EQUIP,equipBonus,equipUnlocked,equipReqText,equipSummary,setEquip,cleanEquipCode,dexCount,SHOW,openShowroom,closeShowroom,renderShowroom,drawShowroom,drawShowCar,showPhoto,AR,toggleAR,enableAR,disableAR,arPhoto,arOrient,syncArBtn,SLOW,triggerSlowmo,flyCash,spawnCashFly,toggleFullscreen,syncFsBtn,isStandalone,fsSupported,tutCamShiftPx,get arrow(){return arrowPos},get heat(){return heat},get maxStars(){return maxStars},get jobs(){return jobs},get unseen(){return unseen},set mode(v){mode=v},get stars(){return stars},get mode(){return mode},get bust(){return bust},get seen(){return seen},TANK,TK_DIFFS,openTankSetup,startTank,exitTank,tankPauseToggle,tankFire,spawnTankEnemy,tankBest,tankSetDiff,renderTank,tkAdaptArena};
 }
 </script>
 </body>
