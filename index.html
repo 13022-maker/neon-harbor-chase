@@ -741,6 +741,70 @@ body.tanking #bQuack{display:none!important}
 #toast,#crime,#evBan,#combo,.go,.tb,.upBtn{transition:none}
 #combo{transform:translateX(-50%)}
 }
+
+/* ---------- clean HUD pass: no in-play messages, centre stays clear ----------
+   User (2026-12-25, real-device screenshots): stacked toasts/banners covered
+   the screen and hid the direction arrow — "訊息不要出來". During play
+   (tutorial excepted) every transient message is suppressed in JS
+   (msgOff gate) and these elements are display:none as a backstop.
+   Kept: timer/goal numbers, stars, cash, hp bar, minimap, buttons,
+   combo pill + cash pops (shrunk, moved off-centre), bust bar (no text),
+   tourney hearts badge, ranking (R button, hidden by default). */
+body.playing:not(.tutorial) #toast,body.playing:not(.tutorial) #crime,
+body.playing:not(.tutorial) #evBan,body.playing:not(.tutorial) #hint,
+body.playing:not(.tutorial) #obj,body.playing:not(.tutorial) #wstat,
+body.playing:not(.tutorial) #spd{display:none!important}
+#hpl{display:none}
+#panel{padding:7px 10px;min-width:0}
+#stars{font-size:19px;letter-spacing:1px}
+#cash{font-size:19px;margin-top:2px}
+#hp{margin-top:4px}#hp i{width:64px}
+#runHud{padding:5px 12px 6px;min-width:0}
+#runHud b{font-size:20px}
+#bust{top:calc(env(safe-area-inset-top) + 60px);width:150px}
+#bust i{height:7px;margin-top:0;background:rgba(255,255,255,.25);box-shadow:0 1px 6px rgba(0,0,0,.55)}
+#combo{top:calc(env(safe-area-inset-top) + 74px);padding:2px 10px 4px;font-size:13px}
+#pops{left:auto;right:calc(env(safe-area-inset-right) + 14px);top:calc(env(safe-area-inset-top) + 112px);transform:none;text-align:right}
+.pop{font-size:15px}
+#cashBtn{bottom:calc(env(safe-area-inset-bottom) + 104px);padding:8px 16px;font-size:15px}
+#bQuack{width:44px;height:44px;font-size:22px;right:calc(env(safe-area-inset-right) + 24px);bottom:calc(env(safe-area-inset-bottom) + 104px)}
+body.tilt.incar #bQuack{bottom:calc(env(safe-area-inset-bottom) + 180px)}
+#pauseBtn,#muteBtn,#radioBtn{width:36px;height:36px}
+#bTilt,#bCal{height:30px;font-size:12px;padding:0 10px}
+#joyTip{width:84px;height:84px;opacity:.5}
+#tHearts{top:calc(env(safe-area-inset-top) + 188px)}
+@media(max-width:640px){
+#panel{width:auto;padding:6px 9px}
+#stars{font-size:15px}
+#cash{font-size:17px}
+#hp i{width:52px}
+#runHud{padding:5px 9px 6px}
+#combo{top:calc(env(safe-area-inset-top) + 70px)}
+#pops{top:calc(env(safe-area-inset-top) + 112px)}
+#bust{top:calc(env(safe-area-inset-top) + 58px)}
+#pauseBtn,#muteBtn,#radioBtn{width:34px;height:34px}
+#muteBtn{left:calc(env(safe-area-inset-left) + 52px)}
+#radioBtn{left:calc(env(safe-area-inset-left) + 92px)}
+#bTilt,#bCal{height:29px;font-size:11.5px}
+#bCal{left:calc(env(safe-area-inset-left) + 76px)}
+#joyTip{width:80px;height:80px}
+}
+@media(orientation:landscape) and (max-height:500px){
+#panel{width:auto;padding:5px 9px}
+#stars{font-size:16px}
+#cash{font-size:16px}
+#hp i{width:52px}
+#combo{top:calc(env(safe-area-inset-top) + 54px)}
+#pops{top:calc(env(safe-area-inset-top) + 92px)}
+#bust{top:calc(env(safe-area-inset-top) + 44px);width:130px}
+#pauseBtn,#muteBtn,#radioBtn{width:32px;height:32px}
+#muteBtn{left:calc(env(safe-area-inset-left) + 48px)}
+#radioBtn{left:calc(env(safe-area-inset-left) + 84px)}
+#bTilt,#bCal{height:28px;font-size:11.5px}
+#bQuack{bottom:calc(env(safe-area-inset-bottom) + 94px)}
+#cashBtn{bottom:calc(env(safe-area-inset-bottom) + 86px)}
+#tHearts{top:calc(env(safe-area-inset-top) + 92px)}
+}
 </style>
 </head>
 <body>
@@ -766,7 +830,7 @@ body.tanking #bQuack{display:none!important}
   <div id="evBan" role="status"><b id="evBanM"></b><small id="evBanS"></small></div>
   <div id="toast"></div>
   <div id="hint"></div>
-  <div id="bust">警察包圍中，快逃！<i><s id="bustf"></s></i></div>
+  <div id="bust" aria-label="被捕倒數"><i><s id="bustf"></s></i></div>
   <button id="cashBtn" class="hide" aria-label="兌現離場">💰 兌現</button>
   <button id="pauseBtn" aria-label="暫停">❚❚</button>
   <button id="muteBtn" aria-label="音效開關">🔊</button>
@@ -777,14 +841,14 @@ body.tanking #bQuack{display:none!important}
   <div id="debugOv" aria-hidden="true"></div>
 </div>
 <div id="touch">
-  <div id="joyTip">在左半邊<br>按住拖曳</div>
+  <div id="joyTip" aria-hidden="true"></div>
   <div id="joy"><div id="knob"></div></div>
   <button class="tb" id="bAlt">跑</button>
   <button class="tb" id="bUse">上車</button>
   <button class="tb" id="bQuack" aria-label="鴨子喇叭">🦆</button>
   <button class="tb" id="bGas">油門</button>
   <button class="tb" id="bBrake">煞車<br>倒車</button>
-  <button id="bTilt">啟用體感方向盤</button>
+  <button id="bTilt">體感</button>
   <button id="bCal">校正</button>
 </div>
 <div id="tutHi"></div>
@@ -2581,14 +2645,14 @@ function onMotion(e){
   const roll=Math.atan2(r,u);tilt.raw=roll;tilt.got++;if(tilt.center===null)tilt.center=roll;
   const d=-angDiff(tilt.center,roll);tilt.steer=Math.abs(d)<.03?0:clamp(d/.42,-1,1);
 }
-function disableTilt(){tilt.on=false;tilt.steer=0;tilt.gas=tilt.brake=false;window.removeEventListener('devicemotion',onMotion);document.body.classList.remove('tilt');$('bTilt').textContent='啟用體感方向盤'}
+function disableTilt(){tilt.on=false;tilt.steer=0;tilt.gas=tilt.brake=false;window.removeEventListener('devicemotion',onMotion);document.body.classList.remove('tilt');$('bTilt').textContent='體感'}
 async function toggleTilt(){
   if(tilt.on){disableTilt();toast('已關閉體感，改用搖桿');return}
   if(typeof DeviceMotionEvent==='undefined'){toast('這台裝置沒有體感感應器，請用搖桿');return}
   try{if(typeof DeviceMotionEvent.requestPermission==='function'){const st=await DeviceMotionEvent.requestPermission();if(st!=='granted'){toast('沒有拿到體感權限，請用搖桿');return}}}
   catch(err){toast('這個頁面不能要求體感權限，請用搖桿');return}
   tilt.on=true;tilt.got=0;tilt.center=null;window.addEventListener('devicemotion',onMotion);
-  document.body.classList.add('tilt');$('bTilt').textContent='關閉體感';
+  document.body.classList.add('tilt');$('bTilt').textContent='體感開';
   toast('手機橫拿，像方向盤一樣左右轉');
   setTimeout(()=>{if(tilt.on&&tilt.got===0){disableTilt();toast('收不到感應器資料，這個頁面擋住了體感，請用搖桿')}},1600);
 }
@@ -2740,7 +2804,7 @@ function crime(kind,x,y){
   lastCrime={kind,up,w,stars};
   showCrime(main,sub);if(up>0)sfx('alarm');
 }
-function showCrime(m,s){H.crimeM.textContent=m;H.crimeS.textContent=s;H.crime.classList.add('on');clearTimeout(crimeTimer);crimeTimer=setTimeout(()=>H.crime.classList.remove('on'),2400)}
+function showCrime(m,s){if(msgOff())return;H.crimeM.textContent=m;H.crimeS.textContent=s;H.crime.classList.add('on');clearTimeout(crimeTimer);crimeTimer=setTimeout(()=>H.crime.classList.remove('on'),2400)}
 function addHeat(v,msg){
   const F=focus();heat=Math.min(599,heat+v*heatMulAt(F.x,F.y));const s=Math.min(5,Math.floor(heat/100));
   if(s>stars){stars=s;toast(msg||'通緝等級上升')}
@@ -3394,7 +3458,7 @@ function drawObjective(){
     ctx.strokeStyle='#ffc23d';ctx.lineWidth=3;ctx.beginPath();ctx.arc(t.x,t.y,26,0,TAU);ctx.stroke();
   }else{
     const by=t.y-42-Math.abs(Math.sin(T*4))*8;
-    ctx.fillStyle='#ffc23d';ctx.strokeStyle='#141821';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(t.x,by+16);ctx.lineTo(t.x-11,by);ctx.lineTo(t.x+11,by);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#ffc23d';ctx.strokeStyle='#141821';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(t.x,by+20);ctx.lineTo(t.x-14,by-2);ctx.lineTo(t.x+14,by-2);ctx.closePath();ctx.fill();ctx.stroke();
   }
   // small green pointer toward the nearest cash
   const F=focus();let pc=null,pd=1e9;for(const p of picks){const d=Math.hypot(p.x-F.x,p.y-F.y);if(d<pd){pd=d;pc=p}}
@@ -3403,20 +3467,30 @@ function drawObjective(){
 let arrowPos=null; /* last distance-badge centre, for layout tests */
 function drawArrow(){
   const t=objTarget();if(!t){arrowPos=null;return}
-  const z=cam.z,m=56;let sx=VW/2+(t.x-cam.x)*z,sy=VH/2+(t.y-cam.y)*z;
+  const z=cam.z,m=48,F=focus();let sx=VW/2+(t.x-cam.x)*z,sy=VH/2+(t.y-cam.y)*z;
   if(chaseOn()){ // badge direction is camera-relative (up = ahead)
     const F=focus(),rel=angDiff(CAMVIEW.yaw,Math.atan2(t.y-F.y,t.x-F.x));
     const pr=chaseProject(t.x,t.y,10);
     if(pr&&pr.d>30){sx=pr.x;sy=pr.y}
     else{sx=VW/2+Math.sin(rel)*Math.max(VW,VH);sy=VH/2-Math.cos(rel)*Math.max(VW,VH)}
   }
-  if(sx>m&&sx<VW-m&&sy>m&&sy<VH-m){arrowPos=null;return}
+  if(sx>m&&sx<VW-m&&sy>m&&sy<VH-m){arrowPos=null;
+    /* target on screen: big chevron beside the player pointing at it,
+       so "which way" is readable even before it leaves the screen */
+    if(!chaseOn()&&Math.hypot(t.x-F.x,t.y-F.y)>90){
+      const px=VW/2+(F.x-cam.x)*z,py=VH/2+(F.y-cam.y)*z,a=Math.atan2(t.y-F.y,t.x-F.x);
+      ctx.save();ctx.translate(px+Math.cos(a)*56,py+Math.sin(a)*56);ctx.rotate(a);
+      ctx.globalAlpha=.75+.25*Math.sin(T*6);ctx.fillStyle='#ffc23d';ctx.strokeStyle='#141821';ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.moveTo(18,0);ctx.lineTo(-10,-13);ctx.lineTo(-4,0);ctx.lineTo(-10,13);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.restore();
+    }
+    return}
   const dx=sx-VW/2,dy=sy-VH/2,k=Math.min((VW/2-m)/Math.abs(dx||1e-6),(VH/2-m)/Math.abs(dy||1e-6));
   let ax=VW/2+dx*k,ay=VH/2+dy*k;const a=Math.atan2(dy,dx);
   // Landscape: keep the distance badge clear of the left button column,
   // the top info pills and the bottom-right touch buttons.
-  if(VW>VH&&VH<500){ax=clamp(ax,SAFE.l+222,MP.active?VW-208:VW-64);ay=clamp(ay,112,VH-110)} /* mp: clear of ranking */
-  else if(VW<640){ax=clamp(ax,60,VW-60);ay=clamp(ay,198,VH-56);
+  if(VW>VH&&VH<500){ax=clamp(ax,SAFE.l+150,MP.active?VW-208:VW-52);ay=clamp(ay,64,VH-96)} /* mp: clear of ranking */
+  else if(VW<640){ax=clamp(ax,46,VW-46);ay=clamp(ay,120,VH-56);
     if(ax>VW-178&&ay>VH-134)ay=VH-134; /* clear of run/enter buttons */
     if(ax<SAFE.l+178&&ay<SAFE.t+238)ax=SAFE.l+178; /* clear of tilt/cal column */
     if(MP.active&&ax<190&&ay>238&&ay<388)ax=190} /* clear of ranking */
@@ -3431,9 +3505,9 @@ function drawArrow(){
     var obs=drawArrow._obs;
   }else{
   var obs=[{left:SAFE.l+12,top:SAFE.t+12,right:SAFE.l+12+miniSize,bottom:SAFE.t+12+miniSize}];
-  for(const id of['runHud','panel','obj','mpRank','mpRankBtn','combo','crime','toast','hint','bust','pauseBtn','muteBtn','radioBtn','bTilt','bCal','bUse','bAlt','bQuack','bGas','bBrake','joyTip','tutCard']){
+  for(const id of['runHud','panel','mpRank','mpRankBtn','combo','bust','pauseBtn','muteBtn','radioBtn','bTilt','bCal','bUse','bAlt','bQuack','bGas','bBrake','joyTip','tutCard']){
     const el=$(id);if(!el)continue;
-    if(['combo','crime','toast','hint'].includes(id)&&!el.classList.contains('on'))continue;
+    if(id==='combo'&&!el.classList.contains('on'))continue;
     const cs=getComputedStyle(el);
     if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)continue;
     const r=el.getBoundingClientRect();
@@ -3441,10 +3515,10 @@ function drawArrow(){
   }
   drawArrow._obs=obs;drawArrow._obsT=nowMs;drawArrow._obsW=VW;drawArrow._obsH=VH;
   }
-  const PAD=26; /* badge radius 24 + 2px gap */
+  const PAD=38; /* badge radius 34 + 4px gap */
   const hits=(x,y)=>obs.filter(r=>x>r.left-PAD&&x<r.right+PAD&&y>r.top-PAD&&y<r.bottom+PAD);
   if(hits(ax,ay).length){
-    const score=(x,y)=>{let s=0;for(const r of hits(x,y))s+=Math.max(0,Math.min(x+24,r.right)-Math.max(x-24,r.left))+Math.max(0,Math.min(y+24,r.bottom)-Math.max(y-24,r.top));return s};
+    const score=(x,y)=>{let s=0;for(const r of hits(x,y))s+=Math.max(0,Math.min(x+34,r.right)-Math.max(x-34,r.left))+Math.max(0,Math.min(y+34,r.bottom)-Math.max(y-34,r.top));return s};
     let frontier=[[ax,ay]],best=[ax,ay],bestScore=score(ax,ay);
     const seen=new Set([Math.round(ax)+','+Math.round(ay)]);
     for(let depth=0;depth<6&&frontier.length;depth++){
@@ -3464,12 +3538,13 @@ function drawArrow(){
     ax=best[0];ay=best[1];
   }
   arrowPos={x:ax,y:ay};
-  const F=focus(),dist=Math.round(Math.hypot(t.x-F.x,t.y-F.y)/10);
+  const dist=Math.round(Math.hypot(t.x-F.x,t.y-F.y)/10);
   ctx.save();ctx.translate(ax,ay);
-  ctx.fillStyle='rgba(10,16,32,.78)';ctx.beginPath();ctx.arc(0,0,24,0,TAU);ctx.fill();
-  ctx.fillStyle='#ffc23d';ctx.font='bold 11px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(dist+'m',0,9);
-  ctx.rotate(a);ctx.beginPath();ctx.moveTo(14,-6);ctx.lineTo(24,0);ctx.lineTo(14,6);ctx.closePath();ctx.fill();
-  ctx.rotate(-a);ctx.beginPath();ctx.moveTo(Math.cos(a)*8,Math.sin(a)*8-4);ctx.lineTo(Math.cos(a+2.5)*7,Math.sin(a+2.5)*7-4);ctx.lineTo(Math.cos(a-2.5)*7,Math.sin(a-2.5)*7-4);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(10,16,32,.85)';ctx.beginPath();ctx.arc(0,0,34,0,TAU);ctx.fill();
+  ctx.strokeStyle='#ffc23d';ctx.lineWidth=3;ctx.globalAlpha=.65+.35*Math.sin(T*6);
+  ctx.beginPath();ctx.arc(0,0,34,0,TAU);ctx.stroke();ctx.globalAlpha=1;
+  ctx.fillStyle='#ffc23d';ctx.font='900 15px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(dist+'m',0,14);
+  ctx.rotate(a);ctx.beginPath();ctx.moveTo(10,-11);ctx.lineTo(30,0);ctx.lineTo(10,11);ctx.lineTo(15,0);ctx.closePath();ctx.fill();
   ctx.restore();
 }
 function drawMinimap(){
@@ -3485,7 +3560,7 @@ function drawMinimap(){
   ctx.stroke();
   ctx.fillStyle='#ffd15a';for(const p of picks){const x=mx+p.x*MS,y=my+p.y*MS;if(x>-4&&x<S+4&&y>-4&&y<S+4){ctx.beginPath();ctx.arc(x,y,2.6,0,TAU);ctx.fill()}}
   const ph=(T*4)%1<.5;
-  const t=objTarget();if(t&&mode==='play'){const x=clamp(mx+t.x*MS,6,S-6),y=clamp(my+t.y*MS,6,S-6);ctx.fillStyle='#ffc23d';ctx.strokeStyle='#141821';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y-6);ctx.lineTo(x+6,y);ctx.lineTo(x,y+6);ctx.lineTo(x-6,y);ctx.closePath();ctx.fill();ctx.stroke()}
+  const t=objTarget();if(t&&mode==='play'){const x=clamp(mx+t.x*MS,8,S-8),y=clamp(my+t.y*MS,8,S-8),pu=(T*1.6)%1;ctx.strokeStyle=`rgba(255,194,61,${1-pu})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,6+pu*9,0,TAU);ctx.stroke();ctx.fillStyle='#ffc23d';ctx.strokeStyle='#141821';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y-7.5);ctx.lineTo(x+7.5,y);ctx.lineTo(x,y+7.5);ctx.lineTo(x-7.5,y);ctx.closePath();ctx.fill();ctx.stroke()}
   for(const c of cars){if(c.liv!=='police'||!c.ai)continue;const rx=mx+c.x*MS,ry=my+c.y*MS;
     if(UP.scanner&&stars>0){ctx.fillStyle='rgba(255,75,75,.13)';ctx.beginPath();ctx.arc(rx,ry,650*MS,0,TAU);ctx.fill()}
     const x=clamp(rx,7,S-7),y=clamp(ry,7,S-7);
@@ -3957,7 +4032,11 @@ const lastV={};
 function setT(el,k,v){if(lastV[k]!==v){lastV[k]=v;el.textContent=v}}
 function setP(k,v,f){if(lastV[k]!==v){lastV[k]=v;f(v)}}
 let toastTimer=0;
-function toast(m){H.toast.textContent=m;H.toast.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>H.toast.classList.remove('on'),1900)}
+/* In-play messages are off (user 2026-12-25): toast/banner/crime/funny
+   words & bubbles/hint never show during play; menu, results, lobby,
+   podium and the tutorial keep their text. Logic/sfx are untouched. */
+function msgOff(){return mode==='play'&&!(typeof TUT!=='undefined'&&TUT.active)}
+function toast(m){if(msgOff())return;H.toast.textContent=m;H.toast.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>H.toast.classList.remove('on'),1900)}
 function hud(){
   if(mode.startsWith('tank')){tankHudUpdate();return}
   if(mode==='menu')return;
@@ -3999,7 +4078,7 @@ function hud(){
   }else{
     setT(H.runTime,'runTime',fmtT(Math.max(0,Math.ceil(RUN.left))));
     setP('runLow',RUN.left<=10,v=>H.runTime.classList.toggle('low',v));
-    setT(H.runGoal,'runGoal',(VW<640||(VW>VH&&VH<500)?'$'+P.cash.toLocaleString()+'/$'+DAILY.target.toLocaleString()+(P.cash>=DAILY.target?(stars?' 甩掉通緝！':' 達標！'):' ×'+DAILY.mult):'通緝令 $'+P.cash.toLocaleString()+' / $'+DAILY.target.toLocaleString()+(P.cash>=DAILY.target?(stars?'・甩掉通緝就成功':'・達標！'):'・賞金 ×'+DAILY.mult))+(DAILY.needTd&&!MP.active?' 撞警車'+Math.min(RUN.takedowns,DAILY.needTd)+'/'+DAILY.needTd:''));
+    setT(H.runGoal,'runGoal','$'+P.cash.toLocaleString()+'/$'+DAILY.target.toLocaleString()+(DAILY.needTd&&!MP.active?' 警車'+Math.min(RUN.takedowns,DAILY.needTd)+'/'+DAILY.needTd:''));
     setP('runBar',Math.round(clamp(P.cash/DAILY.target,0,1)*100),v=>H.runBarF.style.width=v+'%');
   }
   const co=canCashOut();
@@ -4018,7 +4097,8 @@ function hud(){
   setP('incar',!!P.car,v=>document.body.classList.toggle('incar',v));
   setT(H.alt,'alt',P.car?'手煞車':'跑');
   let hint='';
-  if(P.car){if(P.car.hp<=0)hint=isTouch?'車子報廢了，點「下車」':'車子報廢了，按 E 下車'}
+  if(msgOff())hint='';
+  else if(P.car){if(P.car.hp<=0)hint=isTouch?'車子報廢了，點「下車」':'車子報廢了，按 E 下車'}
   else{const c=nearestCar();if(c){if(c.liv==='police'&&c.ai)hint='警車裡有警察，搶不走';else if(c.hp<=0)hint='這台車壞了';else hint=(isTouch?'點「上車」':'按 E 上車')+(c.ai==='traffic'?'，會把司機趕下車':'')}}
   setT(H.hint,'hint',hint);setP('hintOn',!!hint,v=>H.hint.classList.toggle('on',v));
 }
@@ -6372,6 +6452,7 @@ const tdNeedMet=()=>!DAILY.needTd||MP.active||(RUN&&RUN.takedowns>=DAILY.needTd)
 function stageSetCur(n){STG.cur=clamp(n,1,STG.max);saveStage();updateDailyCard();syncMenuTut()}
 let banTimer=0;
 function banner(main,sub,col){
+  if(msgOff())return;
   const el=$('evBan');if(!el)return;
   $('evBanM').textContent=main;$('evBanS').textContent=sub||'';el.style.borderColor=col||'';
   el.classList.add('on');clearTimeout(banTimer);banTimer=setTimeout(()=>el.classList.remove('on'),2600);
@@ -6582,9 +6663,9 @@ const FUN_QUIPS={
  time:['時間到！警察也要去吃晚餐了。','90 秒過得比下課還快。','時間到，城市暫時恢復和平。'],
  escape:['警察局長：明天再抓你。','警察：他…他到底怎麼跑掉的？','路人：剛剛那台車好帥。']};
 const funNear=(x,y)=>{const F=focus();return Math.abs(x-F.x)<900&&Math.abs(y-F.y)<900};
-function funWord(x,y,txt,size,col){if(FUN.words.length>7)FUN.words.shift();FUN.words.push({x,y,txt,t:0,size:size||30,col:col||'#ffd15a',rot:rand(-.28,.28)})}
+function funWord(x,y,txt,size,col){if(msgOff())return;if(FUN.words.length>7)FUN.words.shift();FUN.words.push({x,y,txt,t:0,size:size||30,col:col||'#ffd15a',rot:rand(-.28,.28)})}
 function funSay(who,txt,dur){
-  if(!who||!txt)return;
+  if(msgOff()||!who||!txt)return;
   for(const b of FUN.bubbles)if(b.who===who){b.txt=txt;b.t=0;b.dur=dur||2.2;return}
   if(FUN.bubbles.length>=3)FUN.bubbles.shift();FUN.bubbles.push({who,txt,t:0,dur:dur||2.2});
 }
@@ -6899,6 +6980,7 @@ function respawn(){
   fillWorld();
   spawnSeatCar(P.x,P.y-21); // seat car waits on the road beside the player
   hide('overOv');hide('pauseOv');hide('upOv');mode='play';
+  H.toast.classList.remove('on');H.crime.classList.remove('on');H.hint.classList.remove('on');$('evBan').classList.remove('on');
   resetRun(true);
   nextJob();
   EV.cur=null;FUN.words.length=0;FUN.bubbles.length=0;FUN.ducks.length=0;FUN.donuts.length=0;FUN.mama=null;
@@ -7045,8 +7127,8 @@ function resize(){
   const r=$('safe').getBoundingClientRect();SAFE={l:r.left,t:r.top};
   const land=VW>VH&&VH<500;
   miniSize=Math.round(land?clamp(VH*.24,76,96):VW<640?Math.round(clamp(VW*.23,72,90)):Math.max(104,Math.min(170,Math.min(VW,VH)*.3)));
-  $('pauseBtn').style.top=$('muteBtn').style.top=$('radioBtn').style.top=(SAFE.t+(land?8:12)+miniSize+(land?8:10))+'px';
-  $('bTilt').style.top=$('bCal').style.top=(SAFE.t+(land?8:12)+miniSize+(land?52:62))+'px';
+  $('pauseBtn').style.top=$('muteBtn').style.top=$('radioBtn').style.top=(SAFE.t+(land?8:12)+miniSize+(land?6:8))+'px';
+  $('bTilt').style.top=$('bCal').style.top=(SAFE.t+(land?8:12)+miniSize+(land?42:48))+'px';
   if(mode.startsWith('tank')&&TANK.started)tkAdaptArena();
 }
 window.addEventListener('resize',resize);resize();
